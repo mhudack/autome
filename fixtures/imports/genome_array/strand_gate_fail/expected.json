@@ -1,0 +1,5 @@
+{
+ "code": "malformed_input",
+ "error": "MalformedInput",
+ "message": "Build/strand mismatch: 388 of 400 calls don't fit the reference genome. The file may not be build 37."
+}

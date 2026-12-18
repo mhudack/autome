@@ -1,0 +1,1425 @@
+{
+ "version": 1,
+ "rule": "shortest decimal text of the value, rounded half away from zero (services/units.py, HUD-425)",
+ "formulas": {
+  "lb": "kg / 0.45359237",
+  "st": "pounds = kg / 0.45359237, rounded to a whole pound, then 14 lb a stone",
+  "f": "c * 1.8 + 32",
+  "f_delta": "d * 1.8",
+  "mi": "km / 1.609344",
+  "m": "km * 1000",
+  "ftin": "inches = cm / 2.54, rounded to a whole inch, then 12 in a foot"
+ },
+ "cases": [
+  {
+   "kind": "weight",
+   "value": 96.25,
+   "unit": "kg",
+   "text": "96.3 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 96.25,
+   "unit": "lb",
+   "text": "212.2 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 96.25,
+   "unit": "st",
+   "text": "15 st 2 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 40.05,
+   "unit": "kg",
+   "text": "40.1 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 40.05,
+   "unit": "lb",
+   "text": "88.3 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 40.05,
+   "unit": "st",
+   "text": "6 st 4 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 96.7,
+   "unit": "kg",
+   "text": "96.7 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 96.7,
+   "unit": "lb",
+   "text": "213.2 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 96.7,
+   "unit": "st",
+   "text": "15 st 3 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 88.9,
+   "unit": "kg",
+   "text": "88.9 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 88.9,
+   "unit": "lb",
+   "text": "196.0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 88.9,
+   "unit": "st",
+   "text": "14 st 0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 80.0,
+   "unit": "kg",
+   "text": "80.0 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 80.0,
+   "unit": "lb",
+   "text": "176.4 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 80.0,
+   "unit": "st",
+   "text": "12 st 8 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 82.0,
+   "unit": "kg",
+   "text": "82.0 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 82.0,
+   "unit": "lb",
+   "text": "180.8 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 82.0,
+   "unit": "st",
+   "text": "12 st 13 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 0.05,
+   "unit": "kg",
+   "text": "0.1 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 0.05,
+   "unit": "lb",
+   "text": "0.1 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 0.05,
+   "unit": "st",
+   "text": "0 st 0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 0.15,
+   "unit": "kg",
+   "text": "0.2 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 0.15,
+   "unit": "lb",
+   "text": "0.3 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 0.15,
+   "unit": "st",
+   "text": "0 st 0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 63.5,
+   "unit": "kg",
+   "text": "63.5 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 63.5,
+   "unit": "lb",
+   "text": "140.0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 63.5,
+   "unit": "st",
+   "text": "10 st 0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 63.49,
+   "unit": "kg",
+   "text": "63.5 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 63.49,
+   "unit": "lb",
+   "text": "140.0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 63.49,
+   "unit": "st",
+   "text": "10 st 0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 6.35,
+   "unit": "kg",
+   "text": "6.4 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 6.35,
+   "unit": "lb",
+   "text": "14.0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 6.35,
+   "unit": "st",
+   "text": "1 st 0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 95.25,
+   "unit": "kg",
+   "text": "95.3 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 95.25,
+   "unit": "lb",
+   "text": "210.0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 95.25,
+   "unit": "st",
+   "text": "15 st 0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 101.15,
+   "unit": "kg",
+   "text": "101.2 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 101.15,
+   "unit": "lb",
+   "text": "223.0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 101.15,
+   "unit": "st",
+   "text": "15 st 13 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 55.55,
+   "unit": "kg",
+   "text": "55.6 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 55.55,
+   "unit": "lb",
+   "text": "122.5 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 55.55,
+   "unit": "st",
+   "text": "8 st 10 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 72.45,
+   "unit": "kg",
+   "text": "72.5 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 72.45,
+   "unit": "lb",
+   "text": "159.7 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 72.45,
+   "unit": "st",
+   "text": "11 st 6 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 120.35,
+   "unit": "kg",
+   "text": "120.4 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 120.35,
+   "unit": "lb",
+   "text": "265.3 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 120.35,
+   "unit": "st",
+   "text": "18 st 13 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 150.0,
+   "unit": "kg",
+   "text": "150.0 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 150.0,
+   "unit": "lb",
+   "text": "330.7 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 150.0,
+   "unit": "st",
+   "text": "23 st 9 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 45.0,
+   "unit": "kg",
+   "text": "45.0 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 45.0,
+   "unit": "lb",
+   "text": "99.2 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 45.0,
+   "unit": "st",
+   "text": "7 st 1 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 99.95,
+   "unit": "kg",
+   "text": "100.0 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 99.95,
+   "unit": "lb",
+   "text": "220.4 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 99.95,
+   "unit": "st",
+   "text": "15 st 10 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 100.05,
+   "unit": "kg",
+   "text": "100.1 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 100.05,
+   "unit": "lb",
+   "text": "220.6 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 100.05,
+   "unit": "st",
+   "text": "15 st 11 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 70.307,
+   "unit": "kg",
+   "text": "70.3 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 70.307,
+   "unit": "lb",
+   "text": "155.0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 70.307,
+   "unit": "st",
+   "text": "11 st 1 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 68.95,
+   "unit": "kg",
+   "text": "69.0 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 68.95,
+   "unit": "lb",
+   "text": "152.0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 68.95,
+   "unit": "st",
+   "text": "10 st 12 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 77.75,
+   "unit": "kg",
+   "text": "77.8 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 77.75,
+   "unit": "lb",
+   "text": "171.4 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 77.75,
+   "unit": "st",
+   "text": "12 st 3 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 59.0,
+   "unit": "kg",
+   "text": "59.0 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 59.0,
+   "unit": "lb",
+   "text": "130.1 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 59.0,
+   "unit": "st",
+   "text": "9 st 4 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 200.0,
+   "unit": "kg",
+   "text": "200.0 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 200.0,
+   "unit": "lb",
+   "text": "440.9 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 200.0,
+   "unit": "st",
+   "text": "31 st 7 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 88.677308335,
+   "unit": "kg",
+   "text": "88.7 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 88.677308335,
+   "unit": "lb",
+   "text": "195.5 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 88.677308335,
+   "unit": "st",
+   "text": "14 st 0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 95.48119388500001,
+   "unit": "kg",
+   "text": "95.5 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 95.48119388500001,
+   "unit": "lb",
+   "text": "210.5 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 95.48119388500001,
+   "unit": "st",
+   "text": "15 st 1 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 6.123496995,
+   "unit": "kg",
+   "text": "6.1 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 6.123496995,
+   "unit": "lb",
+   "text": "13.5 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 6.123496995,
+   "unit": "st",
+   "text": "1 st 0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 88.90410452,
+   "unit": "kg",
+   "text": "88.9 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 88.90410452,
+   "unit": "lb",
+   "text": "196.0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 88.90410452,
+   "unit": "st",
+   "text": "14 st 0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 101.15109851000001,
+   "unit": "kg",
+   "text": "101.2 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 101.15109851000001,
+   "unit": "lb",
+   "text": "223.0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 101.15109851000001,
+   "unit": "st",
+   "text": "15 st 13 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 82.327015155,
+   "unit": "kg",
+   "text": "82.3 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 82.327015155,
+   "unit": "lb",
+   "text": "181.5 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 82.327015155,
+   "unit": "st",
+   "text": "13 st 0 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 80.0363736865,
+   "unit": "kg",
+   "text": "80.0 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 80.0363736865,
+   "unit": "lb",
+   "text": "176.5 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 80.0363736865,
+   "unit": "st",
+   "text": "12 st 8 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 99.9037194925,
+   "unit": "kg",
+   "text": "99.9 kg"
+  },
+  {
+   "kind": "weight",
+   "value": 99.9037194925,
+   "unit": "lb",
+   "text": "220.3 lb"
+  },
+  {
+   "kind": "weight",
+   "value": 99.9037194925,
+   "unit": "st",
+   "text": "15 st 10 lb"
+  },
+  {
+   "kind": "load",
+   "value": 80.0,
+   "unit": "kg",
+   "text": "80kg"
+  },
+  {
+   "kind": "load",
+   "value": 80.0,
+   "unit": "lb",
+   "text": "176.4lb"
+  },
+  {
+   "kind": "load",
+   "value": 82.5,
+   "unit": "kg",
+   "text": "82.5kg"
+  },
+  {
+   "kind": "load",
+   "value": 82.5,
+   "unit": "lb",
+   "text": "181.9lb"
+  },
+  {
+   "kind": "load",
+   "value": 102.0583,
+   "unit": "kg",
+   "text": "102.1kg"
+  },
+  {
+   "kind": "load",
+   "value": 102.0583,
+   "unit": "lb",
+   "text": "225lb"
+  },
+  {
+   "kind": "load",
+   "value": 100.0,
+   "unit": "kg",
+   "text": "100kg"
+  },
+  {
+   "kind": "load",
+   "value": 100.0,
+   "unit": "lb",
+   "text": "220.5lb"
+  },
+  {
+   "kind": "load",
+   "value": 20.0,
+   "unit": "kg",
+   "text": "20kg"
+  },
+  {
+   "kind": "load",
+   "value": 20.0,
+   "unit": "lb",
+   "text": "44.1lb"
+  },
+  {
+   "kind": "load",
+   "value": 1.25,
+   "unit": "kg",
+   "text": "1.3kg"
+  },
+  {
+   "kind": "load",
+   "value": 1.25,
+   "unit": "lb",
+   "text": "2.8lb"
+  },
+  {
+   "kind": "load",
+   "value": 2.5,
+   "unit": "kg",
+   "text": "2.5kg"
+  },
+  {
+   "kind": "load",
+   "value": 2.5,
+   "unit": "lb",
+   "text": "5.5lb"
+  },
+  {
+   "kind": "load",
+   "value": 22.5,
+   "unit": "kg",
+   "text": "22.5kg"
+  },
+  {
+   "kind": "load",
+   "value": 22.5,
+   "unit": "lb",
+   "text": "49.6lb"
+  },
+  {
+   "kind": "load",
+   "value": 61.25,
+   "unit": "kg",
+   "text": "61.3kg"
+  },
+  {
+   "kind": "load",
+   "value": 61.25,
+   "unit": "lb",
+   "text": "135lb"
+  },
+  {
+   "kind": "load",
+   "value": 140.0,
+   "unit": "kg",
+   "text": "140kg"
+  },
+  {
+   "kind": "load",
+   "value": 140.0,
+   "unit": "lb",
+   "text": "308.6lb"
+  },
+  {
+   "kind": "load",
+   "value": 102.05828325,
+   "unit": "kg",
+   "text": "102.1kg"
+  },
+  {
+   "kind": "load",
+   "value": 102.05828325,
+   "unit": "lb",
+   "text": "225lb"
+  },
+  {
+   "kind": "load",
+   "value": 61.23496995,
+   "unit": "kg",
+   "text": "61.2kg"
+  },
+  {
+   "kind": "load",
+   "value": 61.23496995,
+   "unit": "lb",
+   "text": "135lb"
+  },
+  {
+   "kind": "load",
+   "value": 20.41165665,
+   "unit": "kg",
+   "text": "20.4kg"
+  },
+  {
+   "kind": "load",
+   "value": 20.41165665,
+   "unit": "lb",
+   "text": "45lb"
+  },
+  {
+   "kind": "load",
+   "value": 1.1339809250000001,
+   "unit": "kg",
+   "text": "1.1kg"
+  },
+  {
+   "kind": "load",
+   "value": 1.1339809250000001,
+   "unit": "lb",
+   "text": "2.5lb"
+  },
+  {
+   "kind": "load",
+   "value": 0.0,
+   "unit": "kg",
+   "text": "0kg"
+  },
+  {
+   "kind": "load",
+   "value": 0.0,
+   "unit": "lb",
+   "text": "0lb"
+  },
+  {
+   "kind": "temperature",
+   "value": 21.4,
+   "unit": "c",
+   "text": "21°C"
+  },
+  {
+   "kind": "temperature",
+   "value": 21.4,
+   "unit": "f",
+   "text": "71°F"
+  },
+  {
+   "kind": "temperature",
+   "value": 21.5,
+   "unit": "c",
+   "text": "22°C"
+  },
+  {
+   "kind": "temperature",
+   "value": 21.5,
+   "unit": "f",
+   "text": "71°F"
+  },
+  {
+   "kind": "temperature",
+   "value": -0.5,
+   "unit": "c",
+   "text": "-1°C"
+  },
+  {
+   "kind": "temperature",
+   "value": -0.5,
+   "unit": "f",
+   "text": "31°F"
+  },
+  {
+   "kind": "temperature",
+   "value": 0.0,
+   "unit": "c",
+   "text": "0°C"
+  },
+  {
+   "kind": "temperature",
+   "value": 0.0,
+   "unit": "f",
+   "text": "32°F"
+  },
+  {
+   "kind": "temperature",
+   "value": -40.0,
+   "unit": "c",
+   "text": "-40°C"
+  },
+  {
+   "kind": "temperature",
+   "value": -40.0,
+   "unit": "f",
+   "text": "-40°F"
+  },
+  {
+   "kind": "temperature",
+   "value": 37.0,
+   "unit": "c",
+   "text": "37°C"
+  },
+  {
+   "kind": "temperature",
+   "value": 37.0,
+   "unit": "f",
+   "text": "99°F"
+  },
+  {
+   "kind": "temperature",
+   "value": 2.5,
+   "unit": "c",
+   "text": "3°C"
+  },
+  {
+   "kind": "temperature",
+   "value": 2.5,
+   "unit": "f",
+   "text": "37°F"
+  },
+  {
+   "kind": "temperature",
+   "value": -2.5,
+   "unit": "c",
+   "text": "-3°C"
+  },
+  {
+   "kind": "temperature",
+   "value": -2.5,
+   "unit": "f",
+   "text": "28°F"
+  },
+  {
+   "kind": "temperature",
+   "value": 15.25,
+   "unit": "c",
+   "text": "15°C"
+  },
+  {
+   "kind": "temperature",
+   "value": 15.25,
+   "unit": "f",
+   "text": "59°F"
+  },
+  {
+   "kind": "temperature",
+   "value": 30.0,
+   "unit": "c",
+   "text": "30°C"
+  },
+  {
+   "kind": "temperature",
+   "value": 30.0,
+   "unit": "f",
+   "text": "86°F"
+  },
+  {
+   "kind": "temperature",
+   "value": -17.5,
+   "unit": "c",
+   "text": "-18°C"
+  },
+  {
+   "kind": "temperature",
+   "value": -17.5,
+   "unit": "f",
+   "text": "1°F"
+  },
+  {
+   "kind": "temperature",
+   "value": 100.0,
+   "unit": "c",
+   "text": "100°C"
+  },
+  {
+   "kind": "temperature",
+   "value": 100.0,
+   "unit": "f",
+   "text": "212°F"
+  },
+  {
+   "kind": "temperature",
+   "value": 12.75,
+   "unit": "c",
+   "text": "13°C"
+  },
+  {
+   "kind": "temperature",
+   "value": 12.75,
+   "unit": "f",
+   "text": "55°F"
+  },
+  {
+   "kind": "temperature",
+   "value": 26.65,
+   "unit": "c",
+   "text": "27°C"
+  },
+  {
+   "kind": "temperature",
+   "value": 26.65,
+   "unit": "f",
+   "text": "80°F"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": 0.5,
+   "unit": "c",
+   "text": "+0.5°C"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": 0.5,
+   "unit": "f",
+   "text": "+0.9°F"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": -0.25,
+   "unit": "c",
+   "text": "-0.3°C"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": -0.25,
+   "unit": "f",
+   "text": "-0.5°F"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": 0.25,
+   "unit": "c",
+   "text": "+0.3°C"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": 0.25,
+   "unit": "f",
+   "text": "+0.5°F"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": 0.0,
+   "unit": "c",
+   "text": "0.0°C"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": 0.0,
+   "unit": "f",
+   "text": "0.0°F"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": -0.05,
+   "unit": "c",
+   "text": "-0.1°C"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": -0.05,
+   "unit": "f",
+   "text": "-0.1°F"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": 0.05,
+   "unit": "c",
+   "text": "+0.1°C"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": 0.05,
+   "unit": "f",
+   "text": "+0.1°F"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": 1.15,
+   "unit": "c",
+   "text": "+1.2°C"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": 1.15,
+   "unit": "f",
+   "text": "+2.1°F"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": -1.15,
+   "unit": "c",
+   "text": "-1.2°C"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": -1.15,
+   "unit": "f",
+   "text": "-2.1°F"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": 0.35,
+   "unit": "c",
+   "text": "+0.4°C"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": 0.35,
+   "unit": "f",
+   "text": "+0.6°F"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": 0.1,
+   "unit": "c",
+   "text": "+0.1°C"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": 0.1,
+   "unit": "f",
+   "text": "+0.2°F"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": -0.83,
+   "unit": "c",
+   "text": "-0.8°C"
+  },
+  {
+   "kind": "temperature_delta",
+   "value": -0.83,
+   "unit": "f",
+   "text": "-1.5°F"
+  },
+  {
+   "kind": "distance",
+   "value": 5.234,
+   "unit": "km",
+   "text": "5.23 km"
+  },
+  {
+   "kind": "distance",
+   "value": 5.234,
+   "unit": "mi",
+   "text": "3.25 mi"
+  },
+  {
+   "kind": "distance",
+   "value": 0.85,
+   "unit": "km",
+   "text": "850 m"
+  },
+  {
+   "kind": "distance",
+   "value": 0.85,
+   "unit": "mi",
+   "text": "0.53 mi"
+  },
+  {
+   "kind": "distance",
+   "value": 0.9995,
+   "unit": "km",
+   "text": "1.00 km"
+  },
+  {
+   "kind": "distance",
+   "value": 0.9995,
+   "unit": "mi",
+   "text": "0.62 mi"
+  },
+  {
+   "kind": "distance",
+   "value": 1.0,
+   "unit": "km",
+   "text": "1.00 km"
+  },
+  {
+   "kind": "distance",
+   "value": 1.0,
+   "unit": "mi",
+   "text": "0.62 mi"
+  },
+  {
+   "kind": "distance",
+   "value": 1.005,
+   "unit": "km",
+   "text": "1.01 km"
+  },
+  {
+   "kind": "distance",
+   "value": 1.005,
+   "unit": "mi",
+   "text": "0.62 mi"
+  },
+  {
+   "kind": "distance",
+   "value": 10.0,
+   "unit": "km",
+   "text": "10.00 km"
+  },
+  {
+   "kind": "distance",
+   "value": 10.0,
+   "unit": "mi",
+   "text": "6.21 mi"
+  },
+  {
+   "kind": "distance",
+   "value": 21.0975,
+   "unit": "km",
+   "text": "21.10 km"
+  },
+  {
+   "kind": "distance",
+   "value": 21.0975,
+   "unit": "mi",
+   "text": "13.11 mi"
+  },
+  {
+   "kind": "distance",
+   "value": 42.195,
+   "unit": "km",
+   "text": "42.20 km"
+  },
+  {
+   "kind": "distance",
+   "value": 42.195,
+   "unit": "mi",
+   "text": "26.22 mi"
+  },
+  {
+   "kind": "distance",
+   "value": 0.0005,
+   "unit": "km",
+   "text": "1 m"
+  },
+  {
+   "kind": "distance",
+   "value": 0.0005,
+   "unit": "mi",
+   "text": "0.00 mi"
+  },
+  {
+   "kind": "distance",
+   "value": 3.125,
+   "unit": "km",
+   "text": "3.13 km"
+  },
+  {
+   "kind": "distance",
+   "value": 3.125,
+   "unit": "mi",
+   "text": "1.94 mi"
+  },
+  {
+   "kind": "distance",
+   "value": 16.09344,
+   "unit": "km",
+   "text": "16.09 km"
+  },
+  {
+   "kind": "distance",
+   "value": 16.09344,
+   "unit": "mi",
+   "text": "10.00 mi"
+  },
+  {
+   "kind": "distance",
+   "value": 0.5,
+   "unit": "km",
+   "text": "500 m"
+  },
+  {
+   "kind": "distance",
+   "value": 0.5,
+   "unit": "mi",
+   "text": "0.31 mi"
+  },
+  {
+   "kind": "distance",
+   "value": 100.0,
+   "unit": "km",
+   "text": "100.00 km"
+  },
+  {
+   "kind": "distance",
+   "value": 100.0,
+   "unit": "mi",
+   "text": "62.14 mi"
+  },
+  {
+   "kind": "distance",
+   "value": 2.675,
+   "unit": "km",
+   "text": "2.68 km"
+  },
+  {
+   "kind": "distance",
+   "value": 2.675,
+   "unit": "mi",
+   "text": "1.66 mi"
+  },
+  {
+   "kind": "height",
+   "value": 180,
+   "unit": "cm",
+   "text": "180 cm"
+  },
+  {
+   "kind": "height",
+   "value": 180,
+   "unit": "ftin",
+   "text": "5′11″"
+  },
+  {
+   "kind": "height",
+   "value": 168,
+   "unit": "cm",
+   "text": "168 cm"
+  },
+  {
+   "kind": "height",
+   "value": 168,
+   "unit": "ftin",
+   "text": "5′6″"
+  },
+  {
+   "kind": "height",
+   "value": 182.88,
+   "unit": "cm",
+   "text": "183 cm"
+  },
+  {
+   "kind": "height",
+   "value": 182.88,
+   "unit": "ftin",
+   "text": "6′0″"
+  },
+  {
+   "kind": "height",
+   "value": 152.4,
+   "unit": "cm",
+   "text": "152 cm"
+  },
+  {
+   "kind": "height",
+   "value": 152.4,
+   "unit": "ftin",
+   "text": "5′0″"
+  },
+  {
+   "kind": "height",
+   "value": 175.26,
+   "unit": "cm",
+   "text": "175 cm"
+  },
+  {
+   "kind": "height",
+   "value": 175.26,
+   "unit": "ftin",
+   "text": "5′9″"
+  },
+  {
+   "kind": "height",
+   "value": 157.48,
+   "unit": "cm",
+   "text": "157 cm"
+  },
+  {
+   "kind": "height",
+   "value": 157.48,
+   "unit": "ftin",
+   "text": "5′2″"
+  },
+  {
+   "kind": "height",
+   "value": 190.5,
+   "unit": "cm",
+   "text": "191 cm"
+  },
+  {
+   "kind": "height",
+   "value": 190.5,
+   "unit": "ftin",
+   "text": "6′3″"
+  },
+  {
+   "kind": "height",
+   "value": 160.02,
+   "unit": "cm",
+   "text": "160 cm"
+  },
+  {
+   "kind": "height",
+   "value": 160.02,
+   "unit": "ftin",
+   "text": "5′3″"
+  },
+  {
+   "kind": "height",
+   "value": 172.72,
+   "unit": "cm",
+   "text": "173 cm"
+  },
+  {
+   "kind": "height",
+   "value": 172.72,
+   "unit": "ftin",
+   "text": "5′8″"
+  },
+  {
+   "kind": "height",
+   "value": 199.39,
+   "unit": "cm",
+   "text": "199 cm"
+  },
+  {
+   "kind": "height",
+   "value": 199.39,
+   "unit": "ftin",
+   "text": "6′7″"
+  },
+  {
+   "kind": "height",
+   "value": 100,
+   "unit": "cm",
+   "text": "100 cm"
+  },
+  {
+   "kind": "height",
+   "value": 100,
+   "unit": "ftin",
+   "text": "3′3″"
+  },
+  {
+   "kind": "height",
+   "value": 250,
+   "unit": "cm",
+   "text": "250 cm"
+  },
+  {
+   "kind": "height",
+   "value": 250,
+   "unit": "ftin",
+   "text": "8′2″"
+  },
+  {
+   "kind": "height",
+   "value": 170.5,
+   "unit": "cm",
+   "text": "171 cm"
+  },
+  {
+   "kind": "height",
+   "value": 170.5,
+   "unit": "ftin",
+   "text": "5′7″"
+  },
+  {
+   "kind": "height",
+   "value": 176.53,
+   "unit": "cm",
+   "text": "177 cm"
+  },
+  {
+   "kind": "height",
+   "value": 176.53,
+   "unit": "ftin",
+   "text": "5′10″"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+Processing your DNA file hit a problem. We've been notified and are looking into it. You don't need to upload it again unless we ask.
+
+Go to DNA:
+${site_url}/dna
+
+Autome

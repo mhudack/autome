@@ -1,0 +1,5 @@
+{
+ "code": "no_nutrition",
+ "error": "UnsupportedFormat",
+ "message": "This MyFitnessPal export has no nutrition file. Exercise and measurement files aren't imported."
+}

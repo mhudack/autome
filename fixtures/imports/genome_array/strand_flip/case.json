@@ -1,0 +1,71 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "flip.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 400,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 403,
+  "sites": [
+   {
+    "call": "AC",
+    "chrom": "chr1",
+    "expect": {
+     "reason": "strand_mismatch",
+     "status": "no_call"
+    },
+    "id": "rs1801131",
+    "in": "1:11854476",
+    "label": "MTHFR A1298C",
+    "pos": 11794419
+   },
+   {
+    "call": "CC",
+    "chrom": "chr6",
+    "expect": {
+     "reason": "strand_mismatch",
+     "status": "no_call"
+    },
+    "id": "rs1800562",
+    "in": "6:26093141",
+    "label": "HFE C282Y",
+    "pos": 26092913
+   },
+   {
+    "call": "CC",
+    "chrom": "chr19",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs7412",
+    "in": "19:45412079",
+    "label": "APOE",
+    "pos": 44908822
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "5f07ee12c5454d1fdeb1616c3852af4d8aa5c85e5020b409a03c57777eafc465",
+   "kind": "array",
+   "vendor": "23andme"
+  }
+ },
+ "provenance": {
+  "description": "calls that fit only after complementing \u2192 no_call, never flipped",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 515
+ }
+}

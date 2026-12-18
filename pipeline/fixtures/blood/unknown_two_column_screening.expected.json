@@ -1,0 +1,129 @@
+{
+  "fixture": "unknown_two_column_screening.pdf",
+  "lab_name": "Community Health Fair",
+  "test_date": "2025-08-12",
+  "lab_no": null,
+  "biomarkers": [
+    {
+      "name": "Total Cholesterol",
+      "value": 196.0,
+      "value_text": "196",
+      "unit": "mg/dL",
+      "range_low": null,
+      "range_high": 200,
+      "range_text": "<200",
+      "flag": null
+    },
+    {
+      "name": "HDL",
+      "value": 47.0,
+      "value_text": "47",
+      "unit": "mg/dL",
+      "range_low": 40,
+      "range_high": null,
+      "range_text": "40+",
+      "flag": null
+    },
+    {
+      "name": "LDL (calc.)",
+      "value": 121.0,
+      "value_text": "121",
+      "unit": "mg/dL",
+      "range_low": null,
+      "range_high": 130,
+      "range_text": "<130",
+      "flag": null
+    },
+    {
+      "name": "Triglycerides",
+      "value": 141.0,
+      "value_text": "141",
+      "unit": "mg/dL",
+      "range_low": null,
+      "range_high": 150,
+      "range_text": "<150",
+      "flag": null
+    },
+    {
+      "name": "Glucose (fasting)",
+      "value": 103.0,
+      "value_text": "103",
+      "unit": "mg/dL",
+      "range_low": 70,
+      "range_high": 99,
+      "range_text": "70-99",
+      "flag": "H"
+    },
+    {
+      "name": "HbA1c",
+      "value": 5.5,
+      "value_text": "5.5",
+      "unit": "%",
+      "range_low": null,
+      "range_high": 5.7,
+      "range_text": "<5.7",
+      "flag": null
+    },
+    {
+      "name": "Hemoglobin",
+      "value": 13.1,
+      "value_text": "13.1",
+      "unit": "g/dL",
+      "range_low": 13.5,
+      "range_high": 17.5,
+      "range_text": "13.5-17.5",
+      "flag": "L"
+    },
+    {
+      "name": "Hematocrit",
+      "value": 40.2,
+      "value_text": "40.2",
+      "unit": "%",
+      "range_low": 41,
+      "range_high": 53,
+      "range_text": "41-53",
+      "flag": "L"
+    },
+    {
+      "name": "Platelets",
+      "value": 265.0,
+      "value_text": "265",
+      "unit": "K/uL",
+      "range_low": 150,
+      "range_high": 400,
+      "range_text": "150-400",
+      "flag": null
+    },
+    {
+      "name": "TSH",
+      "value": 2.8,
+      "value_text": "2.8",
+      "unit": "uIU/mL",
+      "range_low": 0.4,
+      "range_high": 4.0,
+      "range_text": "0.4-4.0",
+      "flag": null
+    },
+    {
+      "name": "PSA, total",
+      "value": 0.9,
+      "value_text": "0.9",
+      "unit": "ng/mL",
+      "range_low": 0,
+      "range_high": 4.0,
+      "range_text": "0-4.0",
+      "flag": null
+    },
+    {
+      "name": "Vit. D (25-OH)",
+      "value": 41.0,
+      "value_text": "41",
+      "unit": "ng/mL",
+      "range_low": 30,
+      "range_high": 100,
+      "range_text": "30-100",
+      "flag": null
+    }
+  ],
+  "notes": "Two tables share baselines, so every pdfplumber line holds one row from each table. Meant for the vision fallback."
+}

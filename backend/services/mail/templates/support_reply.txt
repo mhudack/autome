@@ -1,0 +1,8 @@
+You have a reply to your support request.
+
+Replies to this email don't reach this thread.
+
+Read it in Autome:
+${site_url}/support/${request_id}
+
+Autome

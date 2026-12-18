@@ -1,0 +1,250 @@
+{
+ "about": "CYP2C19 *1/*2, ancestry not confident, *9 and *35 not on the chip",
+ "ancestry": {
+  "confident": false,
+  "superpopulation": "EUR"
+ },
+ "pgx_alleles": "pipeline/data/pgx_alleles_3.4.0.json",
+ "positions": [
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94761900,
+   "rsid": "rs12248560"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94762706,
+   "rsid": "rs28399504"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94762712,
+   "rsid": "rs367543002"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94762715,
+   "rsid": "rs367543003"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94762755,
+   "rsid": "rs55752064"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94762760,
+   "rsid": "rs17882687"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94762788,
+   "rsid": "rs1564656981"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94762856,
+   "rsid": "rs1564657013"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94775106,
+   "rsid": "rs145328984"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94775121,
+   "rsid": "rs1564660997"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94775160,
+   "rsid": "rs118203756"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94775185,
+   "rsid": "rs1288601658"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94775367,
+   "rsid": "rs12769205"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94775416,
+   "rsid": "rs41291556"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94775423,
+   "rsid": "rs17885179"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94775453,
+   "rsid": "rs72552267"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94775489,
+   "rsid": "rs17884712"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94775507,
+   "rsid": "rs58973490"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94780544,
+   "rsid": "rs57700608"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94780574,
+   "rsid": "rs140278421"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94780579,
+   "rsid": "rs370803989"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94780653,
+   "rsid": "rs4986893"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94781858,
+   "rsid": "rs6413438"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94781859,
+   "rsid": "rs4244285"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94781944,
+   "rsid": "rs375781227"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94781999,
+   "rsid": "rs72558186"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94842861,
+   "rsid": "rs138142612"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94842866,
+   "rsid": "rs3758581"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94842879,
+   "rsid": "rs118203757"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94842995,
+   "rsid": "rs113934938"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94849995,
+   "rsid": "rs17879685"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94852738,
+   "rsid": "rs56337013"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94852765,
+   "rsid": "rs192154563"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94852785,
+   "rsid": "rs118203759"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C19",
+   "pos": 94852914,
+   "rsid": "rs55640102"
+  }
+ ],
+ "rows": [
+  {
+   "alt": ".",
+   "chrom": "chr10",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 94761900,
+   "ref": "N",
+   "rsid": "rs12248560"
+  },
+  {
+   "alt": ".",
+   "chrom": "chr10",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 94780653,
+   "ref": "N",
+   "rsid": "rs4986893"
+  },
+  {
+   "alt": ".",
+   "chrom": "chr10",
+   "genotype": "0/1",
+   "no_call_reason": null,
+   "pos": 94781859,
+   "ref": "N",
+   "rsid": "rs4244285"
+  }
+ ],
+ "sex": "female"
+}

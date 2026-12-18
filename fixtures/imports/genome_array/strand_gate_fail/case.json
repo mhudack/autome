@@ -1,0 +1,17 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "error": "MalformedInput",
+  "outcome": "error"
+ },
+ "filename": "flipped.txt",
+ "input": "input.txt",
+ "provenance": {
+  "description": "every call on the minus strand: build/strand mismatch",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 516
+ }
+}

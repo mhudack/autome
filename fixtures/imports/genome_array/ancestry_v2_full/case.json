@@ -1,0 +1,197 @@
+{
+ "detect": {
+  "contains": "ancestry"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "AncestryDNA.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 689,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 701,
+  "sex": "male",
+  "sites": [
+   {
+    "call": "GA",
+    "chrom": "chr1",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs1801133",
+    "in": "1:11856378",
+    "label": "MTHFR C677T",
+    "pos": 11796321
+   },
+   {
+    "call": "CC",
+    "chrom": "chr7",
+    "expect": {
+     "alt": "C",
+     "genotype": "1/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "homozygous_alt"
+    },
+    "id": "rs776746",
+    "in": "7:99270539",
+    "label": "CYP3A5*3",
+    "pos": 99672916
+   },
+   {
+    "call": "--",
+    "chrom": "chr12",
+    "expect": {
+     "reason": "no_call",
+     "status": "no_call"
+    },
+    "id": "rs4149056",
+    "in": "12:21331549",
+    "label": "SLCO1B1",
+    "pos": 21178615
+   },
+   {
+    "call": "TC",
+    "chrom": "chr19",
+    "expect": {
+     "alt": "C",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs429358",
+    "in": "19:45411941",
+    "label": "APOE",
+    "pos": 44908684
+   },
+   {
+    "call": "CC",
+    "chrom": "chr19",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs7412",
+    "in": "19:45412079",
+    "label": "APOE",
+    "pos": 44908822
+   },
+   {
+    "call": "CG",
+    "chrom": "chrX",
+    "expect": {
+     "alt": "G",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": true,
+     "zygosity": "heterozygous"
+    },
+    "id": "i9000003",
+    "in": "X:2699000",
+    "label": "code 25 inside PAR1: diploid, even in a male",
+    "pos": 2780959
+   },
+   {
+    "call": "CC",
+    "expect": {
+     "reason": "par_out_of_range",
+     "status": "skip"
+    },
+    "id": "i9000004",
+    "in": "X:3000000",
+    "label": "code 25 outside PAR1/PAR2: a parse error for the row"
+   },
+   {
+    "call": "T",
+    "chrom": "chrX",
+    "expect": {
+     "alt": "T",
+     "genotype": "1",
+     "status": "call",
+     "zygosity": "hemizygous"
+    },
+    "id": "rs1050828",
+    "in": "X:153764217",
+    "label": "G6PD",
+    "pos": 154536002
+   },
+   {
+    "call": "A",
+    "chrom": "chrY",
+    "expect": {
+     "genotype": "0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs9786184",
+    "in": "Y:2887824",
+    "label": "Y SNP",
+    "pos": 3019783
+   },
+   {
+    "call": "AG",
+    "chrom": "chrY",
+    "expect": {
+     "reason": "heterozygous_haploid",
+     "status": "no_call"
+    },
+    "id": "rs2032658",
+    "in": "Y:15581983",
+    "label": "Y SNP (large shift)",
+    "pos": 13470103
+   },
+   {
+    "call": "G",
+    "chrom": "chrM",
+    "expect": {
+     "alt": "G",
+     "genotype": "1",
+     "status": "call",
+     "zygosity": "hemizygous"
+    },
+    "id": "rs267606617",
+    "in": "MT:1555",
+    "label": "MT-RNR1 m.1555",
+    "pos": 1555
+   },
+   {
+    "call": "A",
+    "chrom": "chrM",
+    "expect": {
+     "genotype": "0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs199474657",
+    "in": "MT:3243",
+    "label": "MT-TL1 m.3243",
+    "pos": 3243
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "chip": "ancestry_v2",
+   "file_sha256": "7dc2b321d29a1b8233d687d0469d498bf8793410803749d07f15e4b51a81e455",
+   "kind": "array",
+   "vendor": "ancestry"
+  }
+ },
+ "provenance": {
+  "description": "AncestryDNA v2, male, codes 23/24/25/26",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 527
+ }
+}

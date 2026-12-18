@@ -1,0 +1,20 @@
+{
+ "about": "UGT1A1 (TA repeat never on a chip) and CYP2D6 (copy number) as before",
+ "genes": {
+  "CYP2D6": {
+   "coverage_note": null,
+   "diplotype": null,
+   "phenotype": null,
+   "status": "not_callable",
+   "variants_detected": []
+  },
+  "UGT1A1": {
+   "coverage_note": null,
+   "diplotype": null,
+   "phenotype": null,
+   "status": "not_determined",
+   "variants_detected": []
+  }
+ },
+ "recommendations": {}
+}

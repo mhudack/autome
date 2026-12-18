@@ -1,0 +1,102 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "dups.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 2000,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 2005,
+  "sites": [
+   {
+    "call": "GA",
+    "chrom": "chr1",
+    "expect": {
+     "reason": "duplicate",
+     "status": "skip"
+    },
+    "group": "agreeing",
+    "id": "i9000006",
+    "in": "1:11856378",
+    "label": "duplicate probe, agrees; the rs id is kept",
+    "pos": 11796321
+   },
+   {
+    "call": "GA",
+    "chrom": "chr1",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "group": "agreeing",
+    "id": "rs1801133",
+    "in": "1:11856378",
+    "label": "MTHFR C677T",
+    "pos": 11796321
+   },
+   {
+    "call": "GG",
+    "chrom": "chr10",
+    "expect": {
+     "reason": "discordant_probes",
+     "status": "no_call"
+    },
+    "group": "discordant",
+    "id": "i9000002",
+    "in": "10:96541616",
+    "label": "duplicate probe, disagrees",
+    "pos": 94781859
+   },
+   {
+    "call": "GA",
+    "chrom": "chr10",
+    "expect": {
+     "reason": "discordant_probes",
+     "status": "no_call"
+    },
+    "group": "discordant",
+    "id": "rs4244285",
+    "in": "10:96541616",
+    "label": "CYP2C19*2",
+    "pos": 94781859
+   },
+   {
+    "call": "CC",
+    "chrom": "chr19",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs7412",
+    "in": "19:45412079",
+    "label": "APOE",
+    "pos": 44908822
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "78b2abb71f661b8fddf2ee03d81826d8b592300c0b7a28fb31396bf804cdc37f",
+   "kind": "array",
+   "vendor": "23andme"
+  }
+ },
+ "provenance": {
+  "description": "discordant and agreeing duplicate probes at one GRCh38 position",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 511
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "error": "MalformedInput",
+  "outcome": "error"
+ },
+ "filename": "mt.txt",
+ "input": "input.txt",
+ "provenance": {
+  "description": "MT calls that do not match rCRS (< 95%)",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 533
+ }
+}

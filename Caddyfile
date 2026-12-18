@@ -1,0 +1,146 @@
+{
+	# Fly/Cloudflare terminate TLS — Caddy just does HTTP routing
+	auto_https off
+	http_port 8080
+}
+
+:8080 {
+	# Compress origin→Cloudflare responses (especially large /api/* JSON payloads).
+	encode zstd gzip
+
+	# Security headers on every response. TLS is terminated upstream
+	# (Cloudflare/Fly) so the public hop is always HTTPS — HSTS is safe to
+	# advertise. includeSubDomains/preload are deliberately omitted so this
+	# can't take down sibling services.
+	#
+	# The CSP was the follow-up this comment used to promise (security audit
+	# III, finding 6). What made it safe to enforce rather than report: the
+	# built bundle has no inline script, no `new Function(`, no `eval(` and no
+	# workers, so `script-src 'self'` breaks nothing. Checked against
+	# dist/assets rather than assumed.
+	#
+	#   style-src  'unsafe-inline' — Tailwind ships a stylesheet, but React
+	#              and the chart libraries set style properties directly.
+	#   img-src    https: — book covers and album art come from whatever host
+	#              the retailer uses. blob: is the wiki image loader, which
+	#              fetches with a bearer token and hands back an object URL.
+	#   connect-src 'self' https://*.r2.cloudflarestorage.com — the API is
+	#              same-origin; workout video uploads PUT directly to presigned
+	#              private Cloudflare R2 URLs (HUD-504). The external links in
+	#              the UI are anchors, which CSP does not govern.
+	#   frame-src  'self' for the imaging report's inline PDF preview, and
+	#              the two hosts a wiki embed is ever built on (HUD-562,
+	#              frontend/src/lib/embeds.ts): YouTube's no-cookie player
+	#              and Google Docs/Sheets/Slides previews. Setting frame-src
+	#              replaces default-src for frames, so 'self' must be named.
+	#
+	# `?` sets it only when the app didn't: the operator email preview
+	# (routers/email_admin.py) sends a stricter one of its own, which would
+	# otherwise be overwritten with this looser one.
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "geolocation=(), microphone=(), camera=()"
+		?Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https://*.r2.cloudflarestorage.com; font-src 'self' data:; connect-src 'self' https://*.r2.cloudflarestorage.com; frame-src 'self' https://www.youtube-nocookie.com https://docs.google.com"
+		-Server
+	}
+
+	# Optional Cloudflare origin verification: when CF_ORIGIN_SECRET is set,
+	# IP answer anyone, which skips Cloudflare's WAF and lets a caller choose
+	# its own CF-Connecting-IP — the address every rate limit keys on. A
+	# Cloudflare Transform Rule adds X-Origin-Verify to each request for
+	# requests without the matching secret header stop here.
+	#
+	# Here rather than in FastAPI: the app's own loopback callers (each
+	# person's Claude reaching /api/mcp, the cron scripts) talk to uvicorn on
+	# 127.0.0.1:8001 and never pass through Caddy, and this also covers the
+	# /ingest proxy. /health stays open for Fly's check and for telling a
+	# Cloudflare problem from an origin one. With CF_ORIGIN_SECRET unset the
+	# matcher never fires, so this ships before Cloudflare is configured.
+	@direct {
+		expression `{env.CF_ORIGIN_SECRET} != "" && {http.request.header.X-Origin-Verify} != {env.CF_ORIGIN_SECRET}`
+		not path /health /healthz
+	}
+
+	# The blood-test upload takes one PDF of at most 20 MB, and the app checks
+	# Content-Length before reading the body. A chunked body has no length to
+	# check, so it is capped here instead: past 25 MB the read fails and the
+	# request is refused before uvicorn spools the rest (HUD-28 security N2).
+	# This route only; the genome and imaging uploads are far larger.
+	@blood_test_upload path /api/upload/blood-test
+
+	# Loopback-only routes: the cron scripts dial uvicorn on 127.0.0.1:8001
+	# directly and never come through Caddy, so anything for these paths that
+	# reaches Caddy is from outside. The app checks the cron token as well;
+	# this stops the request before it gets there (HUD-55 security M2).
+	@loopback_only path /api/internal/* /api/insights/life/daily
+
+	# route keeps the order as written; Caddy's default ordering would run
+	# handle_path /ingest before the refusal.
+	route {
+		respond @loopback_only "Not found" 404
+		respond @direct "Forbidden" 403
+
+		request_body @blood_test_upload {
+			max_size 25MB
+		}
+
+		# Product analytics (frontend/src/lib/analytics.ts), first-party: the CSP
+		# allows same-origin connections only, and blockers leave our own paths
+		# alone. Our cookies never go to PostHog — the session cookie would be
+		# sent along with every event otherwise. The visitor's address comes from
+		# Cloudflare so PostHog's geolocation sees them, not fly-proxy.
+		handle_path /ingest/static/* {
+			rewrite * /static{path}
+			reverse_proxy https://us-assets.i.posthog.com {
+				header_up Host us-assets.i.posthog.com
+				header_up -Cookie
+				header_up -X-Origin-Verify
+			}
+		}
+		handle_path /ingest/* {
+			reverse_proxy https://us.i.posthog.com {
+				header_up Host us.i.posthog.com
+				header_up -Cookie
+				header_up -X-Origin-Verify
+				header_up X-Forwarded-For {http.request.header.CF-Connecting-IP}
+			}
+		}
+
+		# Serve content-hashed frontend assets directly from disk via Caddy's
+		# file_server instead of proxying through single-worker uvicorn (HUD-536).
+		# Placed strictly after `respond @direct` so Cloudflare origin verification
+		# and top-level security headers still apply; Caddy resolves the
+		# /data/frontend-dist/current symlink per request, preserving atomic
+		# hot-reloads from scripts/server-reload.sh.
+		handle /assets/* {
+			root * /data/frontend-dist/current
+			header Cache-Control "public, max-age=31536000, immutable"
+			file_server
+		}
+
+		handle {
+			reverse_proxy 127.0.0.1:8001 {
+				header_up X-Forwarded-Proto https
+				header_up -X-Origin-Verify
+				# The visitor's address, from Cloudflare. Without it every request
+				# reached uvicorn from fly-proxy's address, so each rate limit was
+				# one bucket for the whole internet. A request that didn't come
+				# through Cloudflare has no such header; uvicorn then sees Caddy's
+				# peer, which is acceptable for a limit.
+				header_up X-Forwarded-For {http.request.header.CF-Connecting-IP}
+
+				# Caddy binds :8080 in a couple of seconds; uvicorn needs ~30s more to
+				# import the app. In that gap fly-proxy sees an open port, forwards a
+				# request, and the dial to :8001 is refused — which is why every deploy
+				# served 502s for the first half-minute. Hold those requests and retry
+				# the upstream instead of failing them: nothing has been written to the
+				# backend yet, so a dial failure is safe to retry.
+				lb_try_duration 45s
+				lb_try_interval 500ms
+			}
+		}
+	}
+}

@@ -1,0 +1,768 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "genome_v5_Full_20260101.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 2289,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 2342,
+  "sex": "male",
+  "sites": [
+   {
+    "call": "TG",
+    "chrom": "chr1",
+    "expect": {
+     "alt": "G",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs1801131",
+    "in": "1:11854476",
+    "label": "MTHFR A1298C",
+    "pos": 11794419
+   },
+   {
+    "call": "GA",
+    "chrom": "chr1",
+    "expect": {
+     "reason": "duplicate",
+     "status": "skip"
+    },
+    "group": "agreeing",
+    "id": "i9000006",
+    "in": "1:11856378",
+    "label": "duplicate probe, agrees; the rs id is kept",
+    "pos": 11796321
+   },
+   {
+    "call": "GA",
+    "chrom": "chr1",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "group": "agreeing",
+    "id": "rs1801133",
+    "in": "1:11856378",
+    "label": "MTHFR C677T",
+    "pos": 11796321
+   },
+   {
+    "call": "TC",
+    "chrom": "chr1",
+    "expect": {
+     "alt": "C",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs34612342",
+    "in": "1:45798475",
+    "label": "MUTYH Y179C",
+    "pos": 45332803
+   },
+   {
+    "call": "TT",
+    "chrom": "chr1",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs67376798",
+    "in": "1:97547947",
+    "label": "DPYD D949V",
+    "pos": 97082391
+   },
+   {
+    "call": "CC",
+    "chrom": "chr1",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs3918290",
+    "in": "1:97915614",
+    "label": "DPYD*2A",
+    "pos": 97450058
+   },
+   {
+    "call": "AA",
+    "chrom": "chr1",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs55886062",
+    "in": "1:97981343",
+    "label": "DPYD*13",
+    "pos": 97515787
+   },
+   {
+    "call": "CC",
+    "chrom": "chr1",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs6025",
+    "in": "1:169519049",
+    "label": "F5 Leiden",
+    "pos": 169549811
+   },
+   {
+    "call": "CC",
+    "chrom": "chr9",
+    "expect": {
+     "reason": "liftover_other_chrom",
+     "status": "no_call"
+    },
+    "id": "i9000001",
+    "in": "1:223738053",
+    "label": "liftover_other_chrom",
+    "pos": 136045712
+   },
+   {
+    "call": "AG",
+    "chrom": "chr2",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs4988235",
+    "in": "2:136608646",
+    "label": "MCM6/LCT",
+    "pos": 135851076
+   },
+   {
+    "call": "GG",
+    "chrom": "chr2",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs4148323",
+    "in": "2:234669144",
+    "label": "UGT1A1*6",
+    "pos": 233760498
+   },
+   {
+    "call": "GT",
+    "chrom": "chr4",
+    "expect": {
+     "alt": "T",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs2231142",
+    "in": "4:89052323",
+    "label": "ABCG2",
+    "pos": 88131171
+   },
+   {
+    "call": "TC",
+    "chrom": "chr4",
+    "expect": {
+     "alt": "C",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs1229984",
+    "in": "4:100239319",
+    "label": "ADH1B",
+    "pos": 99318162
+   },
+   {
+    "call": "TC",
+    "chrom": "chr6",
+    "expect": {
+     "alt": "C",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs1142345",
+    "in": "6:18130918",
+    "label": "TPMT*3C",
+    "pos": 18130687
+   },
+   {
+    "call": "CT",
+    "chrom": "chr6",
+    "expect": {
+     "alt": "T",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs1800460",
+    "in": "6:18139228",
+    "label": "TPMT*3B",
+    "pos": 18138997
+   },
+   {
+    "call": "CC",
+    "chrom": "chr6",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs1800462",
+    "in": "6:18143955",
+    "label": "TPMT*2",
+    "pos": 18143724
+   },
+   {
+    "call": "CG",
+    "chrom": "chr6",
+    "expect": {
+     "alt": "G",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": true,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs1799945",
+    "in": "6:26091179",
+    "label": "HFE H63D",
+    "pos": 26090951
+   },
+   {
+    "call": "CC",
+    "chrom": "chr6",
+    "expect": {
+     "reason": "strand_mismatch",
+     "status": "no_call"
+    },
+    "id": "rs1800562",
+    "in": "6:26093141",
+    "label": "HFE C282Y",
+    "pos": 26092913
+   },
+   {
+    "call": "AG",
+    "chrom": "chr7",
+    "expect": {
+     "alt": "G",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs1045642",
+    "in": "7:87138645",
+    "label": "ABCB1",
+    "pos": 87509329
+   },
+   {
+    "call": "CC",
+    "chrom": "chr7",
+    "expect": {
+     "alt": "C",
+     "genotype": "1/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "homozygous_alt"
+    },
+    "id": "rs776746",
+    "in": "7:99270539",
+    "label": "CYP3A5*3",
+    "pos": 99672916
+   },
+   {
+    "call": "DI",
+    "expect": {
+     "reason": "indel_unresolved",
+     "status": "skip"
+    },
+    "id": "rs121908745",
+    "in": "7:117199643",
+    "label": "CFTR I507del 2 bp from F508del"
+   },
+   {
+    "call": "DI",
+    "chrom": "chr7",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "ref": "ATCT",
+     "status": "call",
+     "zygosity": "heterozygous"
+    },
+    "id": "i3000001",
+    "in": "7:117199645",
+    "label": "CFTR F508del",
+    "pos": 117559590
+   },
+   {
+    "call": "CT",
+    "chrom": "chr10",
+    "expect": {
+     "alt": "T",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs12248560",
+    "in": "10:96521657",
+    "label": "CYP2C19*17",
+    "pos": 94761900
+   },
+   {
+    "call": "GG",
+    "chrom": "chr10",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs4986893",
+    "in": "10:96540410",
+    "label": "CYP2C19*3",
+    "pos": 94780653
+   },
+   {
+    "call": "GG",
+    "chrom": "chr10",
+    "expect": {
+     "reason": "discordant_probes",
+     "status": "no_call"
+    },
+    "group": "discordant",
+    "id": "i9000002",
+    "in": "10:96541616",
+    "label": "duplicate probe, disagrees",
+    "pos": 94781859
+   },
+   {
+    "call": "GA",
+    "chrom": "chr10",
+    "expect": {
+     "reason": "discordant_probes",
+     "status": "no_call"
+    },
+    "group": "discordant",
+    "id": "rs4244285",
+    "in": "10:96541616",
+    "label": "CYP2C19*2",
+    "pos": 94781859
+   },
+   {
+    "call": "AT",
+    "chrom": "chr10",
+    "expect": {
+     "reason": "nonref_het",
+     "status": "no_call"
+    },
+    "id": "rs1799853",
+    "in": "10:96702047",
+    "label": "CYP2C9*2",
+    "pos": 94942290
+   },
+   {
+    "call": "AA",
+    "chrom": "chr10",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs1057910",
+    "in": "10:96741053",
+    "label": "CYP2C9*3",
+    "pos": 94981296
+   },
+   {
+    "call": "GA",
+    "chrom": "chr11",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs1799963",
+    "in": "11:46761055",
+    "label": "F2",
+    "pos": 46739505
+   },
+   {
+    "call": "--",
+    "chrom": "chr12",
+    "expect": {
+     "reason": "no_call",
+     "status": "no_call"
+    },
+    "id": "rs4149056",
+    "in": "12:21331549",
+    "label": "SLCO1B1",
+    "pos": 21178615
+   },
+   {
+    "call": "GG",
+    "chrom": "chr12",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs671",
+    "in": "12:112241766",
+    "label": "ALDH2",
+    "pos": 111803962
+   },
+   {
+    "call": "DI",
+    "expect": {
+     "reason": "indel_unresolved",
+     "status": "skip"
+    },
+    "id": "i9000009",
+    "in": "13:32914438",
+    "label": "uncurated i-id at the BRCA2 6174delT position"
+   },
+   {
+    "call": "I",
+    "chrom": "chr13",
+    "expect": {
+     "reason": "no_call",
+     "status": "no_call"
+    },
+    "id": "rs80359550",
+    "in": "13:32914438",
+    "label": "BRCA2 6174delT",
+    "pos": 32340300
+   },
+   {
+    "call": "CC",
+    "chrom": "chr13",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs116855232",
+    "in": "13:48619855",
+    "label": "NUDT15",
+    "pos": 48045719
+   },
+   {
+    "call": "TC",
+    "expect": {
+     "reason": "liftover_unmapped",
+     "status": "skip"
+    },
+    "id": "rs8007326",
+    "in": "14:106547626",
+    "label": "lift failure"
+   },
+   {
+    "call": "CT",
+    "chrom": "chr16",
+    "expect": {
+     "alt": "T",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs9923231",
+    "in": "16:31107689",
+    "label": "VKORC1",
+    "pos": 31096368
+   },
+   {
+    "call": "TA",
+    "chrom": "chr16",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": true,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs9939609",
+    "in": "16:53820527",
+    "label": "FTO",
+    "pos": 53786615
+   },
+   {
+    "call": "AC",
+    "chrom": "chr17",
+    "expect": {
+     "alt": "C",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs28897672",
+    "in": "17:41258504",
+    "label": "BRCA1 C61G",
+    "pos": 43106487
+   },
+   {
+    "call": "DI",
+    "chrom": "chr17",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "ref": "ACT",
+     "status": "call",
+     "zygosity": "heterozygous"
+    },
+    "id": "rs80357914",
+    "in": "17:41276045",
+    "label": "BRCA1 185delAG",
+    "pos": 43124027
+   },
+   {
+    "call": "DI",
+    "expect": {
+     "reason": "indel_unresolved",
+     "status": "skip"
+    },
+    "id": "rs80357783",
+    "in": "17:41276048",
+    "label": "BRCA1 insertion 3 bp from 185delAG"
+   },
+   {
+    "call": "GA",
+    "chrom": "chr18",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs76992529",
+    "in": "18:29178618",
+    "label": "TTR V122I",
+    "pos": 31598655
+   },
+   {
+    "call": "CT",
+    "chrom": "chr19",
+    "expect": {
+     "alt": "T",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs2108622",
+    "in": "19:15990431",
+    "label": "CYP4F2",
+    "pos": 15879621
+   },
+   {
+    "call": "CT",
+    "chrom": "chr19",
+    "expect": {
+     "alt": "T",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs12979860",
+    "in": "19:39738787",
+    "label": "IFNL3",
+    "pos": 39248147
+   },
+   {
+    "call": "TC",
+    "chrom": "chr19",
+    "expect": {
+     "alt": "C",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs429358",
+    "in": "19:45411941",
+    "label": "APOE",
+    "pos": 44908684
+   },
+   {
+    "call": "CC",
+    "chrom": "chr19",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs7412",
+    "in": "19:45412079",
+    "label": "APOE",
+    "pos": 44908822
+   },
+   {
+    "call": "AG",
+    "chrom": "chr22",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs16947",
+    "in": "22:42523943",
+    "label": "CYP2D6*2",
+    "pos": 42127941
+   },
+   {
+    "call": "CT",
+    "chrom": "chr22",
+    "expect": {
+     "alt": "T",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs3892097",
+    "in": "22:42524947",
+    "label": "CYP2D6*4",
+    "pos": 42128945
+   },
+   {
+    "call": "GG",
+    "chrom": "chr22",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs1065852",
+    "in": "22:42526694",
+    "label": "CYP2D6*10",
+    "pos": 42130692
+   },
+   {
+    "call": "T",
+    "chrom": "chrX",
+    "expect": {
+     "alt": "T",
+     "genotype": "1",
+     "status": "call",
+     "zygosity": "hemizygous"
+    },
+    "id": "rs1050828",
+    "in": "X:153764217",
+    "label": "G6PD",
+    "pos": 154536002
+   },
+   {
+    "call": "A",
+    "chrom": "chrY",
+    "expect": {
+     "genotype": "0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs9786184",
+    "in": "Y:2887824",
+    "label": "Y SNP",
+    "pos": 3019783
+   },
+   {
+    "call": "AG",
+    "chrom": "chrY",
+    "expect": {
+     "reason": "heterozygous_haploid",
+     "status": "no_call"
+    },
+    "id": "rs2032658",
+    "in": "Y:15581983",
+    "label": "Y SNP (large shift)",
+    "pos": 13470103
+   },
+   {
+    "call": "G",
+    "chrom": "chrM",
+    "expect": {
+     "alt": "G",
+     "genotype": "1",
+     "status": "call",
+     "zygosity": "hemizygous"
+    },
+    "id": "rs267606617",
+    "in": "MT:1555",
+    "label": "MT-RNR1 m.1555",
+    "pos": 1555
+   },
+   {
+    "call": "A",
+    "chrom": "chrM",
+    "expect": {
+     "genotype": "0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs199474657",
+    "in": "MT:3243",
+    "label": "MT-TL1 m.3243",
+    "pos": 3243
+   },
+   {
+    "call": null,
+    "chrom": "chr2",
+    "expect": {
+     "status": "not_assayed"
+    },
+    "id": "rs3064744",
+    "in": null,
+    "label": "UGT1A1*28",
+    "pos": 233760234
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "fabee77db65c1404543c1c10cb25a750b3bef3e942616298cd9488c1030d07e9",
+   "kind": "array",
+   "vendor": "23andme"
+  }
+ },
+ "provenance": {
+  "description": "every fixture locus, male, both duplicate kinds, large filler",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 501
+ }
+}

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CAPACITOR_DEBUG</key>
+	<string>$(CAPACITOR_DEBUG)</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+        <string>Autome</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>armv7</string>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>AutomeAPIOrigin</key>
+	<string>https://example.com</string>
+	<key>AutomeAPIHost</key>
+	<string>example.com</string>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.example.autome</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fulldna</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Autome uses the camera to scan food barcodes and capture photos for your log.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Autome lets you attach photos from your library to food and progress entries.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Autome reads your workouts, steps, active energy, heart rate, resting heart rate, heart rate variability, sleep, VO2 max and weight from Apple Health, and, if you turn it on, the calories and nutrients other apps log there, to show them with the rest of your health data.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Autome writes your manually logged workouts to Apple Health.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Autome records where you are so each day is filed under the time zone you were actually in.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Autome records where you are in the background so each day is filed under the time zone you were actually in, including the days you travel.</string>
+	<!-- No UIBackgroundModes entry, on purpose. Significant Location Change
+	     monitoring and CLVisit monitoring both relaunch the app for an event
+	     without any background mode declared; the 'location' mode is only
+	     required for continuous standard location updates in the background
+	     (and for setting allowsBackgroundLocationUpdates), which this app
+	     does not do. Uploading from a wake is covered by
+	     beginBackgroundTask, which also needs no mode. Declaring 'location'
+	     here would be claiming a capability we don't use, which App Review
+	     asks about and which costs battery besides. If background app
+	     refresh is wired up later it needs 'fetch' plus a handler in
+	     AppDelegate — add both together or neither. -->
+</dict>
+</plist>

@@ -1,0 +1,59 @@
+{
+ "detect": {
+  "contains": "ancestry"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "AncestryDNA_apoe.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 400,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 402,
+  "sites": [
+   {
+    "call": "--",
+    "chrom": "chr19",
+    "expect": {
+     "reason": "no_call",
+     "status": "no_call"
+    },
+    "id": "rs429358",
+    "in": "19:45411941",
+    "label": "APOE",
+    "pos": 44908684
+   },
+   {
+    "call": "CC",
+    "chrom": "chr19",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs7412",
+    "in": "19:45412079",
+    "label": "APOE",
+    "pos": 44908822
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "e9a0c788ff956ef46e3e6e6f21a55fb9c06b0ee4b3e61210ee202bfe5041502c",
+   "kind": "array",
+   "vendor": "ancestry"
+  }
+ },
+ "provenance": {
+  "description": "rs429358 written 0 0: no_call, APOE not determined",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 531
+ }
+}

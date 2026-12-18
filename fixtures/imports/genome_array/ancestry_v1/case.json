@@ -1,0 +1,76 @@
+{
+ "detect": {
+  "contains": "ancestry"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "AncestryDNA_v1.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 400,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 403,
+  "sites": [
+   {
+    "call": "GA",
+    "chrom": "chr1",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs1801133",
+    "in": "1:11856378",
+    "label": "MTHFR C677T",
+    "pos": 11796321
+   },
+   {
+    "call": "GG",
+    "chrom": "chr12",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs671",
+    "in": "12:112241766",
+    "label": "ALDH2",
+    "pos": 111803962
+   },
+   {
+    "call": "CC",
+    "chrom": "chr19",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs7412",
+    "in": "19:45412079",
+    "label": "APOE",
+    "pos": 44908822
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "chip": "ancestry_v1",
+   "file_sha256": "7c22fdaa7a01155e88ba66cf9393cc62d4c81c2a84b94563d85d3690204c9069",
+   "kind": "array",
+   "vendor": "ancestry"
+  }
+ },
+ "provenance": {
+  "description": "AncestryDNA v1 header",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 529
+ }
+}

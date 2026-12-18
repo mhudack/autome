@@ -1,0 +1,33 @@
+{
+ "detect": {
+  "contains": [
+   "myfitnesspal",
+   "mfp"
+  ]
+ },
+ "expect": {
+  "error": "ImportError",
+  "outcome": "error"
+ },
+ "filename": "Nutrition-Summary.csv",
+ "input": "input.csv",
+ "note": "3/1\u20133/7: every date valid both ways; refused (NUT \u00a75.15).",
+ "oracle": {
+  "error": {
+   "codes": [
+    "ambiguous_dates"
+   ],
+   "messages": [
+    "The dates in this file could be month-first or day-first. Export a range that includes a day after the 12th."
+   ]
+  }
+ },
+ "provenance": {
+  "columns_from": "NUT \u00a71 (TraceApps/nutritrace, lenghuang/nycm-2026, marcus-furius/health-intel); food_diary.csv layout from the lead's note of Oct 10, 2026",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "myfitnesspal",
+ "verified_against_real_export": false
+}

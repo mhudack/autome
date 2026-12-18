@@ -1,0 +1,180 @@
+{
+  "version": "2026-12-04.1",
+  "notes": "Each entry pairs a genetic prior (a PRS by pgs_id, a single-variant site set, a PharmCAT PGx call, or a combination) with observed measures and the direction the prior predicts. 'discordant' rules: high prior (percentile >= high_percentile, a risk genotype meeting min_copies/require_site_min, or a non-normal PGx phenotype) with the last `consecutive` observation dates in range is discordant-high; low prior (<= low_percentile, determined no-risk genotype, or depth-backed normal PGx) with the last `consecutive` observation dates out of range in the predicted direction is discordant-low. Entries with `positive_only: true` (or `sites_positive_only: true` for proxy fallback) never emit a low prior. Observed specs with `context_only: true` are saved for display and clinical context without entering the primary direction judgment.",
+  "defaults": {"high_percentile": 90, "low_percentile": 10, "consecutive": 3},
+  "entries": [
+    {"key": "ugt1a1_bilirubin",
+     "prior": {
+       "type": "pgx+variants",
+       "pgx_gene": "UGT1A1",
+       "pgx_high_phenotypes": ["poor metabolizer"],
+       "label": "UGT1A1 (bilirubin clearance)",
+       "kind": "explains",
+       "recommended_test": "Liver panel (total bilirubin, ALT, AST)",
+       "min_copies": 2,
+       "sites_positive_only": true,
+       "sites_tier": "T2",
+       "sites": [
+         {"rsid": "rs887829", "chrom": "chr2", "pos": 233759924, "ref": "C", "alt": "T", "name": "UGT1A1*80 (*28 tag)"}
+       ]
+     },
+     "observed": [
+       {"source": "blood", "canonical_id": "bilirubin", "label": "total bilirubin"},
+       {"source": "blood", "canonical_id": "alt", "label": "ALT", "optional": true, "context_only": true},
+       {"source": "blood", "canonical_id": "ast", "label": "AST", "optional": true, "context_only": true},
+       {"source": "blood", "canonical_id": "ggt", "label": "GGT", "optional": true, "context_only": true}
+     ],
+     "direction": "higher",
+     "consecutive": 1},
+    {"key": "slco1b1_lipids",
+     "prior": {
+       "type": "pgx+variants",
+       "pgx_gene": "SLCO1B1",
+       "pgx_high_phenotypes": ["decreased function", "poor function", "possible decreased function"],
+       "label": "SLCO1B1 (statin transport)",
+       "kind": "medication",
+       "positive_only": true,
+       "recommended_test": "Lipid panel (LDL-C, ApoB)",
+       "min_copies": 1,
+       "sites_tier": "T1",
+       "sites": [
+         {"rsid": "rs4149056", "chrom": "chr12", "pos": 21178615, "ref": "T", "alt": "C", "name": "Val174Ala (*5/*15)"}
+       ]
+     },
+     "observed": [
+       {"source": "blood", "canonical_id": "ldl_cholesterol", "label": "LDL-C"},
+       {"source": "blood", "canonical_id": "apolipoprotein_b", "label": "ApoB"},
+       {"source": "blood", "canonical_id": "non_hdl_cholesterol", "label": "non-HDL"}
+     ],
+     "direction": "higher",
+     "consecutive": 1},
+    {"key": "lpa_variants",
+     "prior": {
+       "type": "variants",
+       "label": "LPA (lipoprotein(a))",
+       "recommended_test": "Lp(a) blood test",
+       "positive_only": true,
+       "tier": "T1",
+       "min_copies": 1,
+       "sites": [
+         {"rsid": "rs10455872", "chrom": "chr6", "pos": 160589086, "ref": "A", "alt": "G", "name": "LPA rs10455872"},
+         {"rsid": "rs3798220", "chrom": "chr6", "pos": 160540105, "ref": "T", "alt": "C", "name": "LPA Ile4399Met"}
+       ]
+     },
+     "observed": [
+       {"source": "blood", "canonical_id": "lipoprotein_a", "label": "Lp(a)"},
+       {"source": "blood", "canonical_id": "lipoprotein_a_mass", "label": "Lp(a) mass"}
+     ],
+     "direction": "higher",
+     "consecutive": 1},
+    {"key": "mthfr_homocysteine",
+     "prior": {
+       "type": "variants",
+       "label": "MTHFR C677T",
+       "recommended_test": "Homocysteine blood test",
+       "tier": "T2",
+       "min_copies": 2,
+       "sites": [
+         {"rsid": "rs1801133", "chrom": "chr1", "pos": 11796321, "ref": "G", "alt": "A", "name": "C677T"}
+       ]
+     },
+     "observed": [
+       {"source": "blood", "canonical_id": "homocysteine", "label": "homocysteine"},
+       {"source": "blood", "canonical_id": "folate_serum", "label": "folate", "optional": true, "context_only": true}
+     ],
+     "direction": "higher",
+     "consecutive": 1},
+    {"key": "pnpla3_liver",
+     "prior": {
+       "type": "variants",
+       "label": "Liver fat genetics (PNPLA3, TM6SF2, MBOAT7, HSD17B13)",
+       "recommended_test": "Liver panel (ALT, AST, GGT)",
+       "tier": "T2",
+       "min_copies": 1,
+       "sites": [
+         {"rsid": "rs738409", "chrom": "chr22", "pos": 43928847, "ref": "C", "alt": "G", "name": "PNPLA3 I148M", "effect": "risk", "risk_allele": "G"},
+         {"rsid": "rs58542926", "chrom": "chr19", "pos": 19268740, "ref": "C", "alt": "T", "name": "TM6SF2 E167K", "effect": "risk", "risk_allele": "T"},
+         {"rsid": "rs641738", "chrom": "chr19", "pos": 54173068, "ref": "T", "alt": "C", "name": "MBOAT7 C>T", "effect": "risk", "risk_allele": "T", "min_copies": 2},
+         {"rsid": "rs72613567", "chrom": "chr4", "pos": 87310240, "alt_pos": [87310241], "ref": "T", "alt": "TA", "name": "HSD17B13 TA ins", "effect": "protective", "protective_allele": "TA"}
+       ]
+     },
+     "observed": [
+       {"source": "blood", "canonical_id": "alt", "label": "ALT"},
+       {"source": "blood", "canonical_id": "ast", "label": "AST"},
+       {"source": "blood", "canonical_id": "ggt", "label": "GGT", "optional": true}
+     ],
+     "direction": "higher",
+     "consecutive": 2},
+    {"key": "vitd_variants",
+     "prior": {
+       "type": "variants",
+       "label": "GC (Vitamin D binding protein)",
+       "recommended_test": "25-OH Vitamin D blood test",
+       "tier": "T2",
+       "positive_only": true,
+       "min_copies": 2,
+       "sites": [
+         {"rsid": "rs2282679", "chrom": "chr4", "pos": 71742666, "ref": "T", "alt": "G", "name": "GC"}
+       ]
+     },
+     "observed": [
+       {"source": "blood", "canonical_id": "vitamin_d", "label": "Vitamin D"}
+     ],
+     "direction": "lower",
+     "consecutive": 2},
+    {"key": "ldl_prs", "prior": {"type": "prs", "pgs_id": "PGS000061", "label": "LDL cholesterol PRS", "recommended_test": "Lipid panel (LDL-C, ApoB)"},
+     "observed": [{"source": "blood", "canonical_id": "ldl_cholesterol", "label": "LDL-C"},
+                  {"source": "blood", "canonical_id": "apolipoprotein_b", "label": "ApoB"},
+                  {"source": "blood", "canonical_id": "non_hdl_cholesterol", "label": "non-HDL"}],
+     "direction": "higher"},
+    {"key": "cad_prs", "prior": {"type": "prs", "pgs_id": "PGS000019", "label": "Coronary artery disease PRS", "recommended_test": "ApoB, Lp(a), hs-CRP"},
+     "observed": [{"source": "blood", "canonical_id": "apolipoprotein_b", "label": "ApoB"},
+                  {"source": "blood", "canonical_id": "lipoprotein_a", "label": "Lp(a)"},
+                  {"source": "blood", "canonical_id": "lipoprotein_a_mass", "label": "Lp(a) mass"},
+                  {"source": "blood", "canonical_id": "hs_crp", "label": "hs-CRP"},
+                  {"source": "blood", "canonical_id": "coronary_artery_calcium", "label": "CAC score", "optional": true}],
+     "direction": "higher"},
+    {"key": "sbp_prs", "prior": {"type": "prs", "pgs_id": "PGS000301", "label": "Systolic blood pressure PRS"},
+     "observed": [{"source": "blood_pressure", "field": "systolic", "label": "systolic BP", "range_high": 130}],
+     "direction": "higher"},
+    {"key": "dbp_prs", "prior": {"type": "prs", "pgs_id": "PGS000302", "label": "Diastolic blood pressure PRS"},
+     "observed": [{"source": "blood_pressure", "field": "diastolic", "label": "diastolic BP", "range_high": 80}],
+     "direction": "higher"},
+    {"key": "t2d_prs", "prior": {"type": "prs", "pgs_id": "PGS000125", "label": "Type 2 diabetes PRS", "recommended_test": "HbA1c and fasting glucose"},
+     "observed": [{"source": "blood", "canonical_id": "hba1c", "label": "HbA1c"},
+                  {"source": "blood", "canonical_id": "glucose_fasting", "label": "fasting glucose"},
+                  {"source": "blood", "canonical_id": "insulin_fasting", "label": "fasting insulin", "optional": true}],
+     "direction": "higher"},
+    {"key": "bmi_prs", "prior": {"type": "prs", "pgs_id": "PGS000027", "label": "Body mass index PRS"},
+     "observed": [{"source": "body", "field": "weight", "label": "weight", "range_low": null, "range_high": null},
+                  {"source": "body", "field": "fat_ratio", "label": "body fat %", "range_high": 25}],
+     "direction": "higher"},
+    {"key": "af_prs", "prior": {"type": "prs", "pgs_id": "PGS000035", "label": "Atrial fibrillation PRS"},
+     "observed": [{"source": "wearable", "field": "irregular_rhythm_flags", "label": "irregular-rhythm flags"},
+                  {"source": "wearable", "field": "resting_heart_rate", "label": "resting heart rate", "range_low": 45, "range_high": 90}],
+     "direction": "higher"},
+    {"key": "hfe", "prior": {"type": "variants", "label": "HFE C282Y / H63D", "recommended_test": "Iron panel (ferritin, TSAT)",
+                               "min_copies": 2, "require_site_min": {"rs1800562": 1}, "tier": "T1",
+                               "sites": [{"rsid": "rs1800562", "chrom": "chr6", "pos": 26092913, "ref": "G", "alt": "A", "name": "C282Y"},
+                                         {"rsid": "rs1799945", "chrom": "chr6", "pos": 26090951, "ref": "C", "alt": "G", "name": "H63D"}]},
+     "observed": [{"source": "blood", "canonical_id": "ferritin", "label": "ferritin"},
+                  {"source": "blood", "canonical_id": "transferrin_saturation", "label": "transferrin saturation"}],
+     "direction": "higher",
+     "consecutive": 1},
+    {"key": "glaucoma_prs", "prior": {"type": "prs", "pgs_id": "PGS000350", "label": "Primary open-angle glaucoma PRS"},
+     "observed": [{"source": "blood", "canonical_id": "intraocular_pressure", "label": "IOP", "optional": true}],
+     "direction": "higher"},
+    {"key": "iop_prs", "prior": {"type": "prs", "pgs_id": "PGS000879", "label": "Intraocular pressure PRS"},
+     "observed": [{"source": "blood", "canonical_id": "intraocular_pressure", "label": "IOP", "optional": true}],
+     "direction": "higher"},
+    {"key": "vte", "prior": {"type": "prs+variants", "pgs_id": "PGS000043", "label": "VTE PRS / Factor V Leiden / prothrombin G20210A",
+                              "sites": [{"rsid": "rs6025", "chrom": "chr1", "pos": 169549811, "ref": "C", "alt": "T", "name": "Factor V Leiden"},
+                                        {"rsid": "rs1799963", "chrom": "chr11", "pos": 46739505, "ref": "G", "alt": "A", "name": "prothrombin G20210A"}]},
+     "observed": [{"source": "blood", "canonical_id": "d_dimer", "label": "D-dimer", "optional": true},
+                  {"source": "history", "condition": "venous thromboembolism", "label": "VTE history"}],
+     "direction": "higher"},
+    {"key": "migraine_prs", "prior": {"type": "prs", "pgs_id": null, "label": "Migraine PRS (no score in the panel yet)"},
+     "observed": [{"source": "log", "field": "migraine_frequency", "label": "logged migraines"}],
+     "direction": "higher"}
+  ]
+}

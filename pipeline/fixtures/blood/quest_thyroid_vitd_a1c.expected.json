@@ -1,0 +1,98 @@
+{
+  "fixture": "quest_thyroid_vitd_a1c.pdf",
+  "lab_name": "Quest Diagnostics",
+  "test_date": "2026-02-03",
+  "lab_no": "ZX765432Q",
+  "biomarkers": [
+    {
+      "name": "TSH",
+      "value": 2.14,
+      "value_text": "2.14",
+      "unit": "mIU/L",
+      "range_low": 0.4,
+      "range_high": 4.5,
+      "range_text": "0.40-4.50",
+      "flag": null
+    },
+    {
+      "name": "T4, FREE",
+      "value": 1.3,
+      "value_text": "1.3",
+      "unit": "ng/dL",
+      "range_low": 0.8,
+      "range_high": 1.8,
+      "range_text": "0.8-1.8",
+      "flag": null
+    },
+    {
+      "name": "T3, FREE",
+      "value": 3.1,
+      "value_text": "3.1",
+      "unit": "pg/mL",
+      "range_low": 2.3,
+      "range_high": 4.2,
+      "range_text": "2.3-4.2",
+      "flag": null
+    },
+    {
+      "name": "VITAMIN D,25-OH,TOTAL,IA",
+      "value": 24.0,
+      "value_text": "24",
+      "unit": "ng/mL",
+      "range_low": 30,
+      "range_high": 100,
+      "range_text": "30-100",
+      "flag": "L"
+    },
+    {
+      "name": "HEMOGLOBIN A1c",
+      "value": 5.8,
+      "value_text": "5.8",
+      "unit": "% of total Hgb",
+      "range_low": null,
+      "range_high": 5.7,
+      "range_text": "<5.7",
+      "flag": "H"
+    },
+    {
+      "name": "INSULIN",
+      "value": 6.2,
+      "value_text": "6.2",
+      "unit": "uIU/mL",
+      "range_low": null,
+      "range_high": 18.4,
+      "range_text": "< OR = 18.4",
+      "flag": null
+    },
+    {
+      "name": "FERRITIN",
+      "value": 112.0,
+      "value_text": "112",
+      "unit": "ng/mL",
+      "range_low": 16,
+      "range_high": 232,
+      "range_text": "16-232",
+      "flag": null
+    },
+    {
+      "name": "VITAMIN B12",
+      "value": 2000.0,
+      "value_text": ">2000",
+      "unit": "pg/mL",
+      "range_low": 200,
+      "range_high": 1100,
+      "range_text": "200-1100",
+      "flag": "H"
+    },
+    {
+      "name": "HS CRP",
+      "value": 0.2,
+      "value_text": "<0.2",
+      "unit": "mg/L",
+      "range_low": null,
+      "range_high": null,
+      "range_text": null,
+      "flag": null
+    }
+  ]
+}

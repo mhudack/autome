@@ -1,0 +1,219 @@
+{
+  "fixture": "mixed_si_conventional_units.pdf",
+  "lab_name": "Example Diagnostics Laboratory",
+  "test_date": "2026-04-06",
+  "lab_no": "ED-2026-000417",
+  "biomarkers": [
+    {
+      "name": "Glucose, fasting",
+      "value": 5.3,
+      "value_text": "5.3",
+      "unit": "mmol/L",
+      "range_low": 3.9,
+      "range_high": 5.5,
+      "range_text": "3.9 - 5.5",
+      "flag": null
+    },
+    {
+      "name": "Glucose, fasting",
+      "value": 95.0,
+      "value_text": "95",
+      "unit": "mg/dL",
+      "range_low": 70,
+      "range_high": 99,
+      "range_text": "70 - 99",
+      "flag": null
+    },
+    {
+      "name": "Creatinine",
+      "value": 88.0,
+      "value_text": "88",
+      "unit": "\u00b5mol/L",
+      "range_low": 62,
+      "range_high": 106,
+      "range_text": "62 - 106",
+      "flag": null
+    },
+    {
+      "name": "Cholesterol, total",
+      "value": 5.6,
+      "value_text": "5.6",
+      "unit": "mmol/L",
+      "range_low": null,
+      "range_high": 5.2,
+      "range_text": "< 5.2",
+      "flag": "H"
+    },
+    {
+      "name": "HDL cholesterol",
+      "value": 1.21,
+      "value_text": "1.21",
+      "unit": "mmol/L",
+      "range_low": 1.0,
+      "range_high": null,
+      "range_text": "> 1.0",
+      "flag": null
+    },
+    {
+      "name": "LDL cholesterol",
+      "value": 3.7,
+      "value_text": "3.7",
+      "unit": "mmol/L",
+      "range_low": null,
+      "range_high": 3.4,
+      "range_text": "< 3.4",
+      "flag": "H"
+    },
+    {
+      "name": "Triglycerides",
+      "value": 1.45,
+      "value_text": "1.45",
+      "unit": "mmol/L",
+      "range_low": null,
+      "range_high": 1.7,
+      "range_text": "< 1.7",
+      "flag": null
+    },
+    {
+      "name": "Hemoglobin A1c",
+      "value": 5.6,
+      "value_text": "5.6",
+      "unit": "%",
+      "range_low": 4.0,
+      "range_high": 5.6,
+      "range_text": "4.0 - 5.6",
+      "flag": null
+    },
+    {
+      "name": "Hemoglobin A1c (IFCC)",
+      "value": 38.0,
+      "value_text": "38",
+      "unit": "mmol/mol",
+      "range_low": 20,
+      "range_high": 38,
+      "range_text": "20 - 38",
+      "flag": null
+    },
+    {
+      "name": "Vitamin D, 25-OH",
+      "value": 32.0,
+      "value_text": "32",
+      "unit": "ng/mL",
+      "range_low": 30,
+      "range_high": 100,
+      "range_text": "30 - 100",
+      "flag": null
+    },
+    {
+      "name": "Vitamin D, 25-OH",
+      "value": 80.0,
+      "value_text": "80",
+      "unit": "nmol/L",
+      "range_low": 75,
+      "range_high": 250,
+      "range_text": "75 - 250",
+      "flag": null
+    },
+    {
+      "name": "Hemoglobin",
+      "value": 148.0,
+      "value_text": "148",
+      "unit": "g/L",
+      "range_low": 135,
+      "range_high": 175,
+      "range_text": "135 - 175",
+      "flag": null
+    },
+    {
+      "name": "WBC",
+      "value": 6.2,
+      "value_text": "6.2",
+      "unit": "10^3/\u00b5L",
+      "range_low": 4.0,
+      "range_high": 11.0,
+      "range_text": "4.0 - 11.0",
+      "flag": null
+    },
+    {
+      "name": "Platelets",
+      "value": 250.0,
+      "value_text": "250",
+      "unit": "x10^9/L",
+      "range_low": 150,
+      "range_high": 400,
+      "range_text": "150 - 400",
+      "flag": null
+    },
+    {
+      "name": "Ferritin",
+      "value": 95.0,
+      "value_text": "95",
+      "unit": "\u00b5g/L",
+      "range_low": 30,
+      "range_high": 400,
+      "range_text": "30 - 400",
+      "flag": null
+    },
+    {
+      "name": "Testosterone, total",
+      "value": 18.2,
+      "value_text": "18.2",
+      "unit": "nmol/L",
+      "range_low": 8.6,
+      "range_high": 29.0,
+      "range_text": "8.6 - 29.0",
+      "flag": null
+    },
+    {
+      "name": "Vitamin B12",
+      "value": 450.0,
+      "value_text": "450",
+      "unit": "pmol/L",
+      "range_low": 145,
+      "range_high": 569,
+      "range_text": "145 - 569",
+      "flag": null
+    },
+    {
+      "name": "TSH",
+      "value": 1.9,
+      "value_text": "1.9",
+      "unit": "mIU/L",
+      "range_low": 0.4,
+      "range_high": 4.0,
+      "range_text": "0.4 - 4.0",
+      "flag": null
+    },
+    {
+      "name": "Urea",
+      "value": 4.8,
+      "value_text": "4.8",
+      "unit": "mmol/L",
+      "range_low": 2.5,
+      "range_high": 7.8,
+      "range_text": "2.5 - 7.8",
+      "flag": null
+    },
+    {
+      "name": "Potassium",
+      "value": 5.6,
+      "value_text": "5.6",
+      "unit": "mmol/L",
+      "range_low": 3.5,
+      "range_high": 5.1,
+      "range_text": "3.5 - 5.1",
+      "flag": "H"
+    },
+    {
+      "name": "Sodium",
+      "value": 121.0,
+      "value_text": "121",
+      "unit": "mmol/L",
+      "range_low": 135,
+      "range_high": 145,
+      "range_text": "135 - 145",
+      "flag": "L"
+    }
+  ],
+  "notes": "Glucose, HbA1c and vitamin D appear twice, once per unit system. Both rows are real printed results. Units use the micro sign. Potassium's flag prints as *H and Sodium's as the critical LL."
+}

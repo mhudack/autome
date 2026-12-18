@@ -1,0 +1,22 @@
+{
+ "detect": {
+  "contains": "ancestry"
+ },
+ "expect": {
+  "outcome": "any"
+ },
+ "filename": "ancestry_multi_sep.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": false,
+  "same_outcome_as": "ancestry"
+ },
+ "provenance": {
+  "kind": "vendored",
+  "license": "LICENSE.snps",
+  "license_name": "BSD-3-Clause",
+  "notes": "upstream parser test input; no build header, toy positions",
+  "sha256": "f1a72e9665405ab63cd527f35bd1855153943f78408b4ab22afd4e19aa2efe27",
+  "source": "https://raw.githubusercontent.com/apriha/snps/f9a7443c3075b2187f788cf3a4c18979576f4513/tests/input/ancestry_multi_sep.txt"
+ }
+}

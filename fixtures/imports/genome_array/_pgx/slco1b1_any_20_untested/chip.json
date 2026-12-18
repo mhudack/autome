@@ -1,0 +1,310 @@
+{
+ "about": "ancestry not confident, *20 (rs34671512, 3.7%) not on the chip",
+ "ancestry": null,
+ "pgx_alleles": "pipeline/data/pgx_alleles_3.4.0.json",
+ "positions": [
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21141575,
+   "rsid": "rs185905373"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21172675,
+   "rsid": "rs556524705"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21172734,
+   "rsid": "rs139257324"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21172735,
+   "rsid": "rs61760182"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21172776,
+   "rsid": "rs373327528"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21172782,
+   "rsid": "rs56101265"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21176804,
+   "rsid": "rs2306283"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21176868,
+   "rsid": "rs2306282"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21176871,
+   "rsid": "rs145144129"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21176879,
+   "rsid": "rs11045819"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21176898,
+   "rsid": "rs77271279"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21178612,
+   "rsid": "rs141467543"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21178615,
+   "rsid": "rs4149056"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21178653,
+   "rsid": "rs200331427"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21178926,
+   "rsid": "rs201722521"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21178957,
+   "rsid": "rs79135870"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21196951,
+   "rsid": "rs11045852"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21196975,
+   "rsid": "rs183501729"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21196976,
+   "rsid": "rs11045853"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21200544,
+   "rsid": "rs72559747"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21200595,
+   "rsid": "rs55901008"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21200673,
+   "rsid": "rs756393362"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21202553,
+   "rsid": "rs1228465562"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21202555,
+   "rsid": "rs59113707"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21202664,
+   "rsid": "rs142965323"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21205921,
+   "rsid": "rs72559748"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21205999,
+   "rsid": "rs59502379"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21206031,
+   "rsid": "rs74064213"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21222355,
+   "rsid": "rs71581941"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21224840,
+   "rsid": "rs200994482"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21239042,
+   "rsid": "rs34671512"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21239077,
+   "rsid": "rs56199088"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21239113,
+   "rsid": "rs55737008"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21239145,
+   "rsid": "rs200995543"
+  },
+  {
+   "chrom": "chr12",
+   "gene": "SLCO1B1",
+   "pos": 21239158,
+   "rsid": "rs140790673"
+  }
+ ],
+ "rows": [
+  {
+   "alt": ".",
+   "chrom": "chr12",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 21141575,
+   "ref": "N",
+   "rsid": "rs185905373"
+  },
+  {
+   "alt": ".",
+   "chrom": "chr12",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 21172675,
+   "ref": "N",
+   "rsid": "rs556524705"
+  },
+  {
+   "alt": ".",
+   "chrom": "chr12",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 21172734,
+   "ref": "N",
+   "rsid": "rs139257324"
+  },
+  {
+   "alt": ".",
+   "chrom": "chr12",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 21172735,
+   "ref": "N",
+   "rsid": "rs61760182"
+  },
+  {
+   "alt": ".",
+   "chrom": "chr12",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 21172782,
+   "ref": "N",
+   "rsid": "rs56101265"
+  },
+  {
+   "alt": ".",
+   "chrom": "chr12",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 21176804,
+   "ref": "N",
+   "rsid": "rs2306283"
+  },
+  {
+   "alt": ".",
+   "chrom": "chr12",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 21176868,
+   "ref": "N",
+   "rsid": "rs2306282"
+  },
+  {
+   "alt": ".",
+   "chrom": "chr12",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 21176871,
+   "ref": "N",
+   "rsid": "rs145144129"
+  },
+  {
+   "alt": ".",
+   "chrom": "chr12",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 21176879,
+   "ref": "N",
+   "rsid": "rs11045819"
+  },
+  {
+   "alt": ".",
+   "chrom": "chr12",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 21178615,
+   "ref": "N",
+   "rsid": "rs4149056"
+  }
+ ],
+ "sex": "female"
+}

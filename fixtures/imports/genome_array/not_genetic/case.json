@@ -1,0 +1,15 @@
+{
+ "detect": null,
+ "expect": {
+  "error": "UnsupportedFormat",
+  "outcome": "error"
+ },
+ "filename": "export.csv",
+ "input": "input.txt",
+ "provenance": {
+  "description": "a food log export: not a genome",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 0
+ }
+}

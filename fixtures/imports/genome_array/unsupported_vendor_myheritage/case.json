@@ -1,0 +1,17 @@
+{
+ "detect": {
+  "any": true
+ },
+ "expect": {
+  "error": "UnsupportedFormat",
+  "outcome": "error"
+ },
+ "filename": "MyHeritage_raw_dna_data.csv",
+ "input": "input.txt",
+ "provenance": {
+  "description": "a MyHeritage-shaped file: detected and refused by name",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 525
+ }
+}

@@ -1,0 +1,1871 @@
+{
+ "about": "Reference data for the genome_array fixtures. Written by scripts/gen_array_fixtures.py --refresh; do not edit by hand.",
+ "chain": {
+  "sha256": "5c0598e500ceb5a78c73086929e8ef993aec309bcafb595139b53d440b125a1d",
+  "slice": "hg19ToHg38.slice.chain",
+  "slice_sha256": "7a4261fb2643498ef1e7f1e8ee7d17ee77e5a0d22984f7ca95b53b75a9b16ddc",
+  "source": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz"
+ },
+ "ensembl": {
+  "grch37_release": 116,
+  "grch37_server": "https://grch37.rest.ensembl.org",
+  "grch38_release": 116,
+  "grch38_server": "https://rest.ensembl.org"
+ },
+ "loci": [
+  {
+   "allele_string37": "T/C",
+   "allele_string38": "T/C",
+   "chain_lift": [
+    [
+     "chr19",
+     44908684,
+     "+"
+    ]
+   ],
+   "gene": "APOE",
+   "geneticist": {
+    "chrom": "19",
+    "pos37": 45411941,
+    "pos38": 44908684,
+    "ref38": "T"
+   },
+   "grch37": {
+    "chrom": "19",
+    "end": 45411941,
+    "ref": "T",
+    "start": 45411941
+   },
+   "grch38": {
+    "chrom": "19",
+    "end": 44908684,
+    "ref": "T",
+    "start": 44908684
+   },
+   "id": "rs429358",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs429358"
+  },
+  {
+   "allele_string37": "C/T",
+   "allele_string38": "C/T",
+   "chain_lift": [
+    [
+     "chr19",
+     44908822,
+     "+"
+    ]
+   ],
+   "gene": "APOE",
+   "geneticist": {
+    "chrom": "19",
+    "pos37": 45412079,
+    "pos38": 44908822,
+    "ref38": "C"
+   },
+   "grch37": {
+    "chrom": "19",
+    "end": 45412079,
+    "ref": "C",
+    "start": 45412079
+   },
+   "grch38": {
+    "chrom": "19",
+    "end": 44908822,
+    "ref": "C",
+    "start": 44908822
+   },
+   "id": "rs7412",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs7412"
+  },
+  {
+   "allele_string37": "G/A/C/T",
+   "allele_string38": "G/A/C/T",
+   "chain_lift": [
+    [
+     "chr10",
+     94781859,
+     "+"
+    ]
+   ],
+   "gene": "CYP2C19*2",
+   "geneticist": {
+    "chrom": "10",
+    "pos37": 96541616,
+    "pos38": 94781859,
+    "ref38": "G"
+   },
+   "grch37": {
+    "chrom": "10",
+    "end": 96541616,
+    "ref": "G",
+    "start": 96541616
+   },
+   "grch38": {
+    "chrom": "10",
+    "end": 94781859,
+    "ref": "G",
+    "start": 94781859
+   },
+   "id": "rs4244285",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs4244285"
+  },
+  {
+   "allele_string37": "G/A",
+   "allele_string38": "G/A",
+   "chain_lift": [
+    [
+     "chr10",
+     94780653,
+     "+"
+    ]
+   ],
+   "gene": "CYP2C19*3",
+   "geneticist": {
+    "chrom": "10",
+    "pos37": 96540410,
+    "pos38": 94780653,
+    "ref38": "G"
+   },
+   "grch37": {
+    "chrom": "10",
+    "end": 96540410,
+    "ref": "G",
+    "start": 96540410
+   },
+   "grch38": {
+    "chrom": "10",
+    "end": 94780653,
+    "ref": "G",
+    "start": 94780653
+   },
+   "id": "rs4986893",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs4986893"
+  },
+  {
+   "allele_string37": "C/A/T",
+   "allele_string38": "C/A/T",
+   "chain_lift": [
+    [
+     "chr10",
+     94761900,
+     "+"
+    ]
+   ],
+   "gene": "CYP2C19*17",
+   "geneticist": {
+    "chrom": "10",
+    "pos37": 96521657,
+    "pos38": 94761900,
+    "ref38": "C"
+   },
+   "grch37": {
+    "chrom": "10",
+    "end": 96521657,
+    "ref": "C",
+    "start": 96521657
+   },
+   "grch38": {
+    "chrom": "10",
+    "end": 94761900,
+    "ref": "C",
+    "start": 94761900
+   },
+   "id": "rs12248560",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs12248560"
+  },
+  {
+   "allele_string37": "C/A/T",
+   "allele_string38": "C/A/T",
+   "chain_lift": [
+    [
+     "chr10",
+     94942290,
+     "+"
+    ]
+   ],
+   "gene": "CYP2C9*2",
+   "geneticist": {
+    "chrom": "10",
+    "pos37": 96702047,
+    "pos38": 94942290,
+    "ref38": "C"
+   },
+   "grch37": {
+    "chrom": "10",
+    "end": 96702047,
+    "ref": "C",
+    "start": 96702047
+   },
+   "grch38": {
+    "chrom": "10",
+    "end": 94942290,
+    "ref": "C",
+    "start": 94942290
+   },
+   "id": "rs1799853",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs1799853"
+  },
+  {
+   "allele_string37": "A/C/G",
+   "allele_string38": "A/C/G",
+   "chain_lift": [
+    [
+     "chr10",
+     94981296,
+     "+"
+    ]
+   ],
+   "gene": "CYP2C9*3",
+   "geneticist": {
+    "chrom": "10",
+    "pos37": 96741053,
+    "pos38": 94981296,
+    "ref38": "A"
+   },
+   "grch37": {
+    "chrom": "10",
+    "end": 96741053,
+    "ref": "A",
+    "start": 96741053
+   },
+   "grch38": {
+    "chrom": "10",
+    "end": 94981296,
+    "ref": "A",
+    "start": 94981296
+   },
+   "id": "rs1057910",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs1057910"
+  },
+  {
+   "allele_string37": "C/A/G/T",
+   "allele_string38": "C/A/G/T",
+   "chain_lift": [
+    [
+     "chr16",
+     31096368,
+     "+"
+    ]
+   ],
+   "gene": "VKORC1",
+   "geneticist": {
+    "chrom": "16",
+    "pos37": 31107689,
+    "pos38": 31096368,
+    "ref38": "C"
+   },
+   "grch37": {
+    "chrom": "16",
+    "end": 31107689,
+    "ref": "C",
+    "start": 31107689
+   },
+   "grch38": {
+    "chrom": "16",
+    "end": 31096368,
+    "ref": "C",
+    "start": 31096368
+   },
+   "id": "rs9923231",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs9923231"
+  },
+  {
+   "allele_string37": "T/A/C",
+   "allele_string38": "T/A/C",
+   "chain_lift": [
+    [
+     "chr12",
+     21178615,
+     "+"
+    ]
+   ],
+   "gene": "SLCO1B1",
+   "geneticist": {
+    "chrom": "12",
+    "pos37": 21331549,
+    "pos38": 21178615,
+    "ref38": "T"
+   },
+   "grch37": {
+    "chrom": "12",
+    "end": 21331549,
+    "ref": "T",
+    "start": 21331549
+   },
+   "grch38": {
+    "chrom": "12",
+    "end": 21178615,
+    "ref": "T",
+    "start": 21178615
+   },
+   "id": "rs4149056",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs4149056"
+  },
+  {
+   "allele_string37": "C/G",
+   "allele_string38": "C/G",
+   "chain_lift": [
+    [
+     "chr6",
+     18143724,
+     "+"
+    ]
+   ],
+   "gene": "TPMT*2",
+   "geneticist": {
+    "chrom": "6",
+    "pos37": 18143955,
+    "pos38": 18143724,
+    "ref38": "C"
+   },
+   "grch37": {
+    "chrom": "6",
+    "end": 18143955,
+    "ref": "C",
+    "start": 18143955
+   },
+   "grch38": {
+    "chrom": "6",
+    "end": 18143724,
+    "ref": "C",
+    "start": 18143724
+   },
+   "id": "rs1800462",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs1800462"
+  },
+  {
+   "allele_string37": "C/A/T",
+   "allele_string38": "C/A/T",
+   "chain_lift": [
+    [
+     "chr6",
+     18138997,
+     "+"
+    ]
+   ],
+   "gene": "TPMT*3B",
+   "geneticist": {
+    "chrom": "6",
+    "pos37": 18139228,
+    "pos38": 18138997,
+    "ref38": "C"
+   },
+   "grch37": {
+    "chrom": "6",
+    "end": 18139228,
+    "ref": "C",
+    "start": 18139228
+   },
+   "grch38": {
+    "chrom": "6",
+    "end": 18138997,
+    "ref": "C",
+    "start": 18138997
+   },
+   "id": "rs1800460",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs1800460"
+  },
+  {
+   "allele_string37": "T/A/C/G",
+   "allele_string38": "T/A/C/G",
+   "chain_lift": [
+    [
+     "chr6",
+     18130687,
+     "+"
+    ]
+   ],
+   "gene": "TPMT*3C",
+   "geneticist": {
+    "chrom": "6",
+    "pos37": 18130918,
+    "pos38": 18130687,
+    "ref38": "T"
+   },
+   "grch37": {
+    "chrom": "6",
+    "end": 18130918,
+    "ref": "T",
+    "start": 18130918
+   },
+   "grch38": {
+    "chrom": "6",
+    "end": 18130687,
+    "ref": "T",
+    "start": 18130687
+   },
+   "id": "rs1142345",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs1142345"
+  },
+  {
+   "allele_string37": "C/A/G/T",
+   "allele_string38": "C/A/G/T",
+   "chain_lift": [
+    [
+     "chr1",
+     97450058,
+     "+"
+    ]
+   ],
+   "gene": "DPYD*2A",
+   "geneticist": {
+    "chrom": "1",
+    "pos37": 97915614,
+    "pos38": 97450058,
+    "ref38": "C"
+   },
+   "grch37": {
+    "chrom": "1",
+    "end": 97915614,
+    "ref": "C",
+    "start": 97915614
+   },
+   "grch38": {
+    "chrom": "1",
+    "end": 97450058,
+    "ref": "C",
+    "start": 97450058
+   },
+   "id": "rs3918290",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs3918290"
+  },
+  {
+   "allele_string37": "A/C/T",
+   "allele_string38": "A/C/T",
+   "chain_lift": [
+    [
+     "chr1",
+     97515787,
+     "+"
+    ]
+   ],
+   "gene": "DPYD*13",
+   "geneticist": {
+    "chrom": "1",
+    "pos37": 97981343,
+    "pos38": 97515787,
+    "ref38": "A"
+   },
+   "grch37": {
+    "chrom": "1",
+    "end": 97981343,
+    "ref": "A",
+    "start": 97981343
+   },
+   "grch38": {
+    "chrom": "1",
+    "end": 97515787,
+    "ref": "A",
+    "start": 97515787
+   },
+   "id": "rs55886062",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs55886062"
+  },
+  {
+   "allele_string37": "T/A",
+   "allele_string38": "T/A",
+   "chain_lift": [
+    [
+     "chr1",
+     97082391,
+     "+"
+    ]
+   ],
+   "gene": "DPYD D949V",
+   "geneticist": {
+    "chrom": "1",
+    "pos37": 97547947,
+    "pos38": 97082391,
+    "ref38": "T"
+   },
+   "grch37": {
+    "chrom": "1",
+    "end": 97547947,
+    "ref": "T",
+    "start": 97547947
+   },
+   "grch38": {
+    "chrom": "1",
+    "end": 97082391,
+    "ref": "T",
+    "start": 97082391
+   },
+   "id": "rs67376798",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs67376798"
+  },
+  {
+   "allele_string37": "C/A/G/T",
+   "allele_string38": "C/A/G/T",
+   "chain_lift": [
+    [
+     "chr22",
+     42128945,
+     "+"
+    ]
+   ],
+   "gene": "CYP2D6*4",
+   "geneticist": {
+    "chrom": "22",
+    "pos37": 42524947,
+    "pos38": 42128945,
+    "ref38": "C"
+   },
+   "grch37": {
+    "chrom": "22",
+    "end": 42524947,
+    "ref": "C",
+    "start": 42524947
+   },
+   "grch38": {
+    "chrom": "22",
+    "end": 42128945,
+    "ref": "C",
+    "start": 42128945
+   },
+   "id": "rs3892097",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs3892097"
+  },
+  {
+   "allele_string37": "G/A/C",
+   "allele_string38": "G/A/C",
+   "chain_lift": [
+    [
+     "chr22",
+     42130692,
+     "+"
+    ]
+   ],
+   "gene": "CYP2D6*10",
+   "geneticist": {
+    "chrom": "22",
+    "pos37": 42526694,
+    "pos38": 42130692,
+    "ref38": "G"
+   },
+   "grch37": {
+    "chrom": "22",
+    "end": 42526694,
+    "ref": "G",
+    "start": 42526694
+   },
+   "grch38": {
+    "chrom": "22",
+    "end": 42130692,
+    "ref": "G",
+    "start": 42130692
+   },
+   "id": "rs1065852",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs1065852"
+  },
+  {
+   "allele_string37": "A/G/C/T",
+   "allele_string38": "G/A/C/T",
+   "chain_lift": [
+    [
+     "chr22",
+     42127941,
+     "+"
+    ]
+   ],
+   "gene": "CYP2D6*2",
+   "geneticist": {
+    "chrom": "22",
+    "pos37": 42523943,
+    "pos38": 42127941,
+    "ref38": "G"
+   },
+   "grch37": {
+    "chrom": "22",
+    "end": 42523943,
+    "ref": "A",
+    "start": 42523943
+   },
+   "grch38": {
+    "chrom": "22",
+    "end": 42127941,
+    "ref": "G",
+    "start": 42127941
+   },
+   "id": "rs16947",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs16947"
+  },
+  {
+   "allele_string37": "C/T",
+   "allele_string38": "T/C",
+   "chain_lift": [
+    [
+     "chr7",
+     99672916,
+     "+"
+    ]
+   ],
+   "gene": "CYP3A5*3",
+   "geneticist": {
+    "chrom": "7",
+    "pos37": 99270539,
+    "pos38": 99672916,
+    "ref38": "T"
+   },
+   "grch37": {
+    "chrom": "7",
+    "end": 99270539,
+    "ref": "C",
+    "start": 99270539
+   },
+   "grch38": {
+    "chrom": "7",
+    "end": 99672916,
+    "ref": "T",
+    "start": 99672916
+   },
+   "id": "rs776746",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs776746"
+  },
+  {
+   "allele_string37": "C/T",
+   "allele_string38": "C/T",
+   "chain_lift": [
+    [
+     "chr13",
+     48045719,
+     "+"
+    ]
+   ],
+   "gene": "NUDT15",
+   "geneticist": {
+    "chrom": "13",
+    "pos37": 48619855,
+    "pos38": 48045719,
+    "ref38": "C"
+   },
+   "grch37": {
+    "chrom": "13",
+    "end": 48619855,
+    "ref": "C",
+    "start": 48619855
+   },
+   "grch38": {
+    "chrom": "13",
+    "end": 48045719,
+    "ref": "C",
+    "start": 48045719
+   },
+   "id": "rs116855232",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs116855232"
+  },
+  {
+   "allele_string37": "G/A/C",
+   "allele_string38": "G/A/C",
+   "chain_lift": [
+    [
+     "chr2",
+     233760498,
+     "+"
+    ]
+   ],
+   "gene": "UGT1A1*6",
+   "geneticist": {
+    "chrom": "2",
+    "pos37": 234669144,
+    "pos38": 233760498,
+    "ref38": "G"
+   },
+   "grch37": {
+    "chrom": "2",
+    "end": 234669144,
+    "ref": "G",
+    "start": 234669144
+   },
+   "grch38": {
+    "chrom": "2",
+    "end": 233760498,
+    "ref": "G",
+    "start": 233760498
+   },
+   "id": "rs4148323",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs4148323"
+  },
+  {
+   "allele_string37": "ATATATATATATATA/ATATATATATA/ATATATATATATA/ATATATATATATATATA/ATATATATATATATATATA/ATATATATATATATATATATA/ATATATATATATATATATATATA",
+   "allele_string38": "ATATATATATATATA/ATATATATATA/ATATATATATATA/ATATATATATATATATA/ATATATATATATATATATA/ATATATATATATATATATATA/ATATATATATATATATATATATA",
+   "chain_lift": [
+    [
+     "chr2",
+     233760234,
+     "+"
+    ]
+   ],
+   "gene": "UGT1A1*28",
+   "geneticist": {
+    "chrom": "2",
+    "pos37": null,
+    "pos38": null,
+    "ref38": null
+   },
+   "grch37": {
+    "chrom": "2",
+    "end": 234668894,
+    "ref": "A",
+    "start": 234668880
+   },
+   "grch38": {
+    "chrom": "2",
+    "end": 233760248,
+    "ref": "A",
+    "start": 233760234
+   },
+   "id": "rs3064744",
+   "kind": "snv",
+   "notes": [
+    "TA repeat; left out of every file (not_assayed)"
+   ],
+   "written_id": "rs3064744"
+  },
+  {
+   "allele_string37": "C/A/G/T",
+   "allele_string38": "C/A/G/T",
+   "chain_lift": [
+    [
+     "chr19",
+     15879621,
+     "+"
+    ]
+   ],
+   "gene": "CYP4F2",
+   "geneticist": {
+    "chrom": "19",
+    "pos37": 15990431,
+    "pos38": 15879621,
+    "ref38": "C"
+   },
+   "grch37": {
+    "chrom": "19",
+    "end": 15990431,
+    "ref": "C",
+    "start": 15990431
+   },
+   "grch38": {
+    "chrom": "19",
+    "end": 15879621,
+    "ref": "C",
+    "start": 15879621
+   },
+   "id": "rs2108622",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs2108622"
+  },
+  {
+   "allele_string37": "C/G/T",
+   "allele_string38": "C/G/T",
+   "chain_lift": [
+    [
+     "chr19",
+     39248147,
+     "+"
+    ]
+   ],
+   "gene": "IFNL3",
+   "geneticist": {
+    "chrom": "19",
+    "pos37": 39738787,
+    "pos38": 39248147,
+    "ref38": "C"
+   },
+   "grch37": {
+    "chrom": "19",
+    "end": 39738787,
+    "ref": "C",
+    "start": 39738787
+   },
+   "grch38": {
+    "chrom": "19",
+    "end": 39248147,
+    "ref": "C",
+    "start": 39248147
+   },
+   "id": "rs12979860",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs12979860"
+  },
+  {
+   "allele_string37": "G/A/C/T",
+   "allele_string38": "G/A/C/T",
+   "chain_lift": [
+    [
+     "chr4",
+     88131171,
+     "+"
+    ]
+   ],
+   "gene": "ABCG2",
+   "geneticist": {
+    "chrom": "4",
+    "pos37": 89052323,
+    "pos38": 88131171,
+    "ref38": "G"
+   },
+   "grch37": {
+    "chrom": "4",
+    "end": 89052323,
+    "ref": "G",
+    "start": 89052323
+   },
+   "grch38": {
+    "chrom": "4",
+    "end": 88131171,
+    "ref": "G",
+    "start": 88131171
+   },
+   "id": "rs2231142",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs2231142"
+  },
+  {
+   "allele_string37": "A/C/G/T",
+   "allele_string38": "A/C/G/T",
+   "chain_lift": [
+    [
+     "chr7",
+     87509329,
+     "+"
+    ]
+   ],
+   "gene": "ABCB1",
+   "geneticist": {
+    "chrom": "7",
+    "pos37": 87138645,
+    "pos38": 87509329,
+    "ref38": "A"
+   },
+   "grch37": {
+    "chrom": "7",
+    "end": 87138645,
+    "ref": "A",
+    "start": 87138645
+   },
+   "grch38": {
+    "chrom": "7",
+    "end": 87509329,
+    "ref": "A",
+    "start": 87509329
+   },
+   "id": "rs1045642",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs1045642"
+  },
+  {
+   "allele_string37": "G/A/C",
+   "allele_string38": "G/A/C",
+   "chain_lift": [
+    [
+     "chr1",
+     11796321,
+     "+"
+    ]
+   ],
+   "gene": "MTHFR C677T",
+   "geneticist": {
+    "chrom": "1",
+    "pos37": 11856378,
+    "pos38": 11796321,
+    "ref38": "G"
+   },
+   "grch37": {
+    "chrom": "1",
+    "end": 11856378,
+    "ref": "G",
+    "start": 11856378
+   },
+   "grch38": {
+    "chrom": "1",
+    "end": 11796321,
+    "ref": "G",
+    "start": 11796321
+   },
+   "id": "rs1801133",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs1801133"
+  },
+  {
+   "allele_string37": "T/G",
+   "allele_string38": "T/G",
+   "chain_lift": [
+    [
+     "chr1",
+     11794419,
+     "+"
+    ]
+   ],
+   "gene": "MTHFR A1298C",
+   "geneticist": {
+    "chrom": "1",
+    "pos37": 11854476,
+    "pos38": 11794419,
+    "ref38": "T"
+   },
+   "grch37": {
+    "chrom": "1",
+    "end": 11854476,
+    "ref": "T",
+    "start": 11854476
+   },
+   "grch38": {
+    "chrom": "1",
+    "end": 11794419,
+    "ref": "T",
+    "start": 11794419
+   },
+   "id": "rs1801131",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs1801131"
+  },
+  {
+   "allele_string37": "G/A",
+   "allele_string38": "G/A",
+   "chain_lift": [
+    [
+     "chr6",
+     26092913,
+     "+"
+    ]
+   ],
+   "gene": "HFE C282Y",
+   "geneticist": {
+    "chrom": "6",
+    "pos37": 26093141,
+    "pos38": 26092913,
+    "ref38": "G"
+   },
+   "grch37": {
+    "chrom": "6",
+    "end": 26093141,
+    "ref": "G",
+    "start": 26093141
+   },
+   "grch38": {
+    "chrom": "6",
+    "end": 26092913,
+    "ref": "G",
+    "start": 26092913
+   },
+   "id": "rs1800562",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs1800562"
+  },
+  {
+   "allele_string37": "C/G/T",
+   "allele_string38": "C/G/T",
+   "chain_lift": [
+    [
+     "chr6",
+     26090951,
+     "+"
+    ]
+   ],
+   "gene": "HFE H63D",
+   "geneticist": {
+    "chrom": "6",
+    "pos37": 26091179,
+    "pos38": 26090951,
+    "ref38": "C"
+   },
+   "grch37": {
+    "chrom": "6",
+    "end": 26091179,
+    "ref": "C",
+    "start": 26091179
+   },
+   "grch38": {
+    "chrom": "6",
+    "end": 26090951,
+    "ref": "C",
+    "start": 26090951
+   },
+   "id": "rs1799945",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs1799945"
+  },
+  {
+   "allele_string37": "T/C/A",
+   "allele_string38": "C/A/T",
+   "chain_lift": [
+    [
+     "chr1",
+     169549811,
+     "+"
+    ]
+   ],
+   "gene": "F5 Leiden",
+   "geneticist": {
+    "chrom": "1",
+    "pos37": 169519049,
+    "pos38": 169549811,
+    "ref38": "C"
+   },
+   "grch37": {
+    "chrom": "1",
+    "end": 169519049,
+    "ref": "T",
+    "start": 169519049
+   },
+   "grch38": {
+    "chrom": "1",
+    "end": 169549811,
+    "ref": "C",
+    "start": 169549811
+   },
+   "id": "rs6025",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs6025"
+  },
+  {
+   "allele_string37": "G/A",
+   "allele_string38": "G/A",
+   "chain_lift": [
+    [
+     "chr11",
+     46739505,
+     "+"
+    ]
+   ],
+   "gene": "F2",
+   "geneticist": {
+    "chrom": "11",
+    "pos37": 46761055,
+    "pos38": 46739505,
+    "ref38": "G"
+   },
+   "grch37": {
+    "chrom": "11",
+    "end": 46761055,
+    "ref": "G",
+    "start": 46761055
+   },
+   "grch38": {
+    "chrom": "11",
+    "end": 46739505,
+    "ref": "G",
+    "start": 46739505
+   },
+   "id": "rs1799963",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs1799963"
+  },
+  {
+   "allele_string37": "T/A",
+   "allele_string38": "T/A",
+   "chain_lift": [
+    [
+     "chr16",
+     53786615,
+     "+"
+    ]
+   ],
+   "gene": "FTO",
+   "geneticist": {
+    "chrom": "16",
+    "pos37": 53820527,
+    "pos38": 53786615,
+    "ref38": "T"
+   },
+   "grch37": {
+    "chrom": "16",
+    "end": 53820527,
+    "ref": "T",
+    "start": 53820527
+   },
+   "grch38": {
+    "chrom": "16",
+    "end": 53786615,
+    "ref": "T",
+    "start": 53786615
+   },
+   "id": "rs9939609",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs9939609"
+  },
+  {
+   "allele_string37": "T/A/C/G",
+   "allele_string38": "T/A/C/G",
+   "chain_lift": [
+    [
+     "chr4",
+     99318162,
+     "+"
+    ]
+   ],
+   "gene": "ADH1B",
+   "geneticist": {
+    "chrom": "4",
+    "pos37": 100239319,
+    "pos38": 99318162,
+    "ref38": "T"
+   },
+   "grch37": {
+    "chrom": "4",
+    "end": 100239319,
+    "ref": "T",
+    "start": 100239319
+   },
+   "grch38": {
+    "chrom": "4",
+    "end": 99318162,
+    "ref": "T",
+    "start": 99318162
+   },
+   "id": "rs1229984",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs1229984"
+  },
+  {
+   "allele_string37": "G/A",
+   "allele_string38": "G/A",
+   "chain_lift": [
+    [
+     "chr12",
+     111803962,
+     "+"
+    ]
+   ],
+   "gene": "ALDH2",
+   "geneticist": {
+    "chrom": "12",
+    "pos37": 112241766,
+    "pos38": 111803962,
+    "ref38": "G"
+   },
+   "grch37": {
+    "chrom": "12",
+    "end": 112241766,
+    "ref": "G",
+    "start": 112241766
+   },
+   "grch38": {
+    "chrom": "12",
+    "end": 111803962,
+    "ref": "G",
+    "start": 111803962
+   },
+   "id": "rs671",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs671"
+  },
+  {
+   "allele_string37": "G/A/C/T",
+   "allele_string38": "G/A/C/T",
+   "chain_lift": [
+    [
+     "chr2",
+     135851076,
+     "+"
+    ]
+   ],
+   "gene": "MCM6/LCT",
+   "geneticist": {
+    "chrom": "2",
+    "pos37": 136608646,
+    "pos38": 135851076,
+    "ref38": "G"
+   },
+   "grch37": {
+    "chrom": "2",
+    "end": 136608646,
+    "ref": "G",
+    "start": 136608646
+   },
+   "grch38": {
+    "chrom": "2",
+    "end": 135851076,
+    "ref": "G",
+    "start": 135851076
+   },
+   "id": "rs4988235",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs4988235"
+  },
+  {
+   "allele_string37": "G/A",
+   "allele_string38": "G/A",
+   "chain_lift": [
+    [
+     "chr18",
+     31598655,
+     "+"
+    ]
+   ],
+   "gene": "TTR V122I",
+   "geneticist": {
+    "chrom": "18",
+    "pos37": 29178618,
+    "pos38": 31598655,
+    "ref38": "G"
+   },
+   "grch37": {
+    "chrom": "18",
+    "end": 29178618,
+    "ref": "G",
+    "start": 29178618
+   },
+   "grch38": {
+    "chrom": "18",
+    "end": 31598655,
+    "ref": "G",
+    "start": 31598655
+   },
+   "id": "rs76992529",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs76992529"
+  },
+  {
+   "allele_string37": "A/C/G/T",
+   "allele_string38": "A/C/G/T",
+   "chain_lift": [
+    [
+     "chr17",
+     43106487,
+     "+"
+    ]
+   ],
+   "gene": "BRCA1 C61G",
+   "geneticist": {
+    "chrom": "17",
+    "pos37": 41258504,
+    "pos38": 43106487,
+    "ref38": "A"
+   },
+   "grch37": {
+    "chrom": "17",
+    "end": 41258504,
+    "ref": "A",
+    "start": 41258504
+   },
+   "grch38": {
+    "chrom": "17",
+    "end": 43106487,
+    "ref": "A",
+    "start": 43106487
+   },
+   "id": "rs28897672",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs28897672"
+  },
+  {
+   "allele_string37": "T/C",
+   "allele_string38": "T/C",
+   "chain_lift": [
+    [
+     "chr1",
+     45332803,
+     "+"
+    ]
+   ],
+   "gene": "MUTYH Y179C",
+   "geneticist": {
+    "chrom": "1",
+    "pos37": 45798475,
+    "pos38": 45332803,
+    "ref38": "T"
+   },
+   "grch37": {
+    "chrom": "1",
+    "end": 45798475,
+    "ref": "T",
+    "start": 45798475
+   },
+   "grch38": {
+    "chrom": "1",
+    "end": 45332803,
+    "ref": "T",
+    "start": 45332803
+   },
+   "id": "rs34612342",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs34612342"
+  },
+  {
+   "allele_string37": "T/C",
+   "allele_string38": null,
+   "chain_lift": [],
+   "gene": "lift failure",
+   "geneticist": {
+    "chrom": "14",
+    "pos37": 106547626,
+    "pos38": null,
+    "ref38": null
+   },
+   "grch37": {
+    "chrom": "14",
+    "end": 106547626,
+    "ref": "T",
+    "start": 106547626
+   },
+   "grch38": null,
+   "id": "rs8007326",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs8007326"
+  },
+  {
+   "allele_string37": "C/T",
+   "allele_string38": "C/T",
+   "chain_lift": [
+    [
+     "chrX",
+     154536002,
+     "+"
+    ]
+   ],
+   "gene": "G6PD",
+   "geneticist": {
+    "chrom": "X",
+    "pos37": 153764217,
+    "pos38": 154536002,
+    "ref38": "C"
+   },
+   "grch37": {
+    "chrom": "X",
+    "end": 153764217,
+    "ref": "C",
+    "start": 153764217
+   },
+   "grch38": {
+    "chrom": "X",
+    "end": 154536002,
+    "ref": "C",
+    "start": 154536002
+   },
+   "id": "rs1050828",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs1050828"
+  },
+  {
+   "allele_string37": "A/C/G",
+   "allele_string38": "A/C/G",
+   "chain_lift": [
+    [
+     "chrY",
+     3019783,
+     "+"
+    ]
+   ],
+   "gene": "Y SNP",
+   "geneticist": {
+    "chrom": "Y",
+    "pos37": 2887824,
+    "pos38": 3019783,
+    "ref38": "A"
+   },
+   "grch37": {
+    "chrom": "Y",
+    "end": 2887824,
+    "ref": "A",
+    "start": 2887824
+   },
+   "grch38": {
+    "chrom": "Y",
+    "end": 3019783,
+    "ref": "A",
+    "start": 3019783
+   },
+   "id": "rs9786184",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs9786184"
+  },
+  {
+   "allele_string37": "G/A",
+   "allele_string38": "G/A",
+   "chain_lift": [
+    [
+     "chrY",
+     13470103,
+     "+"
+    ]
+   ],
+   "gene": "Y SNP (large shift)",
+   "geneticist": {
+    "chrom": "Y",
+    "pos37": 15581983,
+    "pos38": 13470103,
+    "ref38": "G"
+   },
+   "grch37": {
+    "chrom": "Y",
+    "end": 15581983,
+    "ref": "G",
+    "start": 15581983
+   },
+   "grch38": {
+    "chrom": "Y",
+    "end": 13470103,
+    "ref": "G",
+    "start": 13470103
+   },
+   "id": "rs2032658",
+   "kind": "snv",
+   "notes": [],
+   "written_id": "rs2032658"
+  },
+  {
+   "allele_string37": "A/G",
+   "allele_string38": "A/G",
+   "chain_lift": [
+    [
+     "chrM",
+     1553,
+     "+"
+    ]
+   ],
+   "gene": "MT-RNR1 m.1555",
+   "geneticist": {
+    "chrom": "MT",
+    "pos37": 1555,
+    "pos38": 1555,
+    "ref38": "A"
+   },
+   "grch37": {
+    "chrom": "MT",
+    "end": 1555,
+    "ref": "A",
+    "start": 1555
+   },
+   "grch38": {
+    "chrom": "MT",
+    "end": 1555,
+    "ref": "A",
+    "start": 1555
+   },
+   "id": "rs267606617",
+   "kind": "snv",
+   "notes": [
+    "MT is an identity map (spec \u00a74.2); chain_lift recorded only to show the trap"
+   ],
+   "written_id": "rs267606617"
+  },
+  {
+   "allele_string37": "A/G/T",
+   "allele_string38": "A/G/T",
+   "chain_lift": [
+    [
+     "chrM",
+     3242,
+     "+"
+    ]
+   ],
+   "gene": "MT-TL1 m.3243",
+   "geneticist": {
+    "chrom": "MT",
+    "pos37": 3243,
+    "pos38": 3243,
+    "ref38": "A"
+   },
+   "grch37": {
+    "chrom": "MT",
+    "end": 3243,
+    "ref": "A",
+    "start": 3243
+   },
+   "grch38": {
+    "chrom": "MT",
+    "end": 3243,
+    "ref": "A",
+    "start": 3243
+   },
+   "id": "rs199474657",
+   "kind": "snv",
+   "notes": [
+    "MT is an identity map (spec \u00a74.2); chain_lift recorded only to show the trap"
+   ],
+   "written_id": "rs199474657"
+  },
+  {
+   "allele_string37": "TCTT/T/TCTTCTT",
+   "allele_string38": "TCTT/T/TCTTCTT",
+   "gene": "CFTR F508del",
+   "geneticist": {
+    "chrom": "7",
+    "pos37": 117199645,
+    "pos38": null,
+    "ref38": null
+   },
+   "grch37": {
+    "chrom": "7",
+    "end": 117199648,
+    "seq": "ATCTT",
+    "seq_from": 117199644,
+    "start": 117199645
+   },
+   "grch38": {
+    "chrom": "7",
+    "end": 117559594,
+    "seq": "ATCTT",
+    "seq_from": 117559590,
+    "start": 117559591
+   },
+   "id": "rs113993960",
+   "kind": "indel",
+   "notes": [],
+   "written_id": "i3000001"
+  },
+  {
+   "allele_string37": "CTCT/CT/CTCTCT",
+   "allele_string38": "CTCT/CT/CTCTCT",
+   "gene": "BRCA1 185delAG",
+   "geneticist": {
+    "chrom": "17",
+    "pos37": 41276045,
+    "pos38": null,
+    "ref38": null
+   },
+   "grch37": {
+    "chrom": "17",
+    "end": 41276048,
+    "seq": "ACTCT",
+    "seq_from": 41276044,
+    "start": 41276045
+   },
+   "grch38": {
+    "chrom": "17",
+    "end": 43124031,
+    "seq": "ACTCT",
+    "seq_from": 43124027,
+    "start": 43124028
+   },
+   "id": "rs80357914",
+   "kind": "indel",
+   "notes": [],
+   "written_id": "rs80357914"
+  },
+  {
+   "allele_string37": "T/-",
+   "allele_string38": "T/-",
+   "gene": "BRCA2 6174delT",
+   "geneticist": {
+    "chrom": "13",
+    "pos37": 32914438,
+    "pos38": null,
+    "ref38": null
+   },
+   "grch37": {
+    "chrom": "13",
+    "end": 32914438,
+    "seq": "GT",
+    "seq_from": 32914437,
+    "start": 32914438
+   },
+   "grch38": {
+    "chrom": "13",
+    "end": 32340301,
+    "seq": "GT",
+    "seq_from": 32340300,
+    "start": 32340301
+   },
+   "id": "rs80359550",
+   "kind": "indel",
+   "notes": [],
+   "written_id": "rs80359550"
+  }
+ ],
+ "notes": [
+  "rs3064744: TA repeat; left out of every file (not_assayed)",
+  "rs267606617: MT is an identity map (spec \u00a74.2); chain_lift recorded only to show the trap",
+  "rs199474657: MT is an identity map (spec \u00a74.2); chain_lift recorded only to show the trap",
+  "no primary-to-primary multimapped position found in the chain"
+ ],
+ "snps": {
+  "commit": "f9a7443c3075b2187f788cf3a4c18979576f4513",
+  "files": {
+   "23andme.txt": {
+    "sha256": "c98bf25078a76eab99ed2f64f1fc0711a76f95079fcdda7dc987043285dd2007",
+    "url": "https://raw.githubusercontent.com/apriha/snps/f9a7443c3075b2187f788cf3a4c18979576f4513/tests/input/23andme.txt"
+   },
+   "23andme_allele.txt": {
+    "sha256": "9d5a42785d7ea2ea1fd653198fbf0add2aa30bf3c9438a4f80f9822c864c2ceb",
+    "url": "https://raw.githubusercontent.com/apriha/snps/f9a7443c3075b2187f788cf3a4c18979576f4513/tests/input/23andme_allele.txt"
+   },
+   "23andme_win.txt": {
+    "sha256": "06e934b32c4a9f2a0d5c1ebfbb8720b4cdbdccbecdbfcf90bb34edce7d4c793f",
+    "url": "https://raw.githubusercontent.com/apriha/snps/f9a7443c3075b2187f788cf3a4c18979576f4513/tests/input/23andme_win.txt"
+   },
+   "ancestry.txt": {
+    "sha256": "96001e91a04719702b09b38e4a974cfc51e92d18b68ebe810f1a761b5cf000e5",
+    "url": "https://raw.githubusercontent.com/apriha/snps/f9a7443c3075b2187f788cf3a4c18979576f4513/tests/input/ancestry.txt"
+   },
+   "ancestry_mt.txt": {
+    "sha256": "ff897f93c7fa187d43f25aec59559d7d5372dd43adbeb1bc30fe50424a229e3d",
+    "url": "https://raw.githubusercontent.com/apriha/snps/f9a7443c3075b2187f788cf3a4c18979576f4513/tests/input/ancestry_mt.txt"
+   },
+   "ancestry_multi_sep.txt": {
+    "sha256": "f1a72e9665405ab63cd527f35bd1855153943f78408b4ab22afd4e19aa2efe27",
+    "url": "https://raw.githubusercontent.com/apriha/snps/f9a7443c3075b2187f788cf3a4c18979576f4513/tests/input/ancestry_multi_sep.txt"
+   }
+  },
+  "license": "BSD-3-Clause",
+  "repo": "apriha/snps"
+ },
+ "special": {
+  "alt_contig": [
+   "1",
+   13030785,
+   "chr1_KI270766v1_alt"
+  ],
+  "minus": [
+   "1",
+   317820,
+   200
+  ]
+ },
+ "synthetic": [
+  {
+   "chain_lift": [
+    [
+     "chr9",
+     136045712,
+     "+",
+     "C"
+    ]
+   ],
+   "grch37": {
+    "chrom": "1",
+    "end": 223738053,
+    "ref": "C",
+    "start": 223738053
+   },
+   "id": "i9000001",
+   "role": "liftover_other_chrom"
+  },
+  {
+   "chain_lift": [
+    [
+     "chr9",
+     136045712,
+     "+",
+     "C"
+    ]
+   ],
+   "grch37": {
+    "chrom": "9",
+    "end": 138937558,
+    "ref": "C",
+    "start": 138937558
+   },
+   "id": "i9000011",
+   "role": "liftover_collision"
+  },
+  {
+   "chain_lift": [
+    [
+     "chrX",
+     2780959,
+     "+",
+     "C"
+    ]
+   ],
+   "grch37": {
+    "chrom": "X",
+    "end": 2699000,
+    "ref": "C",
+    "start": 2699000
+   },
+   "id": "i9000003",
+   "role": "par1_inside"
+  },
+  {
+   "chain_lift": [
+    [
+     "chrX",
+     3081959,
+     "+",
+     "C"
+    ]
+   ],
+   "grch37": {
+    "chrom": "X",
+    "end": 3000000,
+    "ref": "C",
+    "start": 3000000
+   },
+   "id": "i9000004",
+   "role": "par1_outside"
+  },
+  {
+   "chain_lift": [
+    [
+     "chr1_KI270766v1_alt",
+     174320,
+     "-"
+    ]
+   ],
+   "grch37": {
+    "chrom": "1",
+    "end": 13030785,
+    "ref": "A",
+    "start": 13030785
+   },
+   "id": "i9000007",
+   "role": "liftover_alt_contig"
+  }
+ ],
+ "windows": [
+  {
+   "chrom37": "2",
+   "chrom38": "2",
+   "end37": 136001999,
+   "name": "auto_a",
+   "start37": 136000000,
+   "start38": 135242430,
+   "step": 4,
+   "strand": "+"
+  },
+  {
+   "chrom37": "7",
+   "chrom38": "7",
+   "end37": 87001999,
+   "name": "auto_b",
+   "start37": 87000000,
+   "start38": 87370684,
+   "step": 4,
+   "strand": "+"
+  },
+  {
+   "chrom37": "16",
+   "chrom38": "16",
+   "end37": 53001999,
+   "name": "auto_c",
+   "start37": 53000000,
+   "start38": 52966088,
+   "step": 4,
+   "strand": "+"
+  },
+  {
+   "chrom37": "12",
+   "chrom38": "12",
+   "end37": 21001999,
+   "name": "auto_d",
+   "start37": 21000000,
+   "start38": 20847066,
+   "step": 4,
+   "strand": "+"
+  },
+  {
+   "chrom37": "X",
+   "chrom38": "X",
+   "end37": 153000999,
+   "name": "x_a",
+   "start37": 153000000,
+   "start38": 153734546,
+   "step": 10,
+   "strand": "+"
+  },
+  {
+   "chrom37": "X",
+   "chrom38": "X",
+   "end37": 150000999,
+   "name": "x_b",
+   "start37": 150000000,
+   "start38": 150831527,
+   "step": 10,
+   "strand": "+"
+  },
+  {
+   "chrom37": "Y",
+   "chrom38": "Y",
+   "end37": 2900299,
+   "name": "y_a",
+   "start37": 2900000,
+   "start38": 3031959,
+   "step": 10,
+   "strand": "+"
+  },
+  {
+   "chrom37": "Y",
+   "chrom38": "Y",
+   "end37": 15000299,
+   "name": "y_b",
+   "start37": 15000000,
+   "start38": 12888085,
+   "step": 10,
+   "strand": "+"
+  },
+  {
+   "chrom37": "MT",
+   "chrom38": "MT",
+   "end37": 2200,
+   "name": "mt",
+   "start37": 2001,
+   "start38": 2001,
+   "step": 7,
+   "strand": "+"
+  },
+  {
+   "chrom37": "1",
+   "chrom38": "1",
+   "end37": 318019,
+   "name": "minus",
+   "start37": 317820,
+   "start38": 501318,
+   "step": 20,
+   "strand": "-"
+  }
+ ]
+}

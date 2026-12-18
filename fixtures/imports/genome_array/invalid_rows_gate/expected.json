@@ -1,0 +1,5 @@
+{
+ "code": "malformed_input",
+ "error": "MalformedInput",
+ "message": "12 of 412 rows are not valid genotype rows (more than 1%)."
+}

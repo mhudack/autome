@@ -1,0 +1,73 @@
+{
+ "detect": {
+  "contains": "ancestry"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "AncestryDNA_apoe_neg.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 400,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 403,
+  "sites": [
+   {
+    "call": "GA",
+    "chrom": "chr1",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs1801133",
+    "in": "1:11856378",
+    "label": "MTHFR C677T",
+    "pos": 11796321
+   },
+   {
+    "call": "TT",
+    "chrom": "chr19",
+    "expect": {
+     "reason": "apoe_withheld",
+     "status": "no_call"
+    },
+    "id": "rs429358",
+    "in": "19:45411941",
+    "label": "APOE",
+    "pos": 44908684
+   },
+   {
+    "call": "CC",
+    "chrom": "chr19",
+    "expect": {
+     "reason": "apoe_withheld",
+     "status": "no_call"
+    },
+    "id": "rs7412",
+    "in": "19:45412079",
+    "label": "APOE",
+    "pos": 44908822
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "8113603435eea510ba9d57f11209eb6b7efc8a0750a1a8bf758f4c3508f123f5",
+   "kind": "array",
+   "vendor": "ancestry"
+  }
+ },
+ "provenance": {
+  "description": "rs429358 T/T, rs7412 C/C on AncestryDNA: genotypes withheld",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 532
+ }
+}

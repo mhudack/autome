@@ -1,0 +1,109 @@
+{
+ "detect": {
+  "contains": [
+   "myfitnesspal",
+   "mfp"
+  ]
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "Nutrition-Summary-2025-05-14-to-2025-05-14.csv",
+ "input": "input.csv",
+ "note": "A \u2212300 kcal Snacks total (a zeroing quick-add) is valid and counts in the day total.",
+ "oracle": {
+  "complete": true,
+  "days": {
+   "2025-05-14": {
+    "calories": 248.0,
+    "carbs": 54.0,
+    "fat": 10.4,
+    "protein": 56.5
+   }
+  },
+  "granularity": "meal",
+  "rows": [
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 300,
+    "calories_tol": 0.01,
+    "carbs": 54.0,
+    "created_hours": [
+     5,
+     10
+    ],
+    "fat": 5.0,
+    "fiber": 8.0,
+    "food_name": "Breakfast total",
+    "granularity": "meal",
+    "log_date": "2025-05-14",
+    "meal": "breakfast",
+    "protein": 10.0,
+    "servings": 1,
+    "sodium": 5.0,
+    "source": "myfitnesspal",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 1.0
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 248,
+    "calories_tol": 0.01,
+    "carbs": 0.0,
+    "created_hours": [
+     17,
+     21
+    ],
+    "fat": 5.4,
+    "fiber": 0.0,
+    "food_name": "Dinner total",
+    "granularity": "meal",
+    "log_date": "2025-05-14",
+    "meal": "dinner",
+    "protein": 46.5,
+    "servings": 1,
+    "sodium": 111.0,
+    "source": "myfitnesspal",
+    "source_meal": "Dinner",
+    "source_meal_optional": true,
+    "sugar": 0.0
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": -300,
+    "calories_tol": 0.01,
+    "carbs": 0.0,
+    "created_hours": [
+     0,
+     23
+    ],
+    "fat": 0.0,
+    "fiber": 0.0,
+    "food_name": "Snacks total",
+    "granularity": "meal",
+    "log_date": "2025-05-14",
+    "meal": "snacks",
+    "protein": 0.0,
+    "servings": 1,
+    "sodium": 0.0,
+    "source": "myfitnesspal",
+    "source_meal": "Snacks",
+    "source_meal_optional": true,
+    "sugar": 0.0
+   }
+  ],
+  "skipped": {}
+ },
+ "provenance": {
+  "columns_from": "NUT \u00a71 (TraceApps/nutritrace, lenghuang/nycm-2026, marcus-furius/health-intel); food_diary.csv layout from the lead's note of Oct 10, 2026",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "myfitnesspal",
+ "verified_against_real_export": false
+}

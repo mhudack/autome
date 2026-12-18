@@ -1,0 +1,11 @@
+${period}, from your own data:
+
+${facts}
+
+See it in Autome:
+${site_url}
+
+Autome
+
+Turn off the weekly digest in Settings, or unsubscribe:
+${unsubscribe_url}

@@ -1,0 +1,5 @@
+{
+ "code": "not_english",
+ "error": "UnsupportedFormat",
+ "message": "This export's column names aren't in English. Switch the app to English, export again and upload that file."
+}

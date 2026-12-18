@@ -1,0 +1,109 @@
+{
+  "fixture": "labcorp_legacy_doc1.pdf",
+  "lab_name": "Labcorp",
+  "test_date": "2025-06-10",
+  "lab_no": "456-789-0123-0",
+  "biomarkers": [
+    {
+      "name": "Glucose, Serum",
+      "value": 87.0,
+      "value_text": "87",
+      "unit": "mg/dL",
+      "range_low": 65,
+      "range_high": 99,
+      "range_text": "65\u221299",
+      "flag": null
+    },
+    {
+      "name": "BUN",
+      "value": 21.0,
+      "value_text": "21",
+      "unit": "mg/dL",
+      "range_low": 6,
+      "range_high": 20,
+      "range_text": "6\u221220",
+      "flag": "H"
+    },
+    {
+      "name": "Creatinine, Serum",
+      "value": 0.92,
+      "value_text": "0.92",
+      "unit": "mg/dL",
+      "range_low": 0.57,
+      "range_high": 1.0,
+      "range_text": "0.57\u22121.00",
+      "flag": null
+    },
+    {
+      "name": "Sodium, Serum",
+      "value": 141.0,
+      "value_text": "141",
+      "unit": "mmol/L",
+      "range_low": 134,
+      "range_high": 144,
+      "range_text": "134\u2212144",
+      "flag": null
+    },
+    {
+      "name": "Potassium, Serum",
+      "value": 4.0,
+      "value_text": "4.0",
+      "unit": "mmol/L",
+      "range_low": 3.5,
+      "range_high": 5.2,
+      "range_text": "3.5\u22125.2",
+      "flag": null
+    },
+    {
+      "name": "Cholesterol, Total",
+      "value": 201.0,
+      "value_text": "201",
+      "unit": "mg/dL",
+      "range_low": 100,
+      "range_high": 199,
+      "range_text": "100\u2212199",
+      "flag": "H"
+    },
+    {
+      "name": "Triglycerides",
+      "value": 88.0,
+      "value_text": "88",
+      "unit": "mg/dL",
+      "range_low": 0,
+      "range_high": 149,
+      "range_text": "0\u2212149",
+      "flag": null
+    },
+    {
+      "name": "HDL Cholesterol",
+      "value": 66.0,
+      "value_text": "66",
+      "unit": "mg/dL",
+      "range_low": 39,
+      "range_high": null,
+      "range_text": ">39",
+      "flag": null
+    },
+    {
+      "name": "LDL Cholesterol Calc",
+      "value": 117.0,
+      "value_text": "117",
+      "unit": "mg/dL",
+      "range_low": 0,
+      "range_high": 99,
+      "range_text": "0\u221299",
+      "flag": "H"
+    },
+    {
+      "name": "TSH",
+      "value": 0.388,
+      "value_text": "0.388",
+      "unit": "uIU/mL",
+      "range_low": 0.45,
+      "range_high": 4.5,
+      "range_text": "0.450\u22124.500",
+      "flag": "L"
+    }
+  ],
+  "notes": "Ranges are printed with U+2212 MINUS SIGN, not a hyphen; range_text keeps the printed character. Dates use two-digit years."
+}

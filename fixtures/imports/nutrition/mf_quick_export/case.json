@@ -1,0 +1,138 @@
+{
+ "detect": {
+  "contains": [
+   "macrofactor"
+  ]
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "MacroFactor-quick-export.xlsx",
+ "input": "input.xlsx",
+ "note": "Quick Export only: day rows; Expenditure, weight, targets and steps not imported.",
+ "oracle": {
+  "complete": true,
+  "days": {
+   "2025-07-10": {
+    "calories": 1059.0,
+    "carbs": 145.5,
+    "fat": 18.2,
+    "protein": 60.7
+   },
+   "2025-07-11": {
+    "calories": 1725.0,
+    "carbs": 272.2,
+    "fat": 31.9,
+    "protein": 86.4
+   },
+   "2025-07-12": {
+    "calories": 1834.0,
+    "carbs": 179.9,
+    "fat": 61.6,
+    "protein": 139.7
+   },
+   "2025-07-13": {
+    "calories": 959.0,
+    "carbs": 72.4,
+    "fat": 26.2,
+    "protein": 107.2
+   }
+  },
+  "granularity": "day",
+  "rows": [
+   {
+    "alcohol_drinks": 0.9429,
+    "caffeine": 158.0,
+    "calories": 1059.0,
+    "calories_tol": 0.01,
+    "carbs": 145.5,
+    "created_at_utc": "2025-07-10T12:00:00",
+    "fat": 18.2,
+    "fiber": 27.1,
+    "food_name": "Day total",
+    "granularity": "day",
+    "log_date": "2025-07-10",
+    "meal": null,
+    "protein": 60.7,
+    "servings": 1,
+    "sodium": null,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": true,
+    "sugar": null
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 16.0,
+    "calories": 1725.0,
+    "calories_tol": 0.01,
+    "carbs": 272.2,
+    "created_at_utc": "2025-07-11T12:00:00",
+    "fat": 31.9,
+    "fiber": 27.3,
+    "food_name": "Day total",
+    "granularity": "day",
+    "log_date": "2025-07-11",
+    "meal": null,
+    "protein": 86.4,
+    "servings": 1,
+    "sodium": null,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": true,
+    "sugar": null
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 16.0,
+    "calories": 1834.0,
+    "calories_tol": 0.01,
+    "carbs": 179.9,
+    "created_at_utc": "2025-07-12T12:00:00",
+    "fat": 61.6,
+    "fiber": 40.4,
+    "food_name": "Day total",
+    "granularity": "day",
+    "log_date": "2025-07-12",
+    "meal": null,
+    "protein": 139.7,
+    "servings": 1,
+    "sodium": null,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": true,
+    "sugar": null
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 959.0,
+    "calories_tol": 0.01,
+    "carbs": 72.4,
+    "created_at_utc": "2025-07-13T12:00:00",
+    "fat": 26.2,
+    "fiber": 20.0,
+    "food_name": "Day total",
+    "granularity": "day",
+    "log_date": "2025-07-13",
+    "meal": null,
+    "protein": 107.2,
+    "servings": 1,
+    "sodium": null,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": true,
+    "sugar": null
+   }
+  ],
+  "skipped": {}
+ },
+ "provenance": {
+  "columns_from": "NUT \u00a71 (marcus-furius/health-intel, averagejoematt/life-platform)",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "macrofactor",
+ "verified_against_real_export": false
+}

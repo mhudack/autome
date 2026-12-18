@@ -1,0 +1,6 @@
+Processing of your DNA is finished.
+
+See your DNA results:
+${site_url}/dna
+
+Autome

@@ -1,0 +1,820 @@
+{
+ "dropped_rule": "chr19:44,800,000-45,000,000 or overlapping a span of backend/data/apoe/hidden_positions.tsv",
+ "generated_by": "scripts/apoe_score_share.py (HUD-109 \u00a71.4, phase A: vendored artifacts)",
+ "generated_on": "2026-10-11",
+ "input_sha256": "a3876f3a23d28453fa049467c7c7c44f6c2b768d1bfee57724f18c75586f84b8",
+ "panel": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr19.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+ "selection": null,
+ "selection_hash": null,
+ "selection_note": "the selected pgsc_calc scores are phase B (docs/hud-109-phase-b.md)",
+ "share_rule": "Var(region subscore) and Var(its fit on e4, e2 counts) over the artifact's reference SD^2, per 1000G superpopulation (2504 unrelated)",
+ "threshold": 0.005,
+ "vendored": {
+  "PGS000019": {
+   "dropped_rows": 3,
+   "matched": 3,
+   "max_apoe_share": 0.02007,
+   "method": "exact",
+   "n_variants": 112,
+   "region_rows": 3,
+   "share": {
+    "AFR": {
+     "apoe": 0.00514,
+     "region": 0.03278
+    },
+    "AMR": {
+     "apoe": 0.01661,
+     "region": 0.03622
+    },
+    "EAS": {
+     "apoe": 0.01824,
+     "region": 0.0297
+    },
+    "EUR": {
+     "apoe": 0.02007,
+     "region": 0.03501
+    },
+    "SAS": {
+     "apoe": 0.01137,
+     "region": 0.03353
+    }
+   },
+   "trait": "Coronary artery disease"
+  },
+  "PGS000035": {
+   "dropped_rows": 0,
+   "matched": 0,
+   "max_apoe_share": 0.0,
+   "method": "exact",
+   "n_variants": 804,
+   "region_rows": 0,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    }
+   },
+   "trait": "Atrial fibrillation"
+  },
+  "PGS000037": {
+   "dropped_rows": 0,
+   "matched": 0,
+   "max_apoe_share": 0.0,
+   "method": "exact",
+   "n_variants": 15,
+   "region_rows": 0,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    }
+   },
+   "trait": "Asthma"
+  },
+  "PGS000043": {
+   "dropped_rows": 1,
+   "matched": 1,
+   "max_apoe_share": 0.00308,
+   "method": "exact",
+   "n_variants": 242,
+   "region_rows": 1,
+   "share": {
+    "AFR": {
+     "apoe": 0.00194,
+     "region": 0.00313
+    },
+    "AMR": {
+     "apoe": 0.00043,
+     "region": 0.00062
+    },
+    "EAS": {
+     "apoe": 0.00308,
+     "region": 0.00385
+    },
+    "EUR": {
+     "apoe": 0.0004,
+     "region": 0.00063
+    },
+    "SAS": {
+     "apoe": 0.00079,
+     "region": 0.00175
+    }
+   },
+   "trait": "Venous thromboembolism"
+  },
+  "PGS000050": {
+   "dropped_rows": 0,
+   "matched": 0,
+   "max_apoe_share": 0.0,
+   "method": "exact",
+   "n_variants": 40,
+   "region_rows": 0,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    }
+   },
+   "trait": "Breast cancer"
+  },
+  "PGS000055": {
+   "dropped_rows": 0,
+   "matched": 0,
+   "max_apoe_share": 0.0,
+   "method": "exact",
+   "n_variants": 66,
+   "region_rows": 0,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    }
+   },
+   "trait": "Colorectal cancer"
+  },
+  "PGS000061": {
+   "dropped_rows": 1,
+   "matched": 1,
+   "max_apoe_share": 0.18583,
+   "method": "exact",
+   "n_variants": 30,
+   "region_rows": 1,
+   "share": {
+    "AFR": {
+     "apoe": 0.01271,
+     "region": 0.25041
+    },
+    "AMR": {
+     "apoe": 0.04536,
+     "region": 0.12001
+    },
+    "EAS": {
+     "apoe": 0.18583,
+     "region": 0.22173
+    },
+    "EUR": {
+     "apoe": 0.12895,
+     "region": 0.19673
+    },
+    "SAS": {
+     "apoe": 0.09138,
+     "region": 0.14408
+    }
+   },
+   "trait": "LDL cholesterol"
+  },
+  "PGS000125": {
+   "dropped_rows": 0,
+   "matched": 0,
+   "max_apoe_share": 0.0,
+   "method": "exact",
+   "n_variants": 73,
+   "region_rows": 0,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    }
+   },
+   "trait": "Type 2 diabetes"
+  },
+  "PGS000145": {
+   "dropped_rows": 4,
+   "matched": 4,
+   "max_apoe_share": 1e-05,
+   "method": "exact",
+   "n_variants": 18419,
+   "region_rows": 4,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 6e-05
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.00013
+    },
+    "EAS": {
+     "apoe": 1e-05,
+     "region": 0.00011
+    },
+    "EUR": {
+     "apoe": 1e-05,
+     "region": 0.00018
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.00017
+    }
+   },
+   "trait": "Depression (ICD-10)"
+  },
+  "PGS000297": {
+   "dropped_rows": 1,
+   "matched": 1,
+   "max_apoe_share": 6e-05,
+   "method": "exact",
+   "n_variants": 2808,
+   "region_rows": 1,
+   "share": {
+    "AFR": {
+     "apoe": 1e-05,
+     "region": 0.0001
+    },
+    "AMR": {
+     "apoe": 4e-05,
+     "region": 0.0002
+    },
+    "EAS": {
+     "apoe": 6e-05,
+     "region": 0.00021
+    },
+    "EUR": {
+     "apoe": 2e-05,
+     "region": 0.00015
+    },
+    "SAS": {
+     "apoe": 4e-05,
+     "region": 0.00018
+    }
+   },
+   "trait": "Height"
+  },
+  "PGS000301": {
+   "dropped_rows": 1,
+   "matched": 1,
+   "max_apoe_share": 0.0018,
+   "method": "exact",
+   "n_variants": 817,
+   "region_rows": 1,
+   "share": {
+    "AFR": {
+     "apoe": 0.0018,
+     "region": 0.0018
+    },
+    "AMR": {
+     "apoe": 0.00075,
+     "region": 0.00075
+    },
+    "EAS": {
+     "apoe": 0.00165,
+     "region": 0.00165
+    },
+    "EUR": {
+     "apoe": 0.00082,
+     "region": 0.00082
+    },
+    "SAS": {
+     "apoe": 0.0008,
+     "region": 0.0008
+    }
+   },
+   "trait": "Systolic blood pressure"
+  },
+  "PGS000302": {
+   "dropped_rows": 1,
+   "matched": 1,
+   "max_apoe_share": 0.00018,
+   "method": "exact",
+   "n_variants": 806,
+   "region_rows": 1,
+   "share": {
+    "AFR": {
+     "apoe": 0.00018,
+     "region": 0.00018
+    },
+    "AMR": {
+     "apoe": 7e-05,
+     "region": 7e-05
+    },
+    "EAS": {
+     "apoe": 0.00016,
+     "region": 0.00016
+    },
+    "EUR": {
+     "apoe": 7e-05,
+     "region": 7e-05
+    },
+    "SAS": {
+     "apoe": 7e-05,
+     "region": 7e-05
+    }
+   },
+   "trait": "Diastolic blood pressure"
+  },
+  "PGS000334": {
+   "dropped_rows": 2,
+   "matched": 2,
+   "max_apoe_share": 0.95145,
+   "method": "exact",
+   "n_variants": 16,
+   "region_rows": 2,
+   "share": {
+    "AFR": {
+     "apoe": 0.95145,
+     "region": 0.95145
+    },
+    "AMR": {
+     "apoe": 0.82681,
+     "region": 0.82681
+    },
+    "EAS": {
+     "apoe": 0.90171,
+     "region": 0.90171
+    },
+    "EUR": {
+     "apoe": 0.8728,
+     "region": 0.8728
+    },
+    "SAS": {
+     "apoe": 0.87568,
+     "region": 0.87568
+    }
+   },
+   "trait": "Late-onset Alzheimer's disease"
+  },
+  "PGS000336": {
+   "dropped_rows": 0,
+   "matched": 0,
+   "max_apoe_share": 0.0,
+   "method": "exact",
+   "n_variants": 222,
+   "region_rows": 0,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    }
+   },
+   "trait": "Chronotype (morningness)"
+  },
+  "PGS000339": {
+   "dropped_rows": 0,
+   "matched": 0,
+   "max_apoe_share": 0.0,
+   "method": "exact",
+   "n_variants": 22,
+   "region_rows": 0,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    }
+   },
+   "trait": "Cutaneous melanoma"
+  },
+  "PGS000350": {
+   "dropped_rows": 0,
+   "matched": 0,
+   "max_apoe_share": 0.0,
+   "method": "exact",
+   "n_variants": 6,
+   "region_rows": 0,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    }
+   },
+   "trait": "Primary open-angle glaucoma"
+  },
+  "PGS000714": {
+   "dropped_rows": 0,
+   "matched": 0,
+   "max_apoe_share": 0.0,
+   "method": "exact",
+   "n_variants": 46,
+   "region_rows": 0,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    }
+   },
+   "trait": "Prostate cancer"
+  },
+  "PGS000768": {
+   "dropped_rows": 0,
+   "matched": 0,
+   "max_apoe_share": 0.0,
+   "method": "exact",
+   "n_variants": 52,
+   "region_rows": 0,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    }
+   },
+   "trait": "QT interval"
+  },
+  "PGS000859": {
+   "dropped_rows": 0,
+   "matched": 0,
+   "max_apoe_share": 0.0,
+   "method": "exact",
+   "n_variants": 27,
+   "region_rows": 0,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    }
+   },
+   "trait": "Chronic kidney disease"
+  },
+  "PGS000879": {
+   "dropped_rows": 0,
+   "matched": 0,
+   "max_apoe_share": 0.0,
+   "method": "exact",
+   "n_variants": 125,
+   "region_rows": 0,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    }
+   },
+   "trait": "Intraocular pressure"
+  },
+  "PGS000906": {
+   "dropped_rows": 0,
+   "matched": 0,
+   "max_apoe_share": 0.0,
+   "method": "exact",
+   "n_variants": 283,
+   "region_rows": 0,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    }
+   },
+   "trait": "Longevity"
+  },
+  "PGS001123": {
+   "dropped_rows": 0,
+   "matched": 0,
+   "max_apoe_share": 0.0,
+   "method": "exact",
+   "n_variants": 34,
+   "region_rows": 0,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    }
+   },
+   "trait": "Coffee consumption"
+  },
+  "PGS001232": {
+   "dropped_rows": 3,
+   "matched": 3,
+   "max_apoe_share": 3e-05,
+   "method": "exact",
+   "n_variants": 9311,
+   "region_rows": 3,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.00075
+    },
+    "AMR": {
+     "apoe": 3e-05,
+     "region": 0.00042
+    },
+    "EAS": {
+     "apoe": 2e-05,
+     "region": 0.00058
+    },
+    "EUR": {
+     "apoe": 1e-05,
+     "region": 0.00046
+    },
+    "SAS": {
+     "apoe": 2e-05,
+     "region": 0.0006
+    }
+   },
+   "trait": "Fluid intelligence"
+  },
+  "PGS002012": {
+   "dropped_rows": 6,
+   "matched": 6,
+   "max_apoe_share": 3e-05,
+   "method": "exact",
+   "n_variants": 50324,
+   "region_rows": 6,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 6e-05
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0001
+    },
+    "EAS": {
+     "apoe": 3e-05,
+     "region": 0.00022
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 8e-05
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.00015
+    }
+   },
+   "trait": "Educational attainment"
+  },
+  "PGS002031": {
+   "dropped_rows": 1,
+   "matched": 1,
+   "max_apoe_share": 0.0,
+   "method": "exact",
+   "n_variants": 6709,
+   "region_rows": 1,
+   "share": {
+    "AFR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "AMR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "EUR": {
+     "apoe": 0.0,
+     "region": 0.0
+    },
+    "SAS": {
+     "apoe": 0.0,
+     "region": 0.0
+    }
+   },
+   "trait": "Disorders of iron metabolism"
+  },
+  "PGS002269": {
+   "dropped_rows": 1,
+   "matched": 1,
+   "max_apoe_share": 0.05062,
+   "method": "exact",
+   "n_variants": 33,
+   "region_rows": 1,
+   "share": {
+    "AFR": {
+     "apoe": 0.05062,
+     "region": 0.05062
+    },
+    "AMR": {
+     "apoe": 0.01841,
+     "region": 0.01841
+    },
+    "EAS": {
+     "apoe": 0.02171,
+     "region": 0.02171
+    },
+    "EUR": {
+     "apoe": 0.02124,
+     "region": 0.02124
+    },
+    "SAS": {
+     "apoe": 0.01603,
+     "region": 0.01603
+    }
+   },
+   "trait": "Age-related macular degeneration"
+  }
+ }
+}

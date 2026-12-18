@@ -1,0 +1,113 @@
+{
+ "detect": {
+  "contains": [
+   "macrofactor"
+  ]
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "MacroFactor-Quick-Export.xlsx",
+ "input": "input.xlsx",
+ "note": "Quick Export with nutrition from a pounds account: 'Trend Weight (lb)', 'Weight (lb)' (blank on a day without a weigh-in), the four targets, Steps, then micros A\u2013Z. Day rows; weight, expenditure, targets and steps are not imported. A day with expenditure but no nutrition (our reading of an unlogged day; unverified) is skipped as empty.",
+ "oracle": {
+  "complete": true,
+  "days": {
+   "2025-09-24": {
+    "calories": 2254.5,
+    "carbs": 267.2,
+    "fat": 81.1,
+    "protein": 136.5
+   },
+   "2025-09-25": {
+    "calories": 2014.9,
+    "carbs": 185.4,
+    "fat": 62.5,
+    "protein": 150.9
+   },
+   "2025-09-27": {
+    "calories": 2175.0,
+    "carbs": 232.0,
+    "fat": 71.0,
+    "protein": 120.1
+   }
+  },
+  "granularity": "day",
+  "rows": [
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 190.0,
+    "calories": 2254.5,
+    "calories_tol": 0.01,
+    "carbs": 267.2,
+    "created_at_utc": "2025-09-24T12:00:00",
+    "fat": 81.1,
+    "fiber": 34.0,
+    "food_name": "Day total",
+    "granularity": "day",
+    "log_date": "2025-09-24",
+    "meal": null,
+    "protein": 136.5,
+    "servings": 1,
+    "sodium": 3598.0,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": true,
+    "sugar": 72.0
+   },
+   {
+    "alcohol_drinks": 2.0,
+    "caffeine": 95.0,
+    "calories": 2014.9,
+    "calories_tol": 0.01,
+    "carbs": 185.4,
+    "created_at_utc": "2025-09-25T12:00:00",
+    "fat": 62.5,
+    "fiber": 15.1,
+    "food_name": "Day total",
+    "granularity": "day",
+    "log_date": "2025-09-25",
+    "meal": null,
+    "protein": 150.9,
+    "servings": 1,
+    "sodium": 2073.0,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": true,
+    "sugar": 51.4
+   },
+   {
+    "alcohol_drinks": 2.0,
+    "caffeine": 95.0,
+    "calories": 2175.0,
+    "calories_tol": 0.01,
+    "carbs": 232.0,
+    "created_at_utc": "2025-09-27T12:00:00",
+    "fat": 71.0,
+    "fiber": 20.6,
+    "food_name": "Day total",
+    "granularity": "day",
+    "log_date": "2025-09-27",
+    "meal": null,
+    "protein": 120.1,
+    "servings": 1,
+    "sodium": 3298.0,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": true,
+    "sugar": 59.0
+   }
+  ],
+  "skipped": {
+   "empty": 1
+  }
+ },
+ "provenance": {
+  "columns_from": "SOURCES.md \u00a7MacroFactor: header lists in shockerqt/balance, herbievine/tessera-api, averagejoematt/life-platform, lenghuang/nycm-2026, ZachOfNoTrades/GRIMOIRE",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "macrofactor",
+ "verified_against_real_export": false
+}

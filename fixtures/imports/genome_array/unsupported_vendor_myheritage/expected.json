@@ -1,0 +1,5 @@
+{
+ "code": "unsupported_format",
+ "error": "UnsupportedFormat",
+ "message": "MyHeritage raw-data files can't be imported. 23andMe and AncestryDNA files are supported."
+}

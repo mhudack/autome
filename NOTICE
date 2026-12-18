@@ -1,0 +1,59 @@
+Autome
+Copyright (c) 2026 Mike Hudack
+
+Autome's source code is licensed under the MIT License (see LICENSE).
+This repository also includes or builds on third-party material that keeps its
+own license terms. DATA_LICENSES.md lists every dataset shipped in the tree or
+fetched by downloaders at run time, along with its terms.
+
+Shipped in this repository
+--------------------------
+
+* PGS Catalog (https://www.pgscatalog.org/), EMBL-EBI. Score metadata and
+  panel coordinate tables only (backend/data/pgs_catalog/); no PGS Catalog
+  scoring weights are shipped in this repository. See the EBI Terms of Use
+  (https://www.ebi.ac.uk/about/terms-of-use/).
+  Cite: Lambert SA et al., The Polygenic Score Catalog as an open database for
+  reproducibility and systematic evaluation, Nat Genet 53, 420-425 (2021).
+
+* 1000 Genomes Project, high-coverage 3202-sample call set (IGSR / EBI).
+  Ancestry informative marker panel (backend/data/prs_reference/ancestry_panel.json),
+  26-population regional PCA centroids (backend/data/ancestry/), and the
+  APOE-region linkage table (the 2,504 unrelated samples; backend/data/apoe/,
+  with dbSNP, public domain). Cite: Byrska-Bishop M et al., Cell 185, 3426-3440
+  (2022); The 1000 Genomes Project Consortium, Nature 526, 68-74 (2015).
+
+* PharmCAT (https://github.com/PharmGKB/PharmCAT, MPL-2.0) and CPIC
+  (https://cpicpgx.org/, CC0 1.0). Named-allele definitions and clinical
+  function classifications summarized in pipeline/data/pgx_alleles_3.4.0.json.
+
+* MakeHuman (https://github.com/makehumancommunity/makehuman), CC0 1.0
+  Universal. Base 3D human body mesh and morph targets derived from official
+  MakeHuman assets under frontend/src/assets/body3d/ (see
+  frontend/src/assets/body3d/LICENSE.txt).
+
+* snps (https://github.com/apriha/snps), Copyright (c) 2019, Andrew Riha,
+  BSD 3-Clause. Parser test inputs under
+  fixtures/imports/genome_array/_vendor/snps/ and their copies in the import
+  cases. License text: fixtures/imports/genome_array/LICENSE.snps.
+
+* Reference sequence and liftover excerpts under
+  fixtures/imports/genome_array/_reference/ (GRCh37 and GRCh38 from the
+  Genome Reference Consortium; hg19ToHg38 chain from UCSC Genome Browser
+  downloads). Short excerpts for tests only.
+
+* Gene spans in backend/data/low_mappability_regions.tsv are from Ensembl
+  release 116 (https://www.ensembl.org/info/about/legal/).
+
+Fetched at run time, not shipped
+--------------------------------
+
+PGS Catalog scoring files and derived PRS reference weights
+(pipeline/prs_reference.py, pipeline/prs_xapoe.py, scripts/apoe_pgs_scan.py),
+ClinVar and dbSNP (NCBI), ClinGen, gnomAD, GWAS Catalog (EMBL-EBI), GENCODE,
+PharmGKB (CC BY-SA 4.0), CPIC (CC0), SNPedia (CC BY-NC-SA 3.0), AlphaMissense
+(CC BY-NC-SA 4.0), AlphaGenome (research-use-only / non-commercial), openFDA /
+DailyMed, NIH DSLD, and Open Food Facts (ODbL). The downloaders live in
+pipeline/ and backend/services/; each person's copy lives in their own
+database or local data directory and is not part of this repository. Terms and
+attribution: DATA_LICENSES.md.

@@ -1,0 +1,33 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "minus.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 410,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 410,
+  "sites": [],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "e322ead1eff2c45cdf1e0bca7eb497facf529e10e5b835549bfaf8b20aec9042",
+   "kind": "array",
+   "vendor": "23andme"
+  }
+ },
+ "provenance": {
+  "description": "sites in a block that is inverted between GRCh37 and GRCh38",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 521
+ }
+}

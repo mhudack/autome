@@ -1,0 +1,5 @@
+{
+ "code": "malformed_input",
+ "error": "MalformedInput",
+ "message": "The zip must contain exactly one .txt file; it contains 2 files."
+}

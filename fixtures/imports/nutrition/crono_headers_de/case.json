@@ -1,0 +1,33 @@
+{
+ "detect": {
+  "any": true
+ },
+ "expect": {
+  "error": "UnsupportedFormat",
+  "outcome": "error"
+ },
+ "filename": "servings.csv",
+ "input": "input.csv",
+ "note": "German headers. Lead (Oct 10): header languages unknown, so refuse as UnsupportedFormat with a fixed message; the spec's not_english copy is also accepted.",
+ "oracle": {
+  "error": {
+   "class": "UnsupportedFormat",
+   "code_any_of": [
+    "unsupported_format",
+    "not_english"
+   ],
+   "messages": [
+    "This file isn't a MyFitnessPal, Cronometer or MacroFactor export.",
+    "This export's column names aren't in English. Switch the app to English, export again and upload that file."
+   ]
+  }
+ },
+ "provenance": {
+  "columns_from": "NUT \u00a71 (milldr/crono, johnzastrow/garminview, averagejoematt/life-platform)",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "cronometer",
+ "verified_against_real_export": false
+}

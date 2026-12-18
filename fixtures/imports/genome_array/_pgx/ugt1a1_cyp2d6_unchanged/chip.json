@@ -1,0 +1,49 @@
+{
+ "about": "UGT1A1 (TA repeat never on a chip) and CYP2D6 (copy number) as before",
+ "ancestry": null,
+ "pgx_alleles": "pipeline/data/pgx_alleles_3.4.0.json",
+ "positions": [
+  {
+   "chrom": "chr2",
+   "gene": "UGT1A1",
+   "pos": 233759924,
+   "rsid": "rs887829"
+  },
+  {
+   "chrom": "chr2",
+   "gene": "UGT1A1",
+   "pos": 233760233,
+   "rsid": "rs3064744"
+  },
+  {
+   "chrom": "chr2",
+   "gene": "UGT1A1",
+   "pos": 233760498,
+   "rsid": "rs4148323"
+  },
+  {
+   "chrom": "chr2",
+   "gene": "UGT1A1",
+   "pos": 233760973,
+   "rsid": "rs35350960"
+  },
+  {
+   "chrom": "chr22",
+   "gene": "CYP2D6",
+   "pos": 42128945,
+   "rsid": "rs3892097"
+  }
+ ],
+ "rows": [
+  {
+   "alt": ".",
+   "chrom": "chr2",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 233760498,
+   "ref": "N",
+   "rsid": "rs4148323"
+  }
+ ],
+ "sex": "female"
+}

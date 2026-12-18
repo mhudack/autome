@@ -1,0 +1,32 @@
+{
+ "detect": {
+  "contains": [
+   "cronometer"
+  ]
+ },
+ "expect": {
+  "error": "ImportError",
+  "outcome": "error"
+ },
+ "filename": "servings.csv",
+ "input": "input.csv",
+ "note": "3 of 98 rows unreadable ('abc', '1e308', 'nan'): nothing stored.",
+ "oracle": {
+  "error": {
+   "codes": [
+    "invalid_rows"
+   ],
+   "messages": [
+    "3 of 98 rows couldn't be read. Nothing was imported."
+   ]
+  }
+ },
+ "provenance": {
+  "columns_from": "NUT \u00a71 (milldr/crono, johnzastrow/garminview, averagejoematt/life-platform)",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "cronometer",
+ "verified_against_real_export": false
+}

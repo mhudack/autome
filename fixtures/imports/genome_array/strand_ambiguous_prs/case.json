@@ -1,0 +1,156 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "prs.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 1600,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 1609,
+  "sites": [
+   {
+    "call": "AA",
+    "chrom": "chr7",
+    "expect": {
+     "alt": "A",
+     "genotype": "1/1",
+     "status": "call",
+     "strand_ambiguous": true,
+     "zygosity": "homozygous_alt"
+    },
+    "id": "i9000020",
+    "in": "7:87000600",
+    "label": "PRS {R, comp(R)} at an A/T site: 1/1, strand_ambiguous",
+    "pos": 87371284
+   },
+   {
+    "call": "TT",
+    "chrom": "chr7",
+    "expect": {
+     "reason": "strand_mismatch",
+     "status": "no_call"
+    },
+    "id": "i9000023",
+    "in": "7:87000604",
+    "label": "a second score names a third allele: the union vetoes",
+    "pos": 87371288
+   },
+   {
+    "call": "AA",
+    "chrom": "chr7",
+    "expect": {
+     "reason": "strand_mismatch",
+     "status": "no_call"
+    },
+    "id": "i9000022",
+    "in": "7:87000608",
+    "label": "PRS {T, A} plus ClinVar T>C: the union {T, A, C} vetoes",
+    "pos": 87371292
+   },
+   {
+    "call": "CC",
+    "chrom": "chr7",
+    "expect": {
+     "alt": "C",
+     "genotype": "1/1",
+     "status": "call",
+     "strand_ambiguous": true,
+     "zygosity": "homozygous_alt"
+    },
+    "id": "i9000021",
+    "in": "7:87000612",
+    "label": "PRS {R, comp(R)} at a C/G site: 1/1, strand_ambiguous",
+    "pos": 87371296
+   },
+   {
+    "call": "AA",
+    "chrom": "chr7",
+    "expect": {
+     "reason": "strand_mismatch",
+     "status": "no_call"
+    },
+    "id": "i9000026",
+    "in": "7:87000616",
+    "label": "the only PRS row has hm_match_pos False: ignored, no source",
+    "pos": 87371300
+   },
+   {
+    "call": "TA",
+    "chrom": "chr7",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": true,
+     "zygosity": "heterozygous"
+    },
+    "id": "i9000027",
+    "in": "7:87000620",
+    "label": "het control: R/comp(R) is 0/1 with or without a source",
+    "pos": 87371304
+   },
+   {
+    "call": "AA",
+    "chrom": "chr7",
+    "expect": {
+     "reason": "strand_mismatch",
+     "status": "no_call"
+    },
+    "id": "i9000028",
+    "in": "7:87000636",
+    "label": "a score names an indel allele where the letters are the pair: left out",
+    "pos": 87371320
+   },
+   {
+    "call": "TT",
+    "chrom": "chr7",
+    "expect": {
+     "reason": "strand_mismatch",
+     "status": "no_call"
+    },
+    "id": "i9000024",
+    "in": "7:87000644",
+    "label": "hm_inferOtherAllele A/G adds a third allele: the union vetoes",
+    "pos": 87371328
+   },
+   {
+    "call": "TT",
+    "chrom": "chr19",
+    "expect": {
+     "reason": "strand_mismatch",
+     "status": "no_call"
+    },
+    "id": "i9000025",
+    "in": "19:45411929",
+    "label": "APOE region (chr19:44.8-45.0 Mb): PRS is never consulted",
+    "pos": 44908672
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "acf899f9a1630df5278aaf8a59b3595866e2988bb7170844b87c17255ada50c6",
+   "kind": "array",
+   "vendor": "23andme"
+  }
+ },
+ "panel_slice": "_reference/panel_alleles.slice.tsv",
+ "provenance": {
+  "description": "hom-alt at PRS-panel A/T and C/G sites; union vetoes; APOE region excluded",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 522
+ },
+ "without_prs": {
+  "palindromic": -2,
+  "strand_flipped": 2
+ }
+}

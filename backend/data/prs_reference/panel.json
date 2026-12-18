@@ -1,0 +1,567 @@
+{
+ "version": "2026-09-26.1",
+ "reference_panel": "1000G high-coverage 3202 (GRCh38)",
+ "ancestry_method_preferred": "pc-regression",
+ "coverage_flag_below": 0.95,
+ "notes": "The score panel. Adding an entry here (and building its reference artifact with pipeline/prs_reference.py) changes the config hash, which re-scores every stored genome at the next startup. Hypertension has no catalog score of its own here; systolic and diastolic blood pressure stand in. 'external_validation' is true when the PGS Catalog records performance metrics from at least two publications, i.e. at least one beyond the development study.",
+ "scores": [
+  {
+   "pgs_id": "PGS000019",
+   "trait": "Coronary artery disease",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Paquette M",
+    "year": 2017,
+    "pmid": 28456682,
+    "doi": "10.1016/j.jacl.2017.03.019"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 187599,
+   "n_variants": 192,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": true,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000027",
+   "trait": "Body mass index",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Khera AV",
+    "year": 2019,
+    "pmid": 31002795,
+    "doi": "10.1016/j.cell.2019.03.028"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 238944,
+   "n_variants": 2100302,
+   "external_validation": true,
+   "validation_basis": "PGS Catalog performance metrics from 6 publications",
+   "required": true,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000035",
+   "trait": "Atrial fibrillation",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Weng LC",
+    "year": 2017,
+    "pmid": 29129827,
+    "doi": "10.1161/CIRCULATIONAHA.117.031431"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 132118,
+   "n_variants": 1168,
+   "external_validation": true,
+   "validation_basis": "PGS Catalog performance metrics from 3 publications",
+   "required": true,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000037",
+   "trait": "Asthma",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Belsky DW",
+    "year": 2013,
+    "pmid": 24429243,
+    "doi": "10.1016/S2213-2600(13)70101-2"
+   },
+   "training_ancestry": "MAE",
+   "n_gwas": 26475,
+   "n_variants": 15,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": false,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000039",
+   "trait": "Ischemic stroke",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Abraham G",
+    "year": 2019,
+    "pmid": 31862893,
+    "doi": "10.1038/s41467-019-13848-1"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 3202307,
+   "n_variants": 3225583,
+   "external_validation": true,
+   "validation_basis": "PGS Catalog performance metrics from 7 publications",
+   "required": true,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000043",
+   "trait": "Venous thromboembolism",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Klarin D",
+    "year": 2019,
+    "pmid": 31676865,
+    "doi": "10.1038/s41588-019-0519-3"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 650119,
+   "n_variants": 297,
+   "external_validation": true,
+   "validation_basis": "PGS Catalog performance metrics from 4 publications",
+   "required": true,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000050",
+   "trait": "Breast cancer",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Wen W",
+    "year": 2016,
+    "pmid": 27931260,
+    "doi": "10.1186/s13058-016-0786-1"
+   },
+   "training_ancestry": "EAS",
+   "n_gwas": 61693,
+   "n_variants": 44,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": true,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000055",
+   "trait": "Colorectal cancer",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Schmit SL",
+    "year": 2019,
+    "pmid": 29917119,
+    "doi": "10.1093/jnci/djy099"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 74409,
+   "n_variants": 76,
+   "external_validation": true,
+   "validation_basis": "PGS Catalog performance metrics from 2 publications",
+   "required": true,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000061",
+   "trait": "LDL cholesterol",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Johnson L",
+    "year": 2015,
+    "pmid": 25951326,
+    "doi": "10.1371/journal.pone.0126361"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 95454,
+   "n_variants": 37,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": true,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000125",
+   "trait": "Type 2 diabetes",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Qi Q",
+    "year": 2017,
+    "pmid": 28254843,
+    "doi": "10.2337/db16-1150"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 169298,
+   "n_variants": 80,
+   "external_validation": true,
+   "validation_basis": "PGS Catalog performance metrics from 2 publications",
+   "required": true,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000133",
+   "trait": "Schizophrenia",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Zheutlin AB",
+    "year": 2019,
+    "pmid": 31416338,
+    "doi": "10.1176/appi.ajp.2019.18091085"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 87534,
+   "n_variants": 604645,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": false,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000145",
+   "trait": "Depression (ICD-10)",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Cai N",
+    "year": 2020,
+    "pmid": 32231276,
+    "doi": "10.1038/s41588-020-0594-5"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 212411,
+   "n_variants": 21510,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": false,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000297",
+   "trait": "Height",
+   "category": "fun",
+   "publication": {
+    "first_author": "Xie T",
+    "year": 2020,
+    "pmid": 32527150,
+    "doi": "10.1161/circgen.119.002775"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 693529,
+   "n_variants": 3290,
+   "external_validation": true,
+   "validation_basis": "PGS Catalog performance metrics from 2 publications",
+   "required": false,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000301",
+   "trait": "Systolic blood pressure",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Xie T",
+    "year": 2020,
+    "pmid": 32527150,
+    "doi": "10.1161/circgen.119.002775"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 757601,
+   "n_variants": 970,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": true,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000302",
+   "trait": "Diastolic blood pressure",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Xie T",
+    "year": 2020,
+    "pmid": 32527150,
+    "doi": "10.1161/circgen.119.002775"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 757601,
+   "n_variants": 962,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": true,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000334",
+   "trait": "Late-onset Alzheimer's disease",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Zhang Q",
+    "year": 2020,
+    "pmid": 32968074,
+    "doi": "10.1038/s41467-020-18534-1"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 388324,
+   "n_variants": 22,
+   "external_validation": true,
+   "validation_basis": "PGS Catalog performance metrics from 2 publications",
+   "required": false,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000336",
+   "trait": "Chronotype (morningness)",
+   "category": "fun",
+   "publication": {
+    "first_author": "Maukonen M",
+    "year": 2020,
+    "pmid": 32579418,
+    "doi": "10.1177/0748730420935328"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 403195,
+   "n_variants": 313,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": false,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000339",
+   "trait": "Cutaneous melanoma",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Law MH",
+    "year": 2020,
+    "pmid": 32716505,
+    "doi": "10.1093/hmg/ddaa156"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 36077,
+   "n_variants": 22,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": false,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000350",
+   "trait": "Primary open-angle glaucoma",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Fan BJ",
+    "year": 2019,
+    "pmid": 31436842,
+    "doi": "10.1001/jamaophthalmol.2019.3109"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 122995,
+   "n_variants": 12,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": true,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000714",
+   "trait": "Prostate cancer",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Sipeky C",
+    "year": 2020,
+    "pmid": 33051487,
+    "doi": "10.1038/s41598-020-74172-z"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 22548,
+   "n_variants": 55,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": true,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000768",
+   "trait": "QT interval",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Lahrouchi N",
+    "year": 2020,
+    "pmid": 32429735,
+    "doi": "10.1161/circulationaha.120.045956"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 71061,
+   "n_variants": 68,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": false,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000859",
+   "trait": "Chronic kidney disease",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Aly DM",
+    "year": 2021,
+    "pmid": 34737425,
+    "doi": "10.1038/s41588-021-00948-2"
+   },
+   "training_ancestry": "MAE",
+   "n_gwas": 625219,
+   "n_variants": 34,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": false,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000879",
+   "trait": "Intraocular pressure",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Qassim A",
+    "year": 2020,
+    "pmid": 32081492,
+    "doi": "10.1016/j.ophtha.2019.12.025"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 133492,
+   "n_variants": 146,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": false,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000903",
+   "trait": "Parkinson's disease",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Nalls MA",
+    "year": 2019,
+    "pmid": 31701892,
+    "doi": "10.1016/s1474-4422(19)30320-5"
+   },
+   "training_ancestry": "MAE",
+   "n_gwas": 1474097,
+   "n_variants": 1805,
+   "external_validation": true,
+   "validation_basis": "PGS Catalog performance metrics from 3 publications",
+   "required": false,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS000906",
+   "trait": "Longevity",
+   "category": "fun",
+   "publication": {
+    "first_author": "Tesi N",
+    "year": 2021,
+    "pmid": 33216869,
+    "doi": "10.1093/gerona/glaa289"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 500193,
+   "n_variants": 330,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": false,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS001123",
+   "trait": "Coffee consumption",
+   "category": "fun",
+   "publication": {
+    "first_author": "Tanigawa Y",
+    "year": 2022,
+    "pmid": 35324888,
+    "doi": "10.1371/journal.pgen.1010105"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 269000,
+   "n_variants": 48,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": false,
+   "notes": "UK Biobank-trained; training n recorded by hand, the catalog lists no GWAS sample"
+  },
+  {
+   "pgs_id": "PGS001232",
+   "trait": "Fluid intelligence",
+   "category": "fun",
+   "publication": {
+    "first_author": "Tanigawa Y",
+    "year": 2022,
+    "pmid": 35324888,
+    "doi": "10.1371/journal.pgen.1010105"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 269000,
+   "n_variants": 10055,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": true,
+   "notes": "UK Biobank-trained; training n recorded by hand, the catalog lists no GWAS sample"
+  },
+  {
+   "pgs_id": "PGS002012",
+   "trait": "Educational attainment",
+   "category": "fun",
+   "publication": {
+    "first_author": "Privé F",
+    "year": 2022,
+    "pmid": 34995502,
+    "doi": "10.1016/j.ajhg.2021.11.008"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 391124,
+   "n_variants": 50413,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": true,
+   "notes": "UK Biobank-trained; training n recorded by hand, the catalog lists no GWAS sample"
+  },
+  {
+   "pgs_id": "PGS002031",
+   "trait": "Disorders of iron metabolism",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Privé F",
+    "year": 2022,
+    "pmid": 34995502,
+    "doi": "10.1016/j.ajhg.2021.11.008"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 391124,
+   "n_variants": 6713,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": false,
+   "notes": "UK Biobank-trained; training n recorded by hand, the catalog lists no GWAS sample"
+  },
+  {
+   "pgs_id": "PGS002269",
+   "trait": "Age-related macular degeneration",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Zekavat SM",
+    "year": 2022,
+    "pmid": 35149155,
+    "doi": "10.1016/j.ophtha.2022.02.001"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 33976,
+   "n_variants": 47,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": true,
+   "notes": null
+  },
+  {
+   "pgs_id": "PGS002786",
+   "trait": "Bipolar disorder",
+   "category": "clinical",
+   "publication": {
+    "first_author": "Gui Y",
+    "year": 2022,
+    "pmid": 36028495,
+    "doi": "10.1038/s41398-022-02041-6"
+   },
+   "training_ancestry": "EUR",
+   "n_gwas": 41653,
+   "n_variants": 948996,
+   "external_validation": false,
+   "validation_basis": "PGS Catalog performance metrics from 1 publication (the development study only)",
+   "required": false,
+   "notes": null
+  }
+ ]
+}

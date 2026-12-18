@@ -1,0 +1,116 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "female.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 629,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 634,
+  "sex": "female",
+  "sites": [
+   {
+    "call": "GA",
+    "chrom": "chr1",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs1801133",
+    "in": "1:11856378",
+    "label": "MTHFR C677T",
+    "pos": 11796321
+   },
+   {
+    "call": "TC",
+    "chrom": "chr19",
+    "expect": {
+     "alt": "C",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs429358",
+    "in": "19:45411941",
+    "label": "APOE",
+    "pos": 44908684
+   },
+   {
+    "call": "CC",
+    "chrom": "chr19",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs7412",
+    "in": "19:45412079",
+    "label": "APOE",
+    "pos": 44908822
+   },
+   {
+    "call": "G",
+    "chrom": "chrM",
+    "expect": {
+     "alt": "G",
+     "genotype": "1",
+     "status": "call",
+     "zygosity": "hemizygous"
+    },
+    "id": "rs267606617",
+    "in": "MT:1555",
+    "label": "MT-RNR1 m.1555",
+    "pos": 1555
+   },
+   {
+    "call": "A",
+    "chrom": "chrM",
+    "expect": {
+     "genotype": "0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs199474657",
+    "in": "MT:3243",
+    "label": "MT-TL1 m.3243",
+    "pos": 3243
+   },
+   {
+    "call": null,
+    "chrom": "chrX",
+    "expect": {
+     "status": "not_assayed"
+    },
+    "id": "rs1050828",
+    "in": null,
+    "label": "removed from the female file",
+    "pos": 154536002
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "0481e81ee92f7bfc60aad656f05043b67bd18b6937514ee195d794d368c23e49",
+   "kind": "array",
+   "vendor": "23andme"
+  }
+ },
+ "provenance": {
+  "description": "female: diploid X, no Y, G6PD site absent",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 507
+ }
+}

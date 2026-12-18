@@ -1,0 +1,21 @@
+{
+ "detect": {
+  "contains": "ancestry"
+ },
+ "expect": {
+  "outcome": "any"
+ },
+ "filename": "ancestry.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": false
+ },
+ "provenance": {
+  "kind": "vendored",
+  "license": "LICENSE.snps",
+  "license_name": "BSD-3-Clause",
+  "notes": "upstream parser test input; no build header, toy positions",
+  "sha256": "96001e91a04719702b09b38e4a974cfc51e92d18b68ebe810f1a761b5cf000e5",
+  "source": "https://raw.githubusercontent.com/apriha/snps/f9a7443c3075b2187f788cf3a4c18979576f4513/tests/input/ancestry.txt"
+ }
+}

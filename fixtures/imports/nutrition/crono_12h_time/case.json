@@ -1,0 +1,120 @@
+{
+ "detect": {
+  "contains": [
+   "cronometer"
+  ]
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "servings.csv",
+ "input": "input.csv",
+ "note": "'8:33 AM', '12:05 PM', '12:40 AM' (00:40), '11:59 PM'.",
+ "oracle": {
+  "complete": true,
+  "days": {
+   "2025-03-13": {
+    "calories": 992.0,
+    "carbs": 105.1,
+    "fat": 40.5,
+    "protein": 54.0
+   }
+  },
+  "granularity": "entry",
+  "rows": [
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 300.0,
+    "calories_tol": 0.01,
+    "carbs": 54.0,
+    "created_at_utc": "2025-03-13T08:33:00",
+    "fat": 5.0,
+    "fiber": 8.0,
+    "food_name": "SYNTHETIC FIXTURE Rolled oats",
+    "granularity": "entry",
+    "log_date": "2025-03-13",
+    "meal": "breakfast",
+    "protein": 10.0,
+    "servings": 1,
+    "sodium": 5.0,
+    "source": "cronometer",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 1.0
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 216.0,
+    "calories_tol": 0.01,
+    "carbs": 45.0,
+    "created_at_utc": "2025-03-13T12:05:00",
+    "fat": 1.8,
+    "fiber": 3.5,
+    "food_name": "Brown rice",
+    "granularity": "entry",
+    "log_date": "2025-03-13",
+    "meal": "lunch",
+    "protein": 5.0,
+    "servings": 1,
+    "sodium": 10.0,
+    "source": "cronometer",
+    "source_meal": "Lunch",
+    "source_meal_optional": true,
+    "sugar": 0.7
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 164.0,
+    "calories_tol": 0.01,
+    "carbs": 6.1,
+    "created_at_utc": "2025-03-13T00:40:00",
+    "fat": 14.2,
+    "fiber": 3.5,
+    "food_name": "Almonds",
+    "granularity": "entry",
+    "log_date": "2025-03-13",
+    "meal": "snacks",
+    "protein": 6.0,
+    "servings": 1,
+    "sodium": 0.0,
+    "source": "cronometer",
+    "source_meal": "Snacks",
+    "source_meal_optional": true,
+    "sugar": 1.2
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 312.0,
+    "calories_tol": 0.01,
+    "carbs": 0.0,
+    "created_at_utc": "2025-03-13T23:59:00",
+    "fat": 19.5,
+    "fiber": 0.0,
+    "food_name": "Salmon fillet",
+    "granularity": "entry",
+    "log_date": "2025-03-13",
+    "meal": "dinner",
+    "protein": 33.0,
+    "servings": 1,
+    "sodium": 89.0,
+    "source": "cronometer",
+    "source_meal": "Dinner",
+    "source_meal_optional": true,
+    "sugar": 0.0
+   }
+  ],
+  "skipped": {}
+ },
+ "provenance": {
+  "columns_from": "NUT \u00a71 (milldr/crono, johnzastrow/garminview, averagejoematt/life-platform)",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "cronometer",
+ "verified_against_real_export": false
+}

@@ -1,0 +1,4 @@
+Date,Meal,Calories,Fat (g),Saturated Fat,Polyunsaturated Fat,Monounsaturated Fat,Trans Fat,Cholesterol,Sodium (mg),Potassium,Carbohydrates (g),Fiber,Sugar,Protein (g),Vitamin A,Vitamin C,Calcium,Iron,Note
+2025-05-14,Breakfast,300,5,1.5,1,2,0,45,5,320,54,8,1,10,4,12,8,6,SYNTHETIC FIXTURE
+2025-05-14,Dinner,248,5.4,1.6,1.1,2.2,0,45,111,320,0,0,0,46.5,4,12,8,6,
+2025-05-14,Snacks,-300,0,0,0,0,0,45,0,320,0,0,0,0,4,12,8,6,

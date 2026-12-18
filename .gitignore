@@ -1,0 +1,91 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+
+# Data files (large/personal)
+data/dna.db
+data/dna.db-wal
+data/dna.db-shm
+data/health.db
+data/health.db-wal
+data/health.db-shm
+fulldna.db
+fulldna.db-wal
+fulldna.db-shm
+*.db
+data/cache/
+
+# PRS reference artifacts & checkpoints — built/downloaded locally via
+# scripts/download-reference-data.sh (not committed; see DATA_LICENSES.md).
+backend/data/prs_reference/PGS*.json
+backend/data/prs_reference/PGS*.json.gz
+backend/data/prs_reference/.*.ckpt.json.gz
+backend/data/prs_reference/.*.ckpt.json.gz.tmp
+backend/data/pgs_catalog/top_weights.json
+data/wiki-images/
+# Anchored so frontend/src/components/dna/ is never ignored.
+/dna/
+*.vcf
+*.vcf.gz
+
+# Claude local settings (personal)
+.claude/
+.agents/
+
+# MCP server
+mcp_server/.venv/
+
+# Node
+# No trailing slash: a symlink named node_modules is ignored too (HUD-368).
+node_modules
+dist/
+.vite/
+
+# iOS release build artifacts (scripts/ios-release.sh)
+frontend/build/
+*.xcarchive
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+# tabix remote index cache (PRS pipeline)
+1kGP_high_coverage_Illumina.*.tbi
+backups/
+
+# Only the two synthetic VCF regression inputs belong in the repository.
+!pipeline/fixtures/clinvar_decoys.vcf
+!pipeline/fixtures/user_decoys.vcf
+*.vcf.bgz
+*.bcf
+*.bam
+*.cram
+*.fastq
+*.fastq.gz
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.dump
+*.log
+/data/
+/uploads/
+/exports/
+/private/
+/.codex/
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.key
+*.bundle

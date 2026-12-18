@@ -1,0 +1,22 @@
+{
+ "about": "VKORC1 rs9923231 called: a single-variant gene, tested",
+ "genes": {
+  "VKORC1": {
+   "coverage_note": null,
+   "diplotype": "rs9923231 reference (C)/rs9923231 variant (T)",
+   "phenotype": "",
+   "status": "called",
+   "variants_detected": [
+    {
+     "genotype": "0/1",
+     "rsid": "rs9923231"
+    }
+   ]
+  }
+ },
+ "recommendations": {
+  "acenocoumarol": {
+   "coverage_note": null
+  }
+ }
+}

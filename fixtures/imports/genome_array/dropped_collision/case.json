@@ -1,0 +1,81 @@
+{
+ "counts": {
+  "conflicts": 0,
+  "duplicate": 0,
+  "liftover_other_chrom": 1,
+  "position_only": 0
+ },
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "collision.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 400,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 403,
+  "sites": [
+   {
+    "call": "CC",
+    "chrom": "chr9",
+    "expect": {
+     "reason": "liftover_other_chrom",
+     "status": "skip"
+    },
+    "group": "collision",
+    "id": "i9000001",
+    "in": "1:223738053",
+    "label": "lifts onto a position another probe calls: discarded, counted as liftover_other_chrom",
+    "pos": 136045712
+   },
+   {
+    "call": "CA",
+    "chrom": "chr9",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "i9000011",
+    "in": "9:138937558",
+    "label": "the chr9 probe at the colliding position: its call stands",
+    "pos": 136045712
+   },
+   {
+    "call": "CC",
+    "chrom": "chr19",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs7412",
+    "in": "19:45412079",
+    "label": "APOE",
+    "pos": 44908822
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "50823fccdcaf3236b756d4126adcfa703ec1ce23e5625db056428b0b8f7bdcc1",
+   "kind": "array",
+   "vendor": "23andme"
+  }
+ },
+ "provenance": {
+  "description": "an other-chromosome probe lifting onto a position another probe calls",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 520
+ }
+}

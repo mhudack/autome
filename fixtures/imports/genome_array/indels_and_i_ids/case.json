@@ -1,0 +1,122 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "indels.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 400,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 407,
+  "sites": [
+   {
+    "call": "DI",
+    "expect": {
+     "reason": "indel_unresolved",
+     "status": "skip"
+    },
+    "id": "rs121908745",
+    "in": "7:117199643",
+    "label": "CFTR I507del 2 bp from F508del"
+   },
+   {
+    "call": "DI",
+    "chrom": "chr7",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "ref": "ATCT",
+     "status": "call",
+     "zygosity": "heterozygous"
+    },
+    "id": "i3000001",
+    "in": "7:117199645",
+    "label": "CFTR F508del",
+    "pos": 117559590
+   },
+   {
+    "call": "DI",
+    "expect": {
+     "reason": "indel_unresolved",
+     "status": "skip"
+    },
+    "id": "i9000009",
+    "in": "13:32914438",
+    "label": "uncurated i-id at the BRCA2 6174delT position"
+   },
+   {
+    "call": "DI",
+    "chrom": "chr13",
+    "expect": {
+     "alt": "G",
+     "genotype": "0/1",
+     "ref": "GT",
+     "status": "call",
+     "zygosity": "heterozygous"
+    },
+    "id": "rs80359550",
+    "in": "13:32914438",
+    "label": "BRCA2 6174delT",
+    "pos": 32340300
+   },
+   {
+    "call": "DI",
+    "chrom": "chr17",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "ref": "ACT",
+     "status": "call",
+     "zygosity": "heterozygous"
+    },
+    "id": "rs80357914",
+    "in": "17:41276045",
+    "label": "BRCA1 185delAG",
+    "pos": 43124027
+   },
+   {
+    "call": "DI",
+    "expect": {
+     "reason": "indel_unresolved",
+     "status": "skip"
+    },
+    "id": "rs80357783",
+    "in": "17:41276048",
+    "label": "BRCA1 insertion 3 bp from 185delAG"
+   },
+   {
+    "call": "CC",
+    "chrom": "chr19",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs7412",
+    "in": "19:45412079",
+    "label": "APOE",
+    "pos": 44908822
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "27dad0326cfd76feeaf7e9a495e8414324de5fdc20896c651da73ee7574ca6ec",
+   "kind": "array",
+   "vendor": "23andme"
+  }
+ },
+ "provenance": {
+  "description": "D/I calls through the curated indel map, or indel_unresolved",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 509
+ }
+}

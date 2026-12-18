@@ -1,0 +1,168 @@
+{
+ "detect": {
+  "contains": [
+   "macrofactor"
+  ]
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "MacroFactor-Food-Log.xlsx",
+ "input": "input.xlsx",
+ "note": "The granular Food Log's 61 columns: macros, then micros A\u2013Z with headers like 'B1, Thiamine (mg)' and 'Sugars Added (g)'. Times as 'H:MM' text ('7:00', '16:18'), Serving Weight per unit (40 \u00d7 1 g; 4 slices \u00d7 27.5 g) with row-total nutrients, a 'Quick Add' row with only calories and macros (the rest NULL). Sugar is read from 'Sugars (g)', never from 'Sugars Added (g)'. No meal: snacks.",
+ "oracle": {
+  "complete": true,
+  "days": {
+   "2025-09-22": {
+    "calories": 1024.0,
+    "carbs": 107.6,
+    "fat": 34.0,
+    "protein": 48.6
+   },
+   "2025-09-23": {
+    "calories": 302.4,
+    "carbs": 0.9,
+    "fat": 6.5,
+    "protein": 55.9
+   }
+  },
+  "granularity": "entry",
+  "rows": [
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 239.0,
+    "calories_tol": 0.01,
+    "carbs": 8.0,
+    "created_at_utc": "2025-09-22T07:00:00",
+    "fat": 21.0,
+    "fiber": 4.4,
+    "food_name": "SYNTHETIC FIXTURE Almonds, dry roasted, unsalted",
+    "granularity": "entry",
+    "log_date": "2025-09-22",
+    "meal": "snacks",
+    "protein": 8.0,
+    "servings": 1,
+    "sodium": 1.2,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": false,
+    "sugar": 1.6
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 282.0,
+    "calories_tol": 0.01,
+    "carbs": 47.0,
+    "created_at_utc": "2025-09-22T09:00:00",
+    "fat": 3.0,
+    "fiber": 6.6,
+    "food_name": "Pan Integral",
+    "granularity": "entry",
+    "log_date": "2025-09-22",
+    "meal": "snacks",
+    "protein": 14.0,
+    "servings": 1,
+    "sodium": 480.0,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": false,
+    "sugar": 5.2
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 350.0,
+    "calories_tol": 0.01,
+    "carbs": 40.0,
+    "created_at_utc": "2025-09-22T16:18:00",
+    "fat": 10.0,
+    "fiber": null,
+    "food_name": "Quick Add",
+    "granularity": "entry",
+    "log_date": "2025-09-22",
+    "meal": "snacks",
+    "protein": 25.0,
+    "servings": 1,
+    "sodium": null,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": false,
+    "sugar": null
+   },
+   {
+    "alcohol_drinks": 0.9929,
+    "caffeine": 0.0,
+    "calories": 153.0,
+    "calories_tol": 0.01,
+    "carbs": 12.6,
+    "created_at_utc": "2025-09-22T20:05:00",
+    "fat": 0.0,
+    "fiber": 0.0,
+    "food_name": "Lager",
+    "granularity": "entry",
+    "log_date": "2025-09-22",
+    "meal": "snacks",
+    "protein": 1.6,
+    "servings": 1,
+    "sodium": 14.0,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": false,
+    "sugar": 0.0
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 126.0,
+    "calories": 5.4,
+    "calories_tol": 0.01,
+    "carbs": 0.9,
+    "created_at_utc": "2025-09-23T06:45:00",
+    "fat": 0.1,
+    "fiber": 0.0,
+    "food_name": "Espresso",
+    "granularity": "entry",
+    "log_date": "2025-09-23",
+    "meal": "snacks",
+    "protein": 0.1,
+    "servings": 1,
+    "sodium": 8.4,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": false,
+    "sugar": 0.0
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 297.0,
+    "calories_tol": 0.01,
+    "carbs": 0.0,
+    "created_at_utc": "2025-09-23T12:30:00",
+    "fat": 6.4,
+    "fiber": 0.0,
+    "food_name": "Chicken breast, roasted",
+    "granularity": "entry",
+    "log_date": "2025-09-23",
+    "meal": "snacks",
+    "protein": 55.8,
+    "servings": 1,
+    "sodium": 133.2,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": false,
+    "sugar": 0.0
+   }
+  ],
+  "skipped": {}
+ },
+ "provenance": {
+  "columns_from": "SOURCES.md \u00a7MacroFactor: header lists in shockerqt/balance, herbievine/tessera-api, averagejoematt/life-platform, lenghuang/nycm-2026, ZachOfNoTrades/GRIMOIRE",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "macrofactor",
+ "verified_against_real_export": false
+}

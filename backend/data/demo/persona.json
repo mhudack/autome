@@ -1,0 +1,46 @@
+{
+ "generator": "scripts/gen_demo_fixtures.py",
+ "marker": "SYNTHETIC DEMO FIXTURE",
+ "persona": {
+  "address": null,
+  "age_years": 41,
+  "display_name": "Robin Sample (Demo)",
+  "email": "robin.sample@example.com",
+  "first_name": "Robin",
+  "height_cm": 168,
+  "photo": null,
+  "sex": "female",
+  "sources": [
+   {
+    "brings": "Sleep, HRV, resting heart rate, readiness, steps",
+    "name": "Sleep ring"
+   },
+   {
+    "brings": "Weight",
+    "name": "Smart scale"
+   },
+   {
+    "brings": "Calories, macros, alcohol, caffeine",
+    "name": "Food log"
+   },
+   {
+    "brings": "Runs and strength sessions",
+    "name": "Workout log"
+   },
+   {
+    "brings": "Daily notes and mood",
+    "name": "Journal"
+   },
+   {
+    "brings": "Three blood panels",
+    "name": "Lab reports"
+   },
+   {
+    "brings": "Whole-genome sequencing, pharmacogenomics",
+    "name": "Genome"
+   }
+  ],
+  "user_id": -1
+ },
+ "seed": 30
+}

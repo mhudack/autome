@@ -1,0 +1,13 @@
+{
+ "about": "ancestry not confident, *20 (rs34671512, 3.7%) not on the chip",
+ "genes": {
+  "SLCO1B1": {
+   "coverage_note": null,
+   "diplotype": null,
+   "phenotype": null,
+   "status": "not_determined",
+   "variants_detected": []
+  }
+ },
+ "recommendations": {}
+}

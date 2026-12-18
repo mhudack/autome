@@ -1,0 +1,5 @@
+{
+ "code": "ambiguous_dates",
+ "error": "MalformedInput",
+ "message": "The dates in this file could be month-first or day-first. Export a range that includes a day after the 12th."
+}

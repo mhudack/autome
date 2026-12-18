@@ -1,0 +1,99 @@
+/* Autome Brand Kit Tokens — Unified System
+ *
+ * Three harmonized layers:
+ *   1. Identity: Direction 4A contour + lowercase `autome` wordmark, warm Alabaster/Obsidian/Pine/Sage
+ *   2. Structure (THEME.md): Flat zero-shadow hairlines, monochrome-first chrome, 3-use colour policy
+ *   3. Builder Craft (Omarchy): Low-glare warm dark & light calibration, colors.toml & terminal art
+ */
+
+:root {
+  /* Warm Paper & Ink (Alabaster Light) */
+  --autome-page: #F6F4EF;          /* Alabaster canvas */
+  --autome-panel: #FFFFFF;         /* Flat card surface (zero shadow) */
+  --autome-well: #ECE8DF;          /* Bone subtle well */
+  --autome-border: #D8D3C8;        /* Stone 1px hairline */
+  --autome-hairline: #ECE8DF;      /* Row divider */
+  --autome-ink: #171918;           /* Obsidian ink */
+  --autome-ink-2: #4A4D4B;         /* Series shade 2 / secondary copy */
+  --autome-ink-3: #969894;         /* Series shade 3 / muted ticks */
+  --autome-muted: #686B68;         /* Slate labels (WCAG AA on Alabaster) */
+  --autome-reference: #8A8A8E;     /* Reference lines & empty bar tracks */
+
+  /* Brand Anchor (Packaging, app icon, editorial CTA — never noisy chrome) */
+  --autome-pine: #1C3D32;
+  --autome-pine-hover: #153027;
+  --autome-sage: #5E8373;
+  --autome-mist: #DFEAE4;
+
+  /* Policy 1 · Semantic Data (Harmonized, soft — verdicts are coloured text, never loud capsules) */
+  --autome-good: #2B6B54;          /* Optimal / Protective / Target met */
+  --autome-good-bg: #E4F0EB;
+  --autome-ok: #9C6219;            /* Watch / goalTone <=10% short (middle/fine bands stay ink) */
+  --autome-ok-bg: #F7EFE2;
+  --autome-bad: #B44332;           /* Elevated / Actionable / Missed */
+  --autome-bad-bg: #F7E6E3;
+  --autome-genomic: #2F5E7A;       /* Genomic loci / baseline traits */
+  --autome-genomic-bg: #E5EFF4;
+  --autome-range-rule: #2B6B54;    /* THEME.md RANGE_RULE.light (1.5px solid healthy bounds) */
+
+  /* Policy 2 · Chart Identity PALETTE (ONLY when 3+ series share one axis — panelKit.tsx) */
+  --autome-series-0: #7C8CF8;      /* Sleep · Protein */
+  --autome-series-1: #4FB3C4;      /* Readiness · Fat */
+  --autome-series-2: #D9A441;      /* Activity · Carbs */
+  --autome-series-3: #C9789B;
+  --autome-series-4: #9B8BC4;
+
+  /* Policy 3 · Alert Red (Nothing OS red — chrome emphasis only, spent sparingly) */
+  --autome-alert: #D71921;
+
+  /* Two-Voice Typography (Zero serif; self-hosted offline in app) */
+  --font-sans: "Plus Jakarta Sans", "Geist Variable", "Geist", "Adwaita Sans", -apple-system, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", "JetBrains Mono", "JetBrainsMono NF", ui-monospace, monospace;
+
+  /* Flat Geometry (THEME.md) */
+  --radius-card: 16px;             /* rounded-2xl */
+  --radius-inner: 12px;            /* rounded-xl */
+  --radius-pill: 9999px;           /* rounded-full */
+}
+
+.dark,
+[data-theme="dark"] {
+  /* Half-step matte dark separation (pure black card on #0A0B0A obsidian page, zero shadows) */
+  --autome-page: #0A0B0A;
+  --autome-panel: #000000;
+  --autome-well: #141715;
+  --autome-border: #252826;
+  --autome-hairline: #171A18;
+  --autome-ink: #F2F0EB;           /* Warm soft alabaster ink */
+  --autome-ink-2: #A8ACA8;
+  --autome-ink-3: #5A5E5B;
+  --autome-muted: #8E928E;
+
+  /* Soft Everforest-calibrated dark accents */
+  --autome-pine: #244D3F;
+  --autome-pine-hover: #2C5E4D;
+  --autome-sage: #7AA694;
+  --autome-mist: rgba(122, 166, 148, 0.14);
+
+  --autome-good: #5FA88A;
+  --autome-good-bg: rgba(95, 168, 138, 0.14);
+  --autome-ok: #D9A45B;
+  --autome-ok-bg: rgba(217, 164, 91, 0.14);
+  --autome-bad: #DF6E5E;
+  --autome-bad-bg: rgba(223, 110, 94, 0.14);
+  --autome-genomic: #6EA4BF;
+  --autome-genomic-bg: rgba(110, 164, 191, 0.14);
+  --autome-range-rule: #5FA88A;    /* THEME.md RANGE_RULE.dark */
+}
+
+/* LoadingSpinner trace on 4A contour (pathLength="100") */
+@keyframes autome-contour-trace {
+  to { stroke-dashoffset: -100; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .autome-spinner-dash {
+    animation: none !important;
+    stroke-dasharray: none !important;
+  }
+}

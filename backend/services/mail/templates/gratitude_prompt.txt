@@ -1,0 +1,9 @@
+What are you grateful for today?
+
+Write it down:
+${site_url}/gratitude
+
+Autome
+
+You're getting this because the gratitude journal is on in Autome. Turn it off in Settings, or unsubscribe from reminder emails:
+${unsubscribe_url}

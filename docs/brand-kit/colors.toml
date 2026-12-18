@@ -1,0 +1,68 @@
+# Autome — Omarchy-compatible terminal & desktop theme palette
+# Warm Alabaster paper (light) & Matte Obsidian (dark) with Deep Pine & Sage accents.
+# Drop into ~/.config/omarchy/themes/autome-dark/colors.toml (or autome-light)
+# to carry Autome's exact visual language across Ghostty, Waybar, Walker, and CLI tools.
+
+[autome-dark]
+mode = "dark"
+
+accent = "#7AA694"
+selection = "#1C3D32"
+muted = "#3B403D"
+
+background = "#0A0B0A"
+dark_background = "#000000"
+darker_background = "#000000"
+lighter_background = "#141715"
+
+foreground = "#F2F0EB"
+dark_foreground = "#686B68"
+light_foreground = "#A8ACA8"
+bright_foreground = "#F6F4EF"
+
+red = "#DF6E5E"
+yellow = "#D9A45B"
+orange = "#D9A45B"
+green = "#5FA88A"
+cyan = "#6EA4BF"
+blue = "#7C8CF8"
+magenta = "#C9789B"
+brown = "#8C6D46"
+
+bright_red = "#D71921"
+bright_yellow = "#D9A441"
+bright_green = "#5FA88A"
+bright_cyan = "#4FB3C4"
+bright_blue = "#9B8BC4"
+
+[autome-light]
+mode = "light"
+
+accent = "#1C3D32"
+selection = "#DFEAE4"
+muted = "#A5A39B"
+
+background = "#F6F4EF"
+dark_background = "#ECE8DF"
+darker_background = "#D8D3C8"
+lighter_background = "#FFFFFF"
+
+foreground = "#171918"
+dark_foreground = "#686B68"
+light_foreground = "#3E413F"
+bright_foreground = "#000000"
+
+red = "#B44332"
+yellow = "#9C6219"
+orange = "#9C6219"
+green = "#2B6B54"
+cyan = "#2F5E7A"
+blue = "#4B5EC4"
+magenta = "#9E5374"
+brown = "#6E5233"
+
+bright_red = "#D71921"
+bright_yellow = "#D9A441"
+bright_green = "#2B6B54"
+bright_cyan = "#4FB3C4"
+bright_blue = "#7C8CF8"

@@ -1,0 +1,449 @@
+{
+  "fixture": "quest_lipid_cmp_cbc.pdf",
+  "lab_name": "Quest Diagnostics",
+  "test_date": "2025-08-12",
+  "lab_no": "ZX123456Q",
+  "biomarkers": [
+    {
+      "name": "CHOLESTEROL, TOTAL",
+      "value": 212.0,
+      "value_text": "212",
+      "unit": "mg/dL",
+      "range_low": null,
+      "range_high": 200,
+      "range_text": "<200",
+      "flag": "H"
+    },
+    {
+      "name": "HDL CHOLESTEROL",
+      "value": 38.0,
+      "value_text": "38",
+      "unit": "mg/dL",
+      "range_low": 40,
+      "range_high": null,
+      "range_text": "> OR = 40",
+      "flag": "L"
+    },
+    {
+      "name": "TRIGLYCERIDES",
+      "value": 148.0,
+      "value_text": "148",
+      "unit": "mg/dL",
+      "range_low": null,
+      "range_high": 150,
+      "range_text": "<150",
+      "flag": null
+    },
+    {
+      "name": "LDL-CHOLESTEROL",
+      "value": 145.0,
+      "value_text": "145",
+      "unit": "mg/dL",
+      "range_low": null,
+      "range_high": 100,
+      "range_text": "<100",
+      "flag": "H"
+    },
+    {
+      "name": "CHOL/HDLC RATIO",
+      "value": 5.6,
+      "value_text": "5.6",
+      "unit": null,
+      "range_low": null,
+      "range_high": 5.0,
+      "range_text": "<5.0",
+      "flag": "H"
+    },
+    {
+      "name": "NON HDL CHOLESTEROL",
+      "value": 174.0,
+      "value_text": "174",
+      "unit": "mg/dL",
+      "range_low": null,
+      "range_high": 130,
+      "range_text": "<130",
+      "flag": "H"
+    },
+    {
+      "name": "GLUCOSE",
+      "value": 92.0,
+      "value_text": "92",
+      "unit": "mg/dL",
+      "range_low": 65,
+      "range_high": 99,
+      "range_text": "65-99",
+      "flag": null
+    },
+    {
+      "name": "UREA NITROGEN (BUN)",
+      "value": 16.0,
+      "value_text": "16",
+      "unit": "mg/dL",
+      "range_low": 7,
+      "range_high": 25,
+      "range_text": "7-25",
+      "flag": null
+    },
+    {
+      "name": "CREATININE",
+      "value": 1.02,
+      "value_text": "1.02",
+      "unit": "mg/dL",
+      "range_low": 0.7,
+      "range_high": 1.3,
+      "range_text": "0.70-1.30",
+      "flag": null
+    },
+    {
+      "name": "EGFR",
+      "value": 92.0,
+      "value_text": "92",
+      "unit": "mL/min/1.73m2",
+      "range_low": 60,
+      "range_high": null,
+      "range_text": "> OR = 60",
+      "flag": null
+    },
+    {
+      "name": "BUN/CREATININE RATIO",
+      "value": null,
+      "value_text": "SEE NOTE:",
+      "unit": null,
+      "range_low": 6,
+      "range_high": 22,
+      "range_text": "6-22",
+      "flag": null
+    },
+    {
+      "name": "SODIUM",
+      "value": 139.0,
+      "value_text": "139",
+      "unit": "mmol/L",
+      "range_low": 135,
+      "range_high": 146,
+      "range_text": "135-146",
+      "flag": null
+    },
+    {
+      "name": "POTASSIUM",
+      "value": 6.8,
+      "value_text": "6.8",
+      "unit": "mmol/L",
+      "range_low": 3.5,
+      "range_high": 5.3,
+      "range_text": "3.5-5.3",
+      "flag": "H"
+    },
+    {
+      "name": "CHLORIDE",
+      "value": 104.0,
+      "value_text": "104",
+      "unit": "mmol/L",
+      "range_low": 98,
+      "range_high": 110,
+      "range_text": "98-110",
+      "flag": null
+    },
+    {
+      "name": "CARBON DIOXIDE",
+      "value": 26.0,
+      "value_text": "26",
+      "unit": "mmol/L",
+      "range_low": 20,
+      "range_high": 32,
+      "range_text": "20-32",
+      "flag": null
+    },
+    {
+      "name": "CALCIUM",
+      "value": 9.5,
+      "value_text": "9.5",
+      "unit": "mg/dL",
+      "range_low": 8.6,
+      "range_high": 10.3,
+      "range_text": "8.6-10.3",
+      "flag": null
+    },
+    {
+      "name": "PROTEIN, TOTAL",
+      "value": 7.0,
+      "value_text": "7.0",
+      "unit": "g/dL",
+      "range_low": 6.1,
+      "range_high": 8.1,
+      "range_text": "6.1-8.1",
+      "flag": null
+    },
+    {
+      "name": "ALBUMIN",
+      "value": 4.5,
+      "value_text": "4.5",
+      "unit": "g/dL",
+      "range_low": 3.6,
+      "range_high": 5.1,
+      "range_text": "3.6-5.1",
+      "flag": null
+    },
+    {
+      "name": "GLOBULIN",
+      "value": 2.5,
+      "value_text": "2.5",
+      "unit": "g/dL",
+      "range_low": 1.9,
+      "range_high": 3.7,
+      "range_text": "1.9-3.7",
+      "flag": null
+    },
+    {
+      "name": "ALBUMIN/GLOBULIN RATIO",
+      "value": 1.8,
+      "value_text": "1.8",
+      "unit": null,
+      "range_low": 1.0,
+      "range_high": 2.5,
+      "range_text": "1.0-2.5",
+      "flag": null
+    },
+    {
+      "name": "BILIRUBIN, TOTAL",
+      "value": 0.7,
+      "value_text": "0.7",
+      "unit": "mg/dL",
+      "range_low": 0.2,
+      "range_high": 1.2,
+      "range_text": "0.2-1.2",
+      "flag": null
+    },
+    {
+      "name": "ALKALINE PHOSPHATASE",
+      "value": 58.0,
+      "value_text": "58",
+      "unit": "U/L",
+      "range_low": 36,
+      "range_high": 130,
+      "range_text": "36-130",
+      "flag": null
+    },
+    {
+      "name": "AST",
+      "value": 24.0,
+      "value_text": "24",
+      "unit": "U/L",
+      "range_low": 10,
+      "range_high": 40,
+      "range_text": "10-40",
+      "flag": null
+    },
+    {
+      "name": "ALT",
+      "value": 51.0,
+      "value_text": "51",
+      "unit": "U/L",
+      "range_low": 9,
+      "range_high": 46,
+      "range_text": "9-46",
+      "flag": "H"
+    },
+    {
+      "name": "WHITE BLOOD CELL COUNT",
+      "value": 6.1,
+      "value_text": "6.1",
+      "unit": "Thousand/uL",
+      "range_low": 3.8,
+      "range_high": 10.8,
+      "range_text": "3.8-10.8",
+      "flag": null
+    },
+    {
+      "name": "RED BLOOD CELL COUNT",
+      "value": 4.92,
+      "value_text": "4.92",
+      "unit": "Million/uL",
+      "range_low": 4.2,
+      "range_high": 5.8,
+      "range_text": "4.20-5.80",
+      "flag": null
+    },
+    {
+      "name": "HEMOGLOBIN",
+      "value": 15.1,
+      "value_text": "15.1",
+      "unit": "g/dL",
+      "range_low": 13.2,
+      "range_high": 17.1,
+      "range_text": "13.2-17.1",
+      "flag": null
+    },
+    {
+      "name": "HEMATOCRIT",
+      "value": 45.0,
+      "value_text": "45.0",
+      "unit": "%",
+      "range_low": 38.5,
+      "range_high": 50.0,
+      "range_text": "38.5-50.0",
+      "flag": null
+    },
+    {
+      "name": "MCV",
+      "value": 91.5,
+      "value_text": "91.5",
+      "unit": "fL",
+      "range_low": 80.0,
+      "range_high": 100.0,
+      "range_text": "80.0-100.0",
+      "flag": null
+    },
+    {
+      "name": "MCH",
+      "value": 30.7,
+      "value_text": "30.7",
+      "unit": "pg",
+      "range_low": 27.0,
+      "range_high": 33.0,
+      "range_text": "27.0-33.0",
+      "flag": null
+    },
+    {
+      "name": "MCHC",
+      "value": 33.6,
+      "value_text": "33.6",
+      "unit": "g/dL",
+      "range_low": 32.0,
+      "range_high": 36.0,
+      "range_text": "32.0-36.0",
+      "flag": null
+    },
+    {
+      "name": "RDW",
+      "value": 12.9,
+      "value_text": "12.9",
+      "unit": "%",
+      "range_low": 11.0,
+      "range_high": 15.0,
+      "range_text": "11.0-15.0",
+      "flag": null
+    },
+    {
+      "name": "PLATELET COUNT",
+      "value": 228.0,
+      "value_text": "228",
+      "unit": "Thousand/uL",
+      "range_low": 140,
+      "range_high": 400,
+      "range_text": "140-400",
+      "flag": null
+    },
+    {
+      "name": "MPV",
+      "value": 10.4,
+      "value_text": "10.4",
+      "unit": "fL",
+      "range_low": 7.5,
+      "range_high": 12.5,
+      "range_text": "7.5-12.5",
+      "flag": null
+    },
+    {
+      "name": "ABSOLUTE NEUTROPHILS",
+      "value": 3477.0,
+      "value_text": "3477",
+      "unit": "cells/uL",
+      "range_low": 1500,
+      "range_high": 7800,
+      "range_text": "1500-7800",
+      "flag": null
+    },
+    {
+      "name": "ABSOLUTE LYMPHOCYTES",
+      "value": 1879.0,
+      "value_text": "1879",
+      "unit": "cells/uL",
+      "range_low": 850,
+      "range_high": 3900,
+      "range_text": "850-3900",
+      "flag": null
+    },
+    {
+      "name": "ABSOLUTE MONOCYTES",
+      "value": 506.0,
+      "value_text": "506",
+      "unit": "cells/uL",
+      "range_low": 200,
+      "range_high": 950,
+      "range_text": "200-950",
+      "flag": null
+    },
+    {
+      "name": "ABSOLUTE EOSINOPHILS",
+      "value": 183.0,
+      "value_text": "183",
+      "unit": "cells/uL",
+      "range_low": 15,
+      "range_high": 500,
+      "range_text": "15-500",
+      "flag": null
+    },
+    {
+      "name": "ABSOLUTE BASOPHILS",
+      "value": 55.0,
+      "value_text": "55",
+      "unit": "cells/uL",
+      "range_low": 0,
+      "range_high": 200,
+      "range_text": "0-200",
+      "flag": null
+    },
+    {
+      "name": "NEUTROPHILS",
+      "value": 57.0,
+      "value_text": "57",
+      "unit": "%",
+      "range_low": null,
+      "range_high": null,
+      "range_text": null,
+      "flag": null
+    },
+    {
+      "name": "LYMPHOCYTES",
+      "value": 30.8,
+      "value_text": "30.8",
+      "unit": "%",
+      "range_low": null,
+      "range_high": null,
+      "range_text": null,
+      "flag": null
+    },
+    {
+      "name": "MONOCYTES",
+      "value": 8.3,
+      "value_text": "8.3",
+      "unit": "%",
+      "range_low": null,
+      "range_high": null,
+      "range_text": null,
+      "flag": null
+    },
+    {
+      "name": "EOSINOPHILS",
+      "value": 3.0,
+      "value_text": "3.0",
+      "unit": "%",
+      "range_low": null,
+      "range_high": null,
+      "range_text": null,
+      "flag": null
+    },
+    {
+      "name": "BASOPHILS",
+      "value": 0.9,
+      "value_text": "0.9",
+      "unit": "%",
+      "range_low": null,
+      "range_high": null,
+      "range_text": null,
+      "flag": null
+    }
+  ],
+  "notes": "POTASSIUM prints the critical flag HH, which is H. The CBC ran at a second performing site with a letters-only code (EN)."
+}

@@ -1,0 +1,17 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "error": "UnsupportedFormat",
+  "outcome": "error"
+ },
+ "filename": "genome_b36.txt",
+ "input": "input.txt",
+ "provenance": {
+  "description": "header declares build 36",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 503
+ }
+}

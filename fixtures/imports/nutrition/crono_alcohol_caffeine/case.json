@@ -1,0 +1,120 @@
+{
+ "detect": {
+  "contains": [
+   "cronometer"
+  ]
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "servings.csv",
+ "input": "input.csv",
+ "note": "Alcohol 28 g \u2192 2.0 drinks; espresso 63 mg caffeine; written 0 stays 0; a blank caffeine cell is NULL. No name-based estimator runs (a 'wine' row's caffeine stays as written).",
+ "oracle": {
+  "complete": true,
+  "days": {
+   "2025-03-14": {
+    "calories": 478.0,
+    "carbs": 53.5,
+    "fat": 9.4,
+    "protein": 19.8
+   }
+  },
+  "granularity": "entry",
+  "rows": [
+   {
+    "alcohol_drinks": 2.0,
+    "caffeine": 0.0,
+    "calories": 125.0,
+    "calories_tol": 0.01,
+    "carbs": 3.8,
+    "created_at_utc": "2025-03-14T19:00:00",
+    "fat": 0.0,
+    "fiber": 0.0,
+    "food_name": "SYNTHETIC FIXTURE Red wine",
+    "granularity": "entry",
+    "log_date": "2025-03-14",
+    "meal": "dinner",
+    "protein": 0.1,
+    "servings": 1,
+    "sodium": 6.0,
+    "source": "cronometer",
+    "source_meal": "Dinner",
+    "source_meal_optional": true,
+    "sugar": 0.9
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 63.0,
+    "calories": 3.0,
+    "calories_tol": 0.01,
+    "carbs": 0.5,
+    "created_at_utc": "2025-03-14T07:30:00",
+    "fat": 0.1,
+    "fiber": 0.0,
+    "food_name": "Espresso",
+    "granularity": "entry",
+    "log_date": "2025-03-14",
+    "meal": "breakfast",
+    "protein": 0.1,
+    "servings": 1,
+    "sodium": 4.0,
+    "source": "cronometer",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 0.0
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 230.0,
+    "calories_tol": 0.01,
+    "carbs": 40.0,
+    "created_at_utc": "2025-03-14T12:30:00",
+    "fat": 0.8,
+    "fiber": 15.6,
+    "food_name": "Lentil soup",
+    "granularity": "entry",
+    "log_date": "2025-03-14",
+    "meal": "lunch",
+    "protein": 18.0,
+    "servings": 1,
+    "sodium": 480.0,
+    "source": "cronometer",
+    "source_meal": "Lunch",
+    "source_meal_optional": true,
+    "sugar": 3.6
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": null,
+    "calories": 120.0,
+    "calories_tol": 0.01,
+    "carbs": 9.2,
+    "created_at_utc": "2025-03-14T15:30:00",
+    "fat": 8.5,
+    "fiber": 2.2,
+    "food_name": "Dark chocolate",
+    "granularity": "entry",
+    "log_date": "2025-03-14",
+    "meal": "snacks",
+    "protein": 1.6,
+    "servings": 1,
+    "sodium": 4.0,
+    "source": "cronometer",
+    "source_meal": "Snacks",
+    "source_meal_optional": true,
+    "sugar": 4.8
+   }
+  ],
+  "skipped": {}
+ },
+ "provenance": {
+  "columns_from": "NUT \u00a71 (milldr/crono, johnzastrow/garminview, averagejoematt/life-platform)",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "cronometer",
+ "verified_against_real_export": false
+}

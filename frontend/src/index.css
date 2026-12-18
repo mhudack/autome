@@ -1,0 +1,459 @@
+/* Geist Mono & Geist Sans, self-hosted variable fonts (Latin subset only).
+ * Importing the package root pulled 15 woff2 files (201 KB) including Cyrillic,
+ * Vietnamese, Latin-Ext and Symbols2 subsets; loading only the Latin variable
+ * woff2 files cuts bundled font payload by ~74% while keeping full 100–900
+ * weight coverage offline in capacitor://localhost and on the web.
+ * The lowercase `autome` wordmark is now an inline SVG vector in AutomeMark.tsx,
+ * removing Plus Jakarta Sans (59 KB) completely. */
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Narrative text, app-wide (THEME.md "Typeface"): the proportional body face,
+ * 1.6 line height, about 68 characters wide. Mono stays on headings, labels,
+ * numbers and tables. */
+/* Deliberately outside @layer: this must beat the line-height that `text-sm` and
+ * `text-xs` set, and a layered rule would lose to them. It also means a plain
+ * `max-w-none` can't lift the 68ch; where the container already sets the
+ * measure (a table cell, a card row), use `!max-w-none`. */
+.prose-body {
+  @apply font-body max-w-[68ch];
+  line-height: 1.6;
+  font-variant-numeric: normal;
+}
+/* Rendered markdown inside .prose-body keeps its headings, code and tables in
+ * mono, as everywhere else. */
+.prose-body :is(h1, h2, h3, h4, h5, h6, code, pre, kbd, table) {
+  @apply font-mono;
+}
+.prose-body :is(code, kbd) { font-size: 0.9em; }
+.prose-body table { font-variant-numeric: tabular-nums; }
+
+html {
+  /* Keep focused inputs and anchor targets clear of the sticky header and iOS
+   * top safe area (HUD-506, WCAG 2.4.11 Focus Not Obscured). */
+  scroll-padding-top: calc(3.5rem + env(safe-area-inset-top, 0px) + 0.75rem);
+  scroll-padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 640px) {
+  html {
+    scroll-padding-top: calc(4rem + env(safe-area-inset-top, 0px) + 0.75rem);
+  }
+}
+
+body {
+  /* Warm Alabaster in light mode; near-black Matte Obsidian (#0A0B0A) in dark
+   * mode so pure-black panels separate from the page with zero shadows. */
+  @apply bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-50;
+  /* Tabular figures so columns of numbers stay aligned as values change. */
+  font-variant-numeric: tabular-nums;
+}
+
+/* Digital-clock colon: step-end so it snaps on/off rather than fading, which
+ * is what reads as a clock rather than a pulse. */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* The loading spinner: a dash of ink travelling all three 4A biometric contours
+ * simultaneously in clockwise lockstep. Each path is normalized with
+ * pathLength=100, so one full lap is offset -100 regardless of curve length. */
+@keyframes autome-contour-trace {
+  to { stroke-dashoffset: -100; }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Respect a reduced-motion preference — blinking and trace animations pause. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-blink {
+    animation: none;
+  }
+  .autome-spinner-dash {
+    animation: none !important;
+    stroke-dasharray: none !important;
+  }
+}
+
+/* Colour emoji desaturated to fit the monochrome chrome. grayscale alone
+ * leaves them muddy mid-grey against both themes, so each mode also pushes
+ * them toward its own ink: darker on paper, lighter on black. Applied to nav
+ * glyphs rather than to content, where an emoji someone typed should stay as
+ * they typed it. */
+.emoji-mono {
+  filter: grayscale(1) contrast(1.15) brightness(0.55);
+}
+
+.dark .emoji-mono {
+  filter: grayscale(1) contrast(1.15) brightness(1.9);
+}
+
+/* The selected nav item inverts its background, so its glyph has to invert
+ * too — a darkened emoji on the dark active fill would disappear entirely. */
+.nav-active .emoji-mono {
+  filter: grayscale(1) contrast(1.15) brightness(1.9);
+}
+
+.dark .nav-active .emoji-mono {
+  filter: grayscale(1) contrast(1.15) brightness(0.55);
+}
+
+/* Selection and focus follow the ink, not the old blue accent. */
+::selection {
+  @apply bg-neutral-900 text-white dark:bg-white dark:text-black;
+}
+
+:focus-visible {
+  @apply outline-none ring-2 ring-neutral-900 dark:ring-white ring-offset-0;
+}
+
+/* Inline editors opt out: the outliner's textarea *is* the content, so ringing
+ * it while the caret is in it draws a box around the paragraph you're typing.
+ * outline-none alone doesn't do it — the ring is a box-shadow. */
+.no-focus-ring:focus,
+.no-focus-ring:focus-visible {
+  @apply ring-0 outline-none;
+  box-shadow: none;
+}
+
+/* iOS Safari auto-zooms when a form control with font-size < 16px gains
+ * focus, which then forces the user to pinch back. Bump inputs/textareas
+ * to 16px on any touch device — (pointer: coarse) catches phones, iPads
+ * (including landscape, which exceeds the old 768px width threshold) and
+ * Android tablets, while exempting desktop where the smaller text is
+ * intentional. */
+@media (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-neutral-100 dark:bg-neutral-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-neutral-300 dark:bg-neutral-700 rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-neutral-400 dark:bg-neutral-600;
+}
+
+/* Recharts dark mode support — warm neutral ramp (zero cool blue-cast gray) */
+.dark .recharts-cartesian-grid-horizontal line,
+.dark .recharts-cartesian-grid-vertical line {
+  stroke: #252826;
+}
+
+.dark .recharts-text {
+  fill: #969894;
+}
+
+.dark .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: #000000 !important;
+  border-color: #252826 !important;
+}
+
+.dark .recharts-tooltip-wrapper .recharts-default-tooltip .recharts-tooltip-label {
+  color: #F6F4EF;
+}
+
+.dark .recharts-tooltip-wrapper .recharts-default-tooltip .recharts-tooltip-item {
+  color: #ECE8DF !important;
+}
+
+/* Rendered markdown: paragraph spacing, lists, headings. Every narrative use
+   also wears .prose-body, so it is set at the body size, 15px, with
+   .prose-body's 1.6 leading (HUD-375). A table cell (.cell-doc, below)
+   inherits its row's size instead and stays mono. */
+.diary-markdown { font-size: 15px; line-height: 1.6; }
+.diary-markdown p { margin-bottom: 1.1em; line-height: 1.6; }
+.diary-markdown p:last-child { margin-bottom: 0; }
+.diary-markdown strong { font-weight: 600; }
+.diary-markdown em { font-style: italic; }
+.diary-markdown ul, .diary-markdown ol { margin: 0.6em 0 1em; padding-left: 1.5em; }
+.diary-markdown li { margin-bottom: 0.45em; line-height: 1.6; }
+.diary-markdown ul { list-style-type: disc; }
+.diary-markdown ol { list-style-type: decimal; }
+.diary-markdown h1, .diary-markdown h2, .diary-markdown h3 { font-weight: 600; margin: 1.4em 0 0.5em; line-height: 1.3; }
+.diary-markdown h1 { font-size: 1.5em; }
+.diary-markdown h2 { font-size: 1.3em; }
+.diary-markdown h3 { font-size: 1.15em; }
+.diary-markdown code { background: rgba(0,0,0,0.06); padding: 0.1em 0.3em; border-radius: 3px; font-size: 0.85em; }
+.dark .diary-markdown code { background: rgba(255,255,255,0.1); }
+.diary-markdown blockquote { border-left: 3px solid #D8D3C8; padding-left: 1em; color: #686B68; margin: 0.6em 0; }
+.dark .diary-markdown blockquote { border-color: #363937; color: #969894; }
+.diary-markdown a { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; }
+.diary-markdown a:hover { text-decoration-style: solid; }
+.diary-markdown hr { border: 0; border-top: 1px solid #ECE8DF; margin: 1.2em 0; }
+.dark .diary-markdown hr { border-top-color: #252826; }
+
+/* Markdown wiki pages, edited in place (WikiDocEditor). The editable area
+   wears .diary-markdown, so a page looks the same as it always rendered;
+   these are only the bits an editor adds. */
+/* Room to click into on an empty page; nothing more, or a short page
+   carries a tall blank band under its last line. */
+.wiki-doc { min-height: 3rem; }
+.wiki-doc li > p { margin: 0; }
+/* A table cell's rich text — rendered (.diary-markdown) and editing
+   (CellEditor) — shares one typography, so clicking into a cell moves
+   nothing but the caret. No paragraph gaps: a cell is a line or two. */
+.cell-doc, .cell-doc.diary-markdown { font-size: inherit; line-height: inherit; }
+.cell-doc p, .cell-doc.diary-markdown p { margin: 0; line-height: inherit; }
+.cell-doc ul, .cell-doc ol { margin: 0.2em 0; }
+.cell-doc li { margin: 0; }
+/* ProseMirror's default `break-spaces` lets a line-end space take width,
+   so the editing cell wrapped a word earlier than the rendered one and text
+   jumped on click. `pre-wrap` hangs it, as normal wrapping does, and still
+   keeps the spaces a user types. */
+.cell-doc.ProseMirror, .cell-doc.ProseMirror p { white-space: pre-wrap; }
+.wiki-doc p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: #969894;
+}
+.dark .wiki-doc p.is-editor-empty:first-child::before { color: #4A4D4B; }
+
+/* ── Leaflet, made to read on this page ────────────────────────────────────
+ *
+ * CARTO's dark basemap is near-black land on near-black ocean. On a white
+ * page that is a deliberate, quiet map; on this one — pure black panels — it
+ * is indistinguishable from a map that failed to load, which is precisely
+ * how the last map on this app was diagnosed before it was replaced. The
+ * tiles were fine then too.
+ *
+ * Lifting the tile pane separates land from water without adding a colour:
+ * the basemap stays chrome, and the ink stays the only tone on the page.
+ */
+.dark .leaflet-tile-pane {
+  filter: brightness(2.1) contrast(0.9);
+}
+
+/* Leaflet's own chrome — zoom buttons, attribution, popups — ships styled for
+ * a white page. */
+.leaflet-container {
+  font-family: inherit;
+  background: #F6F4EF;
+  /* Leaflet's panes and controls carry z-index 400–1000. Without a stacking
+   * context of its own the map competes with the page at those numbers and
+   * paints over z-50 overlays like the CMD+K search. */
+  isolation: isolate;
+}
+.dark .leaflet-container { background: #171918; }
+
+.leaflet-control-zoom a,
+.leaflet-control-attribution {
+  font-family: inherit !important;
+}
+.dark .leaflet-control-zoom a {
+  background: #0A0B0A;
+  color: #F2F0EB;
+  border-color: #252826;
+}
+.dark .leaflet-control-zoom a:hover { background: #171918; }
+.dark .leaflet-control-attribution {
+  background: rgba(10, 11, 10, 0.85) !important;
+  color: #969894;
+}
+.dark .leaflet-control-attribution a { color: #C2BDB2; }
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  border-radius: 0.75rem;
+  font-family: inherit;
+}
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background: #0A0B0A;
+  color: #F2F0EB;
+  border: 1px solid #252826;
+}
+
+/* Print (HUD-40, THEME.md "Print"). The doctor summary is the only page
+ * built to be printed: the app's header and footer carry `print:hidden`,
+ * and here the sheet becomes ink on paper whatever the screen theme. Full
+ * size (body 12px ≈ 9pt, labels 10px ≈ 7.5pt); the page size is left to
+ * the print dialog, so US Letter and A4 both work, and a long record runs
+ * to a clean second page. The name and date of birth repeat at the foot of
+ * every page from the sheet's table footer (see DoctorSummary.tsx). */
+@media print {
+  @page {
+    size: auto;
+    margin: 12mm;
+  }
+  html, body, .print-ground {
+    background: #fff !important;
+    color: #000 !important;
+    min-height: 0 !important;
+  }
+  .print-sheet {
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  /* Dark mode's `dark:` classes outrank a print variant, so the sheet is
+   * reset here: ink text, hairlines in neutral-300, no fills. */
+  .print-sheet,
+  .print-sheet * {
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #d4d4d4 !important;
+  }
+  /* Muted text stays muted on paper, in grey rather than a theme colour. */
+  .print-sheet .text-neutral-400,
+  .print-sheet .text-neutral-500,
+  .print-sheet .text-neutral-600 {
+    color: #525252 !important;
+  }
+  /* A heading stays with what follows it; rows and items don't split. */
+  .print-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .print-sheet tbody tbody tr,
+  .print-sheet li,
+  .print-keep {
+    break-inside: avoid;
+  }
+  /* The last PharmCAT row stays on the page with the footnotes under it. */
+  .print-keep-next {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .print-sheet .overflow-x-auto {
+    overflow: visible !important;
+  }
+  .print-sheet table {
+    min-width: 0 !important;
+  }
+}
+
+/* Native modal <dialog>: contain scroll gestures inside the dialog and over
+ * its ::backdrop without locking html/body overflow. */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Horizontal mobile pill rails: hide scrollbar chrome while keeping touch scroll. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Native <progress> for Imports v2 activity tray & strips (THEME.md monochrome
+ * ink on warm neutral track; styled per modern-web-guidance `progress` guide). */
+progress.import-progress-bar {
+  appearance: none;
+  border: 0 solid;
+  display: block;
+  width: 100%;
+  height: 4px;
+  --progress-bar-radius: 1e5px;
+  border-radius: var(--progress-bar-radius);
+  overflow: clip;
+  container-type: inline-size;
+  background: #ece8df;
+  --progress-bar-fill: #171918;
+  --progress-bar-indeterminate-size: 32%;
+  --progress-bar-indeterminate-animation-duration: 1.5s;
+}
+.dark progress.import-progress-bar {
+  background: #1c1f1d;
+  --progress-bar-fill: #f6f4ef;
+}
+@media (prefers-reduced-motion: reduce) {
+  progress.import-progress-bar {
+    --progress-bar-indeterminate-animation-duration: 10s;
+  }
+}
+progress.import-progress-bar:indeterminate {
+  --progress-bar-animation: var(
+    --progress-bar-indeterminate-animation,
+    import-progress-indeterminate var(--progress-bar-indeterminate-animation-duration) infinite linear
+  );
+}
+progress.import-progress-bar:dir(rtl) {
+  --progress-bar-indeterminate-animation: import-progress-indeterminate var(--progress-bar-indeterminate-animation-duration) infinite linear reverse;
+}
+progress.import-progress-bar::-webkit-progress-bar {
+  background: transparent;
+}
+progress.import-progress-bar::-webkit-progress-value {
+  background: var(--progress-bar-fill);
+  border-radius: var(--progress-bar-radius);
+  transition: inline-size 0.3s;
+  animation: var(--progress-bar-animation, revert-rule);
+}
+progress.import-progress-bar::-moz-progress-bar {
+  background: var(--progress-bar-fill);
+  border-radius: var(--progress-bar-radius);
+  transition: inline-size 0.3s;
+  animation: var(--progress-bar-animation, revert-rule);
+}
+@keyframes import-progress-indeterminate {
+  from, to {
+    inline-size: var(--progress-bar-indeterminate-size);
+    margin-right: auto;
+  }
+  from { translate: -100%; }
+  to { translate: 100cqi; }
+}
+
+/* Defer layout/paint for offscreen rows in long DNA PRS and Labs lists. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
+
+.cv-auto-chart {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 210px;
+}
+
+@supports not (content-visibility: auto) {
+  .cv-auto,
+  .cv-auto-chart {
+    contain: layout style paint;
+  }
+}

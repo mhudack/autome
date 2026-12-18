@@ -1,0 +1,99 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "genome.txt.gz",
+ "input": "input.txt.gz",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 400,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 405,
+  "sites": [
+   {
+    "call": "CC",
+    "chrom": "chr1",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs6025",
+    "in": "1:169519049",
+    "label": "F5 Leiden",
+    "pos": 169549811
+   },
+   {
+    "call": "GG",
+    "chrom": "chr10",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs4986893",
+    "in": "10:96540410",
+    "label": "CYP2C19*3",
+    "pos": 94780653
+   },
+   {
+    "call": "AA",
+    "chrom": "chr10",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs1057910",
+    "in": "10:96741053",
+    "label": "CYP2C9*3",
+    "pos": 94981296
+   },
+   {
+    "call": "GG",
+    "chrom": "chr12",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs671",
+    "in": "12:112241766",
+    "label": "ALDH2",
+    "pos": 111803962
+   },
+   {
+    "call": "CC",
+    "chrom": "chr19",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs7412",
+    "in": "19:45412079",
+    "label": "APOE",
+    "pos": 44908822
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "db07dfe12d56e2f194e696cac0551708b1d7aa21fbba269e4d10ac9ebe93c029",
+   "kind": "array",
+   "vendor": "23andme"
+  }
+ },
+ "provenance": {
+  "description": "the homref panel gzipped",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 525
+ }
+}

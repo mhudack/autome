@@ -1,0 +1,64 @@
+# Regions where short-read calls are unreliable (paralogs, segmental duplications, HLA/KIR), HUD-322.
+# Gene spans: Ensembl release 116, GRCh38 primary assembly, rest.ensembl.org lookup/symbol, fetched Oct 19 2026.
+# KIR genes placed only on alternate haplotype contigs (KIR2DL2, KIR2DL5A/B, KIR2DS1/2/3/5, KIR3DS1) have no primary span and are matched by symbol.
+# List: geneticist, Oct 19 2026. 1-based inclusive.
+# HUD-346 (geneticist review of HUD-321): paralog genes added; LPA narrowed to the KIV-2 repeat block (kind kiv2, matched by position only, so rs10455872 and its neighbors read normally);
+# the CBS/U2AF1/KCNE1 rows cover the GRCh38 false duplication of chr21 by gene span (conservative). CYP21A2, C4A, C4B, TNXB are kind mhcgene: inside the MHC span, matched by gene name too.
+# LPA KIV-2 block: the identical-copy core of the kringle IV repeat, measured by 40-mer repeat fraction on GRCh38 (geneticist, Oct 25 2026); gene-only LPA lookups no longer cap.
+# HUD-399: CHEK2, PKD1 and NEB narrowed to their duplicated exons (kind dupexons, matched by position only, like kiv2). Spans: Ensembl 116 canonical-transcript exon coordinates (PKD1 exon 33 start to gene end; NEB exon 105 start to exon 82 end; PKD1 and NEB padded 20 bp at the exon ends to take in the splice sites; CHEK2 gene start to the end of the UCSC genomicSuperDups block, 28696392), checked against UCSC hg38 genomicSuperDups blocks at 94% identity or better (PKD1 exons 1-33 and NEB exons 82-105 are exactly the exons those blocks cover; CHEK2 Ensembl exons 11-15, the CHEK2P2 pseudogene copy). SDHA is NOT narrowed: genomicSuperDups pairs SDHA with chr3 (SDHAP1/2) over its 5' half and with chr5:1.57M (SDHAP3) over its 3' half, 93-96% identity, so the whole gene stays capped.
+chrom	start	end	name	kind	source_id
+chr1	25272393	25330445	RHD	segdup	ENSG00000187010
+chr1	25362249	25430192	RHCE	segdup	ENSG00000188672
+chr1	155231270	155245178	GBA1	segdup	ENSG00000177628
+chr1	161505415	161524013	FCGR2A	segdup	ENSG00000143226
+chr1	161541738	161550968	FCGR3A	segdup	ENSG00000203747
+chr1	161623193	161631963	FCGR3B	segdup	ENSG00000162747
+chr1	161661958	161679490	FCGR2B	segdup	ENSG00000072694
+chr1	196651754	196753075	CFH	segdup	ENSG00000000971
+chr1	196774742	196803130	CFHR3	segdup	ENSG00000116785
+chr1	196819314	196837159	CFHR1	segdup	ENSG00000244414
+chr1	196888014	196920294	CFHR4	segdup	ENSG00000134365
+chr1	196943731	196964408	CFHR2	segdup	ENSG00000080910
+chr1	196975010	197009678	CFHR5	segdup	ENSG00000134389
+chr2	151579318	151608696	NEB	dupexons	ENSG00000183091 (exons 82-105, triplicate region)
+chr5	218206	257084	SDHA	segdup	ENSG00000073578
+chr5	70049635	70078522	SMN2	segdup	ENSG00000205571
+chr5	70925030	70953942	SMN1	segdup	ENSG00000172062
+chr6	28510120	33480577	MHC	mhc	GRC MHC region (HLA, C4A/C4B, CYP21A2, TNXB)
+chr6	31981991	32005247	C4A	mhcgene	ENSG00000244731
+chr6	32014725	32035975	C4B	mhcgene	ENSG00000224389
+chr6	32038297	32042321	CYP21A2	mhcgene	ENSG00000231852
+chr6	32041153	32115334	TNXB	mhcgene	ENSG00000168477
+chr6	160611000	160647000	LPA	kiv2	ENSG00000198670 (KIV-2 repeat block)
+chr7	5970925	6009130	PMS2	segdup	ENSG00000122512
+chr7	74773975	74790135	NCF1	segdup	ENSG00000158517
+chr7	142749468	142753072	PRSS1	segdup	ENSG00000204983
+chr8	142871305	142880000	CYP11B1	segdup	ENSG00000160882
+chr8	142910424	142917943	CYP11B2	segdup	ENSG00000179142
+chr12	5948877	6124770	VWF	segdup	ENSG00000110799
+chr15	43597892	43618800	STRC	segdup	ENSG00000242866
+chr16	172021	173910	HBA2	segdup	ENSG00000188536
+chr16	176660	177527	HBA1	segdup	ENSG00000206172
+chr16	2097299	2135898	PKD1	dupexons	ENSG00000008710 (exons 1-33)
+chr16	16149565	16223637	ABCC6	segdup	ENSG00000091262
+chr16	21663968	21761935	OTOA	segdup	ENSG00000155719
+chr16	70802084	71230735	HYDIN	segdup	ENSG00000157423
+chr19	54724442	54736632	KIR3DL3	kir	ENSG00000242019
+chr19	54738505	54753061	KIR2DL3	kir	ENSG00000243772
+chr19	54755023	54767371	KIR2DP1	kir	ENSG00000242473
+chr19	54769793	54784332	KIR2DL1	kir	ENSG00000125498
+chr19	54786355	54790318	KIR3DP1	kir	ENSG00000264257
+chr19	54803610	54814517	KIR2DL4	kir	ENSG00000189013
+chr19	54816440	54830778	KIR3DL1	kir	ENSG00000167633
+chr19	54832676	54848569	KIR2DS4	kir	ENSG00000221957
+chr19	54850433	54867209	KIR3DL2	kir	ENSG00000240403
+chr21	6427259	6580181	CBS-U2AF1-CRYAA decoy	segdup	GRC false duplication (GIAB, Zenodo 4651512)
+chr21	34446688	34512214	KCNE1	segdup	ENSG00000180509
+chr21	43050900	43076943	CBS	segdup	ENSG00000160200
+chr21	43092956	43107605	U2AF1	segdup	ENSG00000160201
+chr21	43169008	43172810	CRYAA	segdup	ENSG00000160202
+chr22	28687738	28696392	CHEK2	dupexons	ENSG00000183765 (exons duplicated in CHEK2P2)
+chr22	42120962	42131727	CYP2D6	segdup	ENSG00000100197
+chrX	154144243	154159032	OPN1LW	segdup	ENSG00000102076
+chrX	154182596	154196861	OPN1MW	segdup	ENSG00000268221
+chrX	154541179	154568543	IKBKG	segdup	ENSG00000269335

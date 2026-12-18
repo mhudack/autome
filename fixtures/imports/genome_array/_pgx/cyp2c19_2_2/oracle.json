@@ -1,0 +1,22 @@
+{
+ "about": "CYP2C19 *2/*2: every candidate is no-function alleles called non-reference",
+ "genes": {
+  "CYP2C19": {
+   "coverage_note": null,
+   "diplotype": "*2/*2",
+   "phenotype": "Poor Metabolizer",
+   "status": "called",
+   "variants_detected": [
+    {
+     "genotype": "1/1",
+     "rsid": "rs4244285"
+    }
+   ]
+  }
+ },
+ "recommendations": {
+  "clopidogrel": {
+   "coverage_note": null
+  }
+ }
+}

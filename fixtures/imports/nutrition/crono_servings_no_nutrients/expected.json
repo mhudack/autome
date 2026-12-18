@@ -1,0 +1,5 @@
+{
+ "code": "no_nutrients",
+ "error": "UnsupportedFormat",
+ "message": "This Cronometer food log has no nutrient columns. Export Daily Nutrition and upload that file."
+}

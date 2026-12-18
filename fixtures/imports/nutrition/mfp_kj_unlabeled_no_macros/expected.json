@@ -1,0 +1,5 @@
+{
+ "code": "energy_unit",
+ "error": "MalformedInput",
+ "message": "This file's energy figures look like kilojoules but don't say so. Set the app to kcal, export again and upload that file."
+}

@@ -1,0 +1,83 @@
+{
+ "counts": {
+  "liftover_other_chrom": 1,
+  "position_only": 1
+ },
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "lift.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 400,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 404,
+  "sites": [
+   {
+    "call": "AA",
+    "expect": {
+     "reason": "liftover_alt_contig",
+     "status": "skip"
+    },
+    "id": "i9000007",
+    "in": "1:13030785",
+    "label": "liftover_alt_contig"
+   },
+   {
+    "call": "CC",
+    "chrom": "chr9",
+    "expect": {
+     "reason": "liftover_other_chrom",
+     "status": "no_call"
+    },
+    "id": "i9000001",
+    "in": "1:223738053",
+    "label": "liftover_other_chrom",
+    "pos": 136045712
+   },
+   {
+    "call": "TC",
+    "expect": {
+     "reason": "liftover_unmapped",
+     "status": "skip"
+    },
+    "id": "rs8007326",
+    "in": "14:106547626",
+    "label": "lift failure"
+   },
+   {
+    "call": "CC",
+    "chrom": "chr19",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs7412",
+    "in": "19:45412079",
+    "label": "APOE",
+    "pos": 44908822
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "5df74620b01f1baebb31d1b2e926567cbc55cdaf4aa0e924e8f41b87217d725c",
+   "kind": "array",
+   "vendor": "23andme"
+  }
+ },
+ "provenance": {
+  "description": "no mapping, another chromosome (a position-only ./. row at the GRCh38 position the chain gives), alt contig, multimapped",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 519
+ }
+}

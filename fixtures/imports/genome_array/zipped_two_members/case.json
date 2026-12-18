@@ -1,0 +1,17 @@
+{
+ "detect": {
+  "any": true
+ },
+ "expect": {
+  "error": "MalformedInput",
+  "outcome": "error"
+ },
+ "filename": "two.zip",
+ "input": "input.zip",
+ "provenance": {
+  "description": "a zip with two members (R2)",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 525
+ }
+}

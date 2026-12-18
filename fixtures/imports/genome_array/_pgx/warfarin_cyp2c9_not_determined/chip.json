@@ -1,0 +1,571 @@
+{
+ "about": "CYP2C9 *1/*1 with *8, *11 (>= 1% somewhere) untested; VKORC1 called",
+ "ancestry": null,
+ "pgx_alleles": "pipeline/data/pgx_alleles_3.4.0.json",
+ "positions": [
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94938683,
+   "rsid": "rs114071557"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94938719,
+   "rsid": null
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94938737,
+   "rsid": "rs67807361"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94938771,
+   "rsid": "rs142240658"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94938788,
+   "rsid": null
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94938800,
+   "rsid": "rs1364419386"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94938803,
+   "rsid": "rs2031308986"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94938828,
+   "rsid": "rs564813580"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94941897,
+   "rsid": "rs371055887"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94941915,
+   "rsid": "rs1216169538"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94941958,
+   "rsid": "rs72558187"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94941975,
+   "rsid": "rs2493006942"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94941976,
+   "rsid": "rs761033063"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94941982,
+   "rsid": "rs762239445"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942018,
+   "rsid": null
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942203,
+   "rsid": "rs771237265"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942205,
+   "rsid": "rs1304490498"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942216,
+   "rsid": "rs774607211"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942226,
+   "rsid": null
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942230,
+   "rsid": "rs767576260"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942231,
+   "rsid": "rs12414460"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942233,
+   "rsid": "rs375805362"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942234,
+   "rsid": "rs72558189"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942240,
+   "rsid": "rs530507053"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942243,
+   "rsid": "rs1375956433"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942249,
+   "rsid": "rs200965026"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942254,
+   "rsid": "rs199523631"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942255,
+   "rsid": "rs200183364"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942290,
+   "rsid": "rs1799853"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942291,
+   "rsid": "rs141489852"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942305,
+   "rsid": "rs754487195"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942306,
+   "rsid": "rs1289704600"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942308,
+   "rsid": "rs17847037"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94942309,
+   "rsid": "rs7900194"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94947782,
+   "rsid": "rs72558190"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94947785,
+   "rsid": "rs774550549"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94947817,
+   "rsid": "rs199539783"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94947869,
+   "rsid": "rs2492587526"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94947907,
+   "rsid": null
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94947917,
+   "rsid": "rs1326630788"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94947938,
+   "rsid": "rs2031531005"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94947939,
+   "rsid": "rs370100007"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94949129,
+   "rsid": null
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94949144,
+   "rsid": "rs2492591692"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94949145,
+   "rsid": "rs772782449"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94949161,
+   "rsid": null
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94949184,
+   "rsid": "rs369745682"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94949189,
+   "rsid": "rs1295294399"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94949217,
+   "rsid": "rs2256871"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94949278,
+   "rsid": "rs996190254"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94949280,
+   "rsid": "rs9332130"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94949281,
+   "rsid": "rs9332131"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94972119,
+   "rsid": "rs182132442"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94972123,
+   "rsid": null
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94972134,
+   "rsid": "rs2492634549"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94972179,
+   "rsid": "rs72558192"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94972180,
+   "rsid": "rs988617574"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94972183,
+   "rsid": null
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94972194,
+   "rsid": "rs546318684"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94972233,
+   "rsid": "rs1237225311"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94981199,
+   "rsid": null
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94981201,
+   "rsid": "rs57505750"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94981224,
+   "rsid": "rs28371685"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94981225,
+   "rsid": "rs367826293"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94981230,
+   "rsid": "rs1274535931"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94981250,
+   "rsid": "rs750820937"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94981258,
+   "rsid": "rs1297714792"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94981281,
+   "rsid": "rs749060448"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94981296,
+   "rsid": "rs1057910"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94981297,
+   "rsid": "rs56165452"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94981301,
+   "rsid": "rs28371686"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94981302,
+   "rsid": "rs1250577724"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94981305,
+   "rsid": "rs578144976"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94981365,
+   "rsid": "rs2492650213"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94981371,
+   "rsid": "rs542577750"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94986042,
+   "rsid": "rs764211126"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94986073,
+   "rsid": "rs72558193"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94986136,
+   "rsid": "rs1254213342"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94986174,
+   "rsid": "rs1441296358"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94988852,
+   "rsid": "rs776908257"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94988855,
+   "rsid": "rs2492662738"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94988880,
+   "rsid": "rs2492662839"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94988917,
+   "rsid": "rs769942899"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94988925,
+   "rsid": "rs202201137"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94988955,
+   "rsid": "rs767284820"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94988984,
+   "rsid": "rs781583846"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94989020,
+   "rsid": "rs9332239"
+  },
+  {
+   "chrom": "chr10",
+   "gene": "CYP2C9",
+   "pos": 94989023,
+   "rsid": "rs868182778"
+  },
+  {
+   "chrom": "chr16",
+   "gene": "VKORC1",
+   "pos": 31096368,
+   "rsid": "rs9923231"
+  }
+ ],
+ "rows": [
+  {
+   "alt": ".",
+   "chrom": "chr10",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 94942290,
+   "ref": "N",
+   "rsid": "rs1799853"
+  },
+  {
+   "alt": ".",
+   "chrom": "chr10",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 94981296,
+   "ref": "N",
+   "rsid": "rs1057910"
+  },
+  {
+   "alt": ".",
+   "chrom": "chr16",
+   "genotype": "0/1",
+   "no_call_reason": null,
+   "pos": 31096368,
+   "ref": "N",
+   "rsid": "rs9923231"
+  }
+ ],
+ "sex": "female"
+}

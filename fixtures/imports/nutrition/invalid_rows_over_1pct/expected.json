@@ -1,0 +1,5 @@
+{
+ "code": "invalid_rows",
+ "error": "MalformedInput",
+ "message": "3 of 98 rows couldn't be read. Nothing was imported."
+}

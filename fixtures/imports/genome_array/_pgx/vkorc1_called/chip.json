@@ -1,0 +1,25 @@
+{
+ "about": "VKORC1 rs9923231 called: a single-variant gene, tested",
+ "ancestry": null,
+ "pgx_alleles": "pipeline/data/pgx_alleles_3.4.0.json",
+ "positions": [
+  {
+   "chrom": "chr16",
+   "gene": "VKORC1",
+   "pos": 31096368,
+   "rsid": "rs9923231"
+  }
+ ],
+ "rows": [
+  {
+   "alt": ".",
+   "chrom": "chr16",
+   "genotype": "0/1",
+   "no_call_reason": null,
+   "pos": 31096368,
+   "ref": "N",
+   "rsid": "rs9923231"
+  }
+ ],
+ "sex": "female"
+}

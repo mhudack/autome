@@ -1,0 +1,5 @@
+{
+ "code": "malformed_input",
+ "error": "MalformedInput",
+ "message": "Mitochondrial calls don't match the rCRS reference: 8 of 29 homozygous calls differ."
+}

@@ -1,0 +1,10 @@
+Date,Group,Energy (kcal),Protein (g),Carbs (g),Net Carbs (g),Fat (g),Fiber (g),Sugars (g),Sodium (mg),Caffeine (mg),Alcohol (g),Iron (mg),Completed,Notes
+2025-04-15,Breakfast,300,10,40,38,10,2,3,300,0,0,0,true,SYNTHETIC FIXTURE
+2025-04-15,Lunch,300,10,40,34,10,6,4,200,0,0,0,true,
+2025-04-15,Dinner,600,30,60,52,20,8,6,900,0,0,0,true,
+2025-04-16,Breakfast,300,10,40,38,10,2,3,300,0,0,0,true,
+2025-04-16,Lunch,300,10,40,34,10,6,4,200,0,0,0,true,
+2025-04-16,Dinner,600,30,60,52,20,8,6,900,0,0,0,true,
+2025-04-17,Breakfast,300,10,40,38,10,2,3,300,0,0,0,true,
+2025-04-17,Lunch,300,10,40,34,10,6,4,200,0,0,0,true,
+2025-04-17,Dinner,600,30,60,52,20,8,6,900,0,0,0,true,

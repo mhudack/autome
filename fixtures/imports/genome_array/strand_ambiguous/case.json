@@ -1,0 +1,92 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "amb.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 400,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 404,
+  "sites": [
+   {
+    "call": "TT",
+    "chrom": "chr1",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs67376798",
+    "in": "1:97547947",
+    "label": "DPYD D949V",
+    "pos": 97082391
+   },
+   {
+    "call": "CG",
+    "chrom": "chr6",
+    "expect": {
+     "alt": "G",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": true,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs1799945",
+    "in": "6:26091179",
+    "label": "HFE H63D",
+    "pos": 26090951
+   },
+   {
+    "call": "TA",
+    "chrom": "chr16",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": true,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs9939609",
+    "in": "16:53820527",
+    "label": "FTO",
+    "pos": 53786615
+   },
+   {
+    "call": "TC",
+    "chrom": "chr19",
+    "expect": {
+     "alt": "C",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs429358",
+    "in": "19:45411941",
+    "label": "APOE",
+    "pos": 44908684
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "b6bea7cf7049cd96c69be9fa00e1e838fa89b09d7a550bb3893b22160258f853",
+   "kind": "array",
+   "vendor": "23andme"
+  }
+ },
+ "provenance": {
+  "description": "A/T and C/G calls kept on the declared + strand, flagged",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 513
+ }
+}

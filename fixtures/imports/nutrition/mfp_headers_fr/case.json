@@ -1,0 +1,33 @@
+{
+ "detect": {
+  "any": true
+ },
+ "expect": {
+  "error": "UnsupportedFormat",
+  "outcome": "error"
+ },
+ "filename": "Nutrition-Summary.csv",
+ "input": "input.csv",
+ "note": "French MFP headers: refused as UnsupportedFormat with a fixed message.",
+ "oracle": {
+  "error": {
+   "class": "UnsupportedFormat",
+   "code_any_of": [
+    "unsupported_format",
+    "not_english"
+   ],
+   "messages": [
+    "This file isn't a MyFitnessPal, Cronometer or MacroFactor export.",
+    "This export's column names aren't in English. Switch the app to English, export again and upload that file."
+   ]
+  }
+ },
+ "provenance": {
+  "columns_from": "NUT \u00a71 (TraceApps/nutritrace, lenghuang/nycm-2026, marcus-furius/health-intel); food_diary.csv layout from the lead's note of Oct 10, 2026",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "myfitnesspal",
+ "verified_against_real_export": false
+}

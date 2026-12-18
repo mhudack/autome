@@ -1,0 +1,567 @@
+{
+ "detect": {
+  "contains": [
+   "myfitnesspal",
+   "mfp"
+  ]
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "Nutrition-Summary-2025-09-01-to-2025-09-05.csv",
+ "input": "input.csv",
+ "note": "The Nutrition-Summary layout as exported: exact header, CRLF, one decimal always, custom meals ('2nd Breakfast', 'Afternoon Snack', 'Evening Snack', 'Post-Workout') to snacks with the label kept, a day note repeated on each meal row (quoted, with LF inside) never stored, an all-0.0 meal skipped as empty, and an 800 kcal / 120 g carb Quick Add meal whose written zeros stay 0. MFP has no caffeine or alcohol columns: NULL.",
+ "oracle": {
+  "complete": true,
+  "days": {
+   "2025-09-01": {
+    "calories": 1749.2,
+    "carbs": 147.9,
+    "fat": 82.3,
+    "protein": 102.4
+   },
+   "2025-09-02": {
+    "calories": 4096.1,
+    "carbs": 321.3,
+    "fat": 186.2,
+    "protein": 263.5
+   },
+   "2025-09-03": {
+    "calories": 1975.9,
+    "carbs": 345.0,
+    "fat": 37.3,
+    "protein": 65.3
+   },
+   "2025-09-04": {
+    "calories": 1672.1,
+    "carbs": 186.3,
+    "fat": 46.2,
+    "protein": 123.5
+   },
+   "2025-09-05": {
+    "calories": 1828.8,
+    "carbs": 224.1,
+    "fat": 39.7,
+    "protein": 63.7
+   }
+  },
+  "granularity": "meal",
+  "rows": [
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 316.1,
+    "calories_tol": 0.01,
+    "carbs": 22.9,
+    "created_hours": [
+     5,
+     10
+    ],
+    "fat": 20.8,
+    "fiber": 0.5,
+    "food_name": "Breakfast total",
+    "granularity": "meal",
+    "log_date": "2025-09-01",
+    "meal": "breakfast",
+    "protein": 11.7,
+    "servings": 1,
+    "sodium": 417.5,
+    "source": "myfitnesspal",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 2.2
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 568.6,
+    "calories_tol": 0.01,
+    "carbs": 54.3,
+    "created_hours": [
+     11,
+     14
+    ],
+    "fat": 32.1,
+    "fiber": 7.9,
+    "food_name": "Lunch total",
+    "granularity": "meal",
+    "log_date": "2025-09-01",
+    "meal": "lunch",
+    "protein": 9.4,
+    "servings": 1,
+    "sodium": 1240.9,
+    "source": "myfitnesspal",
+    "source_meal": "Lunch",
+    "source_meal_optional": true,
+    "sugar": 13.7
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 541.8,
+    "calories_tol": 0.01,
+    "carbs": 49.0,
+    "created_hours": [
+     17,
+     21
+    ],
+    "fat": 24.6,
+    "fiber": 5.5,
+    "food_name": "Dinner total",
+    "granularity": "meal",
+    "log_date": "2025-09-01",
+    "meal": "dinner",
+    "protein": 34.2,
+    "servings": 1,
+    "sodium": 1551.9,
+    "source": "myfitnesspal",
+    "source_meal": "Dinner",
+    "source_meal_optional": true,
+    "sugar": 7.7
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 322.7,
+    "calories_tol": 0.01,
+    "carbs": 21.7,
+    "created_hours": [
+     0,
+     23
+    ],
+    "fat": 4.8,
+    "fiber": 5.1,
+    "food_name": "Snacks total",
+    "granularity": "meal",
+    "log_date": "2025-09-01",
+    "meal": "snacks",
+    "protein": 47.1,
+    "servings": 1,
+    "sodium": 288.2,
+    "source": "myfitnesspal",
+    "source_meal": "Snacks",
+    "source_meal_optional": true,
+    "sugar": 1.1
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 448.9,
+    "calories_tol": 0.01,
+    "carbs": 44.5,
+    "created_hours": [
+     5,
+     10
+    ],
+    "fat": 18.0,
+    "fiber": 4.6,
+    "food_name": "Breakfast total",
+    "granularity": "meal",
+    "log_date": "2025-09-02",
+    "meal": "breakfast",
+    "protein": 29.7,
+    "servings": 1,
+    "sodium": 2261.1,
+    "source": "myfitnesspal",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 18.5
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 859.4,
+    "calories_tol": 0.01,
+    "carbs": 66.4,
+    "created_hours": [
+     0,
+     23
+    ],
+    "fat": 39.4,
+    "fiber": 7.3,
+    "food_name": "2nd Breakfast total",
+    "granularity": "meal",
+    "log_date": "2025-09-02",
+    "meal": "snacks",
+    "protein": 54.8,
+    "servings": 1,
+    "sodium": 753.4,
+    "source": "myfitnesspal",
+    "source_meal": "2nd Breakfast",
+    "source_meal_optional": false,
+    "sugar": 7.0
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 884.8,
+    "calories_tol": 0.01,
+    "carbs": 96.9,
+    "created_hours": [
+     11,
+     14
+    ],
+    "fat": 35.8,
+    "fiber": 16.0,
+    "food_name": "Lunch total",
+    "granularity": "meal",
+    "log_date": "2025-09-02",
+    "meal": "lunch",
+    "protein": 40.3,
+    "servings": 1,
+    "sodium": 1977.0,
+    "source": "myfitnesspal",
+    "source_meal": "Lunch",
+    "source_meal_optional": true,
+    "sugar": 22.8
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 557.3,
+    "calories_tol": 0.01,
+    "carbs": 8.3,
+    "created_hours": [
+     0,
+     23
+    ],
+    "fat": 31.5,
+    "fiber": 1.4,
+    "food_name": "Afternoon Snack total",
+    "granularity": "meal",
+    "log_date": "2025-09-02",
+    "meal": "snacks",
+    "protein": 58.0,
+    "servings": 1,
+    "sodium": 611.7,
+    "source": "myfitnesspal",
+    "source_meal": "Afternoon Snack",
+    "source_meal_optional": false,
+    "sugar": 2.3
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 502.4,
+    "calories_tol": 0.01,
+    "carbs": 24.6,
+    "created_hours": [
+     17,
+     21
+    ],
+    "fat": 30.4,
+    "fiber": 4.0,
+    "food_name": "Dinner total",
+    "granularity": "meal",
+    "log_date": "2025-09-02",
+    "meal": "dinner",
+    "protein": 29.8,
+    "servings": 1,
+    "sodium": 2414.9,
+    "source": "myfitnesspal",
+    "source_meal": "Dinner",
+    "source_meal_optional": true,
+    "sugar": 4.5
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 843.3,
+    "calories_tol": 0.01,
+    "carbs": 80.6,
+    "created_hours": [
+     0,
+     23
+    ],
+    "fat": 31.1,
+    "fiber": 12.8,
+    "food_name": "Evening Snack total",
+    "granularity": "meal",
+    "log_date": "2025-09-02",
+    "meal": "snacks",
+    "protein": 50.9,
+    "servings": 1,
+    "sodium": 426.3,
+    "source": "myfitnesspal",
+    "source_meal": "Evening Snack",
+    "source_meal_optional": false,
+    "sugar": 26.5
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 500.9,
+    "calories_tol": 0.01,
+    "carbs": 112.8,
+    "created_hours": [
+     5,
+     10
+    ],
+    "fat": 5.5,
+    "fiber": 1.9,
+    "food_name": "Breakfast total",
+    "granularity": "meal",
+    "log_date": "2025-09-03",
+    "meal": "breakfast",
+    "protein": 5.1,
+    "servings": 1,
+    "sodium": 464.1,
+    "source": "myfitnesspal",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 12.1
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 404.3,
+    "calories_tol": 0.01,
+    "carbs": 53.0,
+    "created_hours": [
+     11,
+     14
+    ],
+    "fat": 4.7,
+    "fiber": 0.7,
+    "food_name": "Lunch total",
+    "granularity": "meal",
+    "log_date": "2025-09-03",
+    "meal": "lunch",
+    "protein": 42.5,
+    "servings": 1,
+    "sodium": 2355.4,
+    "source": "myfitnesspal",
+    "source_meal": "Lunch",
+    "source_meal_optional": true,
+    "sugar": 1.2
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 554.3,
+    "calories_tol": 0.01,
+    "carbs": 91.5,
+    "created_hours": [
+     0,
+     23
+    ],
+    "fat": 16.2,
+    "fiber": 3.9,
+    "food_name": "Post-Workout total",
+    "granularity": "meal",
+    "log_date": "2025-09-03",
+    "meal": "snacks",
+    "protein": 6.7,
+    "servings": 1,
+    "sodium": 2136.9,
+    "source": "myfitnesspal",
+    "source_meal": "Post-Workout",
+    "source_meal_optional": false,
+    "sugar": 15.7
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 516.4,
+    "calories_tol": 0.01,
+    "carbs": 87.7,
+    "created_hours": [
+     17,
+     21
+    ],
+    "fat": 10.9,
+    "fiber": 20.0,
+    "food_name": "Dinner total",
+    "granularity": "meal",
+    "log_date": "2025-09-03",
+    "meal": "dinner",
+    "protein": 11.0,
+    "servings": 1,
+    "sodium": 465.6,
+    "source": "myfitnesspal",
+    "source_meal": "Dinner",
+    "source_meal_optional": true,
+    "sugar": 36.4
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 743.3,
+    "calories_tol": 0.01,
+    "carbs": 64.0,
+    "created_hours": [
+     5,
+     10
+    ],
+    "fat": 29.9,
+    "fiber": 7.2,
+    "food_name": "Breakfast total",
+    "granularity": "meal",
+    "log_date": "2025-09-04",
+    "meal": "breakfast",
+    "protein": 46.8,
+    "servings": 1,
+    "sodium": 1329.5,
+    "source": "myfitnesspal",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 18.2
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 246.9,
+    "calories_tol": 0.01,
+    "carbs": 12.0,
+    "created_hours": [
+     11,
+     14
+    ],
+    "fat": 11.4,
+    "fiber": 2.7,
+    "food_name": "Lunch total",
+    "granularity": "meal",
+    "log_date": "2025-09-04",
+    "meal": "lunch",
+    "protein": 22.8,
+    "servings": 1,
+    "sodium": 1154.9,
+    "source": "myfitnesspal",
+    "source_meal": "Lunch",
+    "source_meal_optional": true,
+    "sugar": 1.0
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 681.9,
+    "calories_tol": 0.01,
+    "carbs": 110.3,
+    "created_hours": [
+     17,
+     21
+    ],
+    "fat": 4.9,
+    "fiber": 14.6,
+    "food_name": "Dinner total",
+    "granularity": "meal",
+    "log_date": "2025-09-04",
+    "meal": "dinner",
+    "protein": 53.9,
+    "servings": 1,
+    "sodium": 864.2,
+    "source": "myfitnesspal",
+    "source_meal": "Dinner",
+    "source_meal_optional": true,
+    "sugar": 49.3
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 235.3,
+    "calories_tol": 0.01,
+    "carbs": 38.4,
+    "created_hours": [
+     5,
+     10
+    ],
+    "fat": 7.1,
+    "fiber": 6.4,
+    "food_name": "Breakfast total",
+    "granularity": "meal",
+    "log_date": "2025-09-05",
+    "meal": "breakfast",
+    "protein": 6.6,
+    "servings": 1,
+    "sodium": 1171.8,
+    "source": "myfitnesspal",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 15.1
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 231.0,
+    "calories_tol": 0.01,
+    "carbs": 26.7,
+    "created_hours": [
+     11,
+     14
+    ],
+    "fat": 2.8,
+    "fiber": 6.5,
+    "food_name": "Lunch total",
+    "granularity": "meal",
+    "log_date": "2025-09-05",
+    "meal": "lunch",
+    "protein": 27.0,
+    "servings": 1,
+    "sodium": 2455.9,
+    "source": "myfitnesspal",
+    "source_meal": "Lunch",
+    "source_meal_optional": true,
+    "sugar": 1.2
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 800.0,
+    "calories_tol": 0.01,
+    "carbs": 120.0,
+    "created_hours": [
+     0,
+     23
+    ],
+    "fat": 0.0,
+    "fiber": 0.0,
+    "food_name": "Afternoon Snack total",
+    "granularity": "meal",
+    "log_date": "2025-09-05",
+    "meal": "snacks",
+    "protein": 0.0,
+    "servings": 1,
+    "sodium": 0.0,
+    "source": "myfitnesspal",
+    "source_meal": "Afternoon Snack",
+    "source_meal_optional": false,
+    "sugar": 0.0
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 562.5,
+    "calories_tol": 0.01,
+    "carbs": 39.0,
+    "created_hours": [
+     17,
+     21
+    ],
+    "fat": 29.8,
+    "fiber": 3.8,
+    "food_name": "Dinner total",
+    "granularity": "meal",
+    "log_date": "2025-09-05",
+    "meal": "dinner",
+    "protein": 30.1,
+    "servings": 1,
+    "sodium": 187.7,
+    "source": "myfitnesspal",
+    "source_meal": "Dinner",
+    "source_meal_optional": true,
+    "sugar": 21.0
+   }
+  ],
+  "skipped": {
+   "empty": 1
+  }
+ },
+ "provenance": {
+  "columns_from": "SOURCES.md \u00a7MyFitnessPal: six public Nutrition-Summary exports (2016\u20132026, structure only) and the Exercise/Measurement summaries beside them",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "myfitnesspal",
+ "verified_against_real_export": false
+}

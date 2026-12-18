@@ -1,0 +1,422 @@
+{
+ "detect": {
+  "contains": [
+   "cronometer"
+  ]
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "dailysummary.csv",
+ "input": "input.csv",
+ "note": "One row per group plus 'Total' per day: the Total rows are dropped (total_row). Completed is carried to nutrition_import_days (false on Mar 22).",
+ "oracle": {
+  "complete": true,
+  "completed": {
+   "2025-03-20": true,
+   "2025-03-21": true,
+   "2025-03-22": false,
+   "2025-03-23": true
+  },
+  "days": {
+   "2025-03-20": {
+    "calories": 734.0,
+    "carbs": 84.4,
+    "fat": 17.2,
+    "protein": 61.0
+   },
+   "2025-03-21": {
+    "calories": 1069.0,
+    "carbs": 121.5,
+    "fat": 39.3,
+    "protein": 62.4
+   },
+   "2025-03-22": {
+    "calories": 1087.0,
+    "carbs": 75.8,
+    "fat": 39.7,
+    "protein": 79.7
+   },
+   "2025-03-23": {
+    "calories": 814.0,
+    "carbs": 78.4,
+    "fat": 39.6,
+    "protein": 45.3
+   }
+  },
+  "granularity": "meal",
+  "rows": [
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 113.0,
+    "calories_tol": 0.01,
+    "carbs": 0.4,
+    "created_hours": [
+     5,
+     10
+    ],
+    "fat": 9.3,
+    "fiber": 0.0,
+    "food_name": "Breakfast total",
+    "granularity": "meal",
+    "log_date": "2025-03-20",
+    "meal": "breakfast",
+    "protein": 7.0,
+    "servings": 1,
+    "sodium": 174.0,
+    "source": "cronometer",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 0.1
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 248.0,
+    "calories_tol": 0.01,
+    "carbs": 0.0,
+    "created_hours": [
+     11,
+     14
+    ],
+    "fat": 5.4,
+    "fiber": 0.0,
+    "food_name": "Lunch total",
+    "granularity": "meal",
+    "log_date": "2025-03-20",
+    "meal": "lunch",
+    "protein": 46.5,
+    "servings": 1,
+    "sodium": 111.0,
+    "source": "cronometer",
+    "source_meal": "Lunch",
+    "source_meal_optional": true,
+    "sugar": 0.0
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 321.0,
+    "calories_tol": 0.01,
+    "carbs": 72.0,
+    "created_hours": [
+     17,
+     21
+    ],
+    "fat": 2.2,
+    "fiber": 6.6,
+    "food_name": "Dinner total",
+    "granularity": "meal",
+    "log_date": "2025-03-20",
+    "meal": "dinner",
+    "protein": 6.3,
+    "servings": 1,
+    "sodium": 11.0,
+    "source": "cronometer",
+    "source_meal": "Dinner",
+    "source_meal_optional": true,
+    "sugar": 15.1
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 52.0,
+    "calories_tol": 0.01,
+    "carbs": 12.0,
+    "created_hours": [
+     0,
+     23
+    ],
+    "fat": 0.3,
+    "fiber": 3.6,
+    "food_name": "Snacks total",
+    "granularity": "meal",
+    "log_date": "2025-03-20",
+    "meal": "snacks",
+    "protein": 1.2,
+    "servings": 1,
+    "sodium": 88.0,
+    "source": "cronometer",
+    "source_meal": "Snacks",
+    "source_meal_optional": true,
+    "sugar": 6.1
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 105.0,
+    "calories_tol": 0.01,
+    "carbs": 27.0,
+    "created_hours": [
+     5,
+     10
+    ],
+    "fat": 0.4,
+    "fiber": 3.1,
+    "food_name": "Breakfast total",
+    "granularity": "meal",
+    "log_date": "2025-03-21",
+    "meal": "breakfast",
+    "protein": 1.3,
+    "servings": 1,
+    "sodium": 1.0,
+    "source": "cronometer",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 14.4
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 731.0,
+    "calories_tol": 0.01,
+    "carbs": 54.0,
+    "created_hours": [
+     11,
+     14
+    ],
+    "fat": 38.0,
+    "fiber": 8.0,
+    "food_name": "Lunch total",
+    "granularity": "meal",
+    "log_date": "2025-03-21",
+    "meal": "lunch",
+    "protein": 43.0,
+    "servings": 1,
+    "sodium": 94.0,
+    "source": "cronometer",
+    "source_meal": "Lunch",
+    "source_meal_optional": true,
+    "sugar": 1.0
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 63.0,
+    "calories": 233.0,
+    "calories_tol": 0.01,
+    "carbs": 40.5,
+    "created_hours": [
+     17,
+     21
+    ],
+    "fat": 0.9,
+    "fiber": 15.6,
+    "food_name": "Dinner total",
+    "granularity": "meal",
+    "log_date": "2025-03-21",
+    "meal": "dinner",
+    "protein": 18.1,
+    "servings": 1,
+    "sodium": 484.0,
+    "source": "cronometer",
+    "source_meal": "Dinner",
+    "source_meal_optional": true,
+    "sugar": 3.6
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 312.0,
+    "calories_tol": 0.01,
+    "carbs": 0.0,
+    "created_hours": [
+     5,
+     10
+    ],
+    "fat": 19.5,
+    "fiber": 0.0,
+    "food_name": "Breakfast total",
+    "granularity": "meal",
+    "log_date": "2025-03-22",
+    "meal": "breakfast",
+    "protein": 33.0,
+    "servings": 1,
+    "sodium": 89.0,
+    "source": "cronometer",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 0.0
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 100.0,
+    "calories_tol": 0.01,
+    "carbs": 6.0,
+    "created_hours": [
+     11,
+     14
+    ],
+    "fat": 0.7,
+    "fiber": 0.0,
+    "food_name": "Lunch total",
+    "granularity": "meal",
+    "log_date": "2025-03-22",
+    "meal": "lunch",
+    "protein": 17.0,
+    "servings": 1,
+    "sodium": 60.0,
+    "source": "cronometer",
+    "source_meal": "Lunch",
+    "source_meal_optional": true,
+    "sugar": 6.0
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 219.0,
+    "calories_tol": 0.01,
+    "carbs": 6.0,
+    "created_hours": [
+     17,
+     21
+    ],
+    "fat": 14.2,
+    "fiber": 0.0,
+    "food_name": "Dinner total",
+    "granularity": "meal",
+    "log_date": "2025-03-22",
+    "meal": "dinner",
+    "protein": 17.0,
+    "servings": 1,
+    "sodium": 60.0,
+    "source": "cronometer",
+    "source_meal": "Dinner",
+    "source_meal_optional": true,
+    "sugar": 6.0
+   },
+   {
+    "alcohol_drinks": 1.0,
+    "caffeine": 0.0,
+    "calories": 456.0,
+    "calories_tol": 0.01,
+    "carbs": 63.8,
+    "created_hours": [
+     0,
+     23
+    ],
+    "fat": 5.3,
+    "fiber": 10.4,
+    "food_name": "Snacks total",
+    "granularity": "meal",
+    "log_date": "2025-03-22",
+    "meal": "snacks",
+    "protein": 12.7,
+    "servings": 1,
+    "sodium": 41.0,
+    "source": "cronometer",
+    "source_meal": "Snacks",
+    "source_meal_optional": true,
+    "sugar": 3.4
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 126.0,
+    "calories": 170.0,
+    "calories_tol": 0.01,
+    "carbs": 7.1,
+    "created_hours": [
+     5,
+     10
+    ],
+    "fat": 14.4,
+    "fiber": 3.5,
+    "food_name": "Breakfast total",
+    "granularity": "meal",
+    "log_date": "2025-03-23",
+    "meal": "breakfast",
+    "protein": 6.2,
+    "servings": 1,
+    "sodium": 8.0,
+    "source": "cronometer",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 1.2
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 63.0,
+    "calories": 3.0,
+    "calories_tol": 0.01,
+    "carbs": 0.5,
+    "created_hours": [
+     11,
+     14
+    ],
+    "fat": 0.1,
+    "fiber": 0.0,
+    "food_name": "Lunch total",
+    "granularity": "meal",
+    "log_date": "2025-03-23",
+    "meal": "lunch",
+    "protein": 0.1,
+    "servings": 1,
+    "sodium": 4.0,
+    "source": "cronometer",
+    "source_meal": "Lunch",
+    "source_meal_optional": true,
+    "sugar": 0.0
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 268.0,
+    "calories_tol": 0.01,
+    "carbs": 30.1,
+    "created_hours": [
+     17,
+     21
+    ],
+    "fat": 14.8,
+    "fiber": 10.7,
+    "food_name": "Dinner total",
+    "granularity": "meal",
+    "log_date": "2025-03-23",
+    "meal": "dinner",
+    "protein": 8.4,
+    "servings": 1,
+    "sodium": 176.0,
+    "source": "cronometer",
+    "source_meal": "Dinner",
+    "source_meal_optional": true,
+    "sugar": 13.4
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 373.0,
+    "calories_tol": 0.01,
+    "carbs": 40.7,
+    "created_hours": [
+     0,
+     23
+    ],
+    "fat": 10.3,
+    "fiber": 15.6,
+    "food_name": "Snacks total",
+    "granularity": "meal",
+    "log_date": "2025-03-23",
+    "meal": "snacks",
+    "protein": 30.6,
+    "servings": 1,
+    "sodium": 622.0,
+    "source": "cronometer",
+    "source_meal": "Snacks",
+    "source_meal_optional": true,
+    "sugar": 4.0
+   }
+  ],
+  "skipped": {
+   "total_row": 4
+  }
+ },
+ "provenance": {
+  "columns_from": "NUT \u00a71 (milldr/crono, johnzastrow/garminview, averagejoematt/life-platform)",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "cronometer",
+ "verified_against_real_export": false
+}

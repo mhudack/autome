@@ -1,0 +1,77 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "refchange.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 400,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 403,
+  "sites": [
+   {
+    "call": "CC",
+    "chrom": "chr1",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs6025",
+    "in": "1:169519049",
+    "label": "F5 Leiden",
+    "pos": 169549811
+   },
+   {
+    "call": "CC",
+    "chrom": "chr7",
+    "expect": {
+     "alt": "C",
+     "genotype": "1/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "homozygous_alt"
+    },
+    "id": "rs776746",
+    "in": "7:99270539",
+    "label": "CYP3A5*3",
+    "pos": 99672916
+   },
+   {
+    "call": "AG",
+    "chrom": "chr22",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs16947",
+    "in": "22:42523943",
+    "label": "CYP2D6*2",
+    "pos": 42127941
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "e7fd688afa925cc08a628fa9ec860faf36d67fda6880ef990c4feb5457bd7b76",
+   "kind": "array",
+   "vendor": "23andme"
+  }
+ },
+ "provenance": {
+  "description": "GRCh37\u2192GRCh38 reference changes, oriented on the GRCh38 base",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 523
+ }
+}

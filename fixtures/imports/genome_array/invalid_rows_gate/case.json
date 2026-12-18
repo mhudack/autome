@@ -1,0 +1,17 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "error": "MalformedInput",
+  "outcome": "error"
+ },
+ "filename": "invalid.txt",
+ "input": "input.txt",
+ "provenance": {
+  "description": "12 unparseable rows in 412 (> 1%)",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 518
+ }
+}

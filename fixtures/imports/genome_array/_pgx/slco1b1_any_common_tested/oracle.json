@@ -1,0 +1,17 @@
+{
+ "about": "the same chip, ancestry not confident: every allele >= 1% anywhere is tested",
+ "genes": {
+  "SLCO1B1": {
+   "coverage_note": "Rare variants not tested on this chip",
+   "diplotype": "*1/*1 | *1/*37",
+   "phenotype": "Normal Function",
+   "status": "ambiguous",
+   "variants_detected": []
+  }
+ },
+ "recommendations": {
+  "simvastatin": {
+   "coverage_note": "Rare variants not tested on this chip"
+  }
+ }
+}

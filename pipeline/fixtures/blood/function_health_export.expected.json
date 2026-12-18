@@ -1,0 +1,389 @@
+{
+  "fixture": "function_health_export.pdf",
+  "lab_name": "Function Health",
+  "test_date": "2025-08-12",
+  "lab_no": null,
+  "biomarkers": [
+    {
+      "name": "LDL Cholesterol",
+      "value": 142.0,
+      "value_text": "142",
+      "unit": "mg/dL",
+      "range_low": null,
+      "range_high": 100,
+      "range_text": "<100",
+      "flag": "H"
+    },
+    {
+      "name": "Apolipoprotein B (ApoB)",
+      "value": 104.0,
+      "value_text": "104",
+      "unit": "mg/dL",
+      "range_low": null,
+      "range_high": 90,
+      "range_text": "<90",
+      "flag": "H"
+    },
+    {
+      "name": "Lipoprotein (a)",
+      "value": 88.0,
+      "value_text": "88",
+      "unit": "nmol/L",
+      "range_low": null,
+      "range_high": 75,
+      "range_text": "<75",
+      "flag": "H"
+    },
+    {
+      "name": "Total Cholesterol",
+      "value": 221.0,
+      "value_text": "221",
+      "unit": "mg/dL",
+      "range_low": null,
+      "range_high": 200,
+      "range_text": "<200",
+      "flag": "H"
+    },
+    {
+      "name": "Hemoglobin A1c",
+      "value": 5.7,
+      "value_text": "5.7",
+      "unit": "%",
+      "range_low": null,
+      "range_high": 5.7,
+      "range_text": "<5.7",
+      "flag": "H"
+    },
+    {
+      "name": "Uric Acid",
+      "value": 7.4,
+      "value_text": "7.4",
+      "unit": "mg/dL",
+      "range_low": 4.0,
+      "range_high": 7.0,
+      "range_text": "4.0-7.0",
+      "flag": "H"
+    },
+    {
+      "name": "Vitamin D",
+      "value": 27.0,
+      "value_text": "27",
+      "unit": "ng/mL",
+      "range_low": 30,
+      "range_high": 100,
+      "range_text": "30-100",
+      "flag": "L"
+    },
+    {
+      "name": "Omega-3 Total",
+      "value": 3.9,
+      "value_text": "3.9",
+      "unit": "% by wt",
+      "range_low": 5.5,
+      "range_high": null,
+      "range_text": "\u2265 5.5",
+      "flag": "L"
+    },
+    {
+      "name": "HDL Cholesterol",
+      "value": 52.0,
+      "value_text": "52",
+      "unit": "mg/dL",
+      "range_low": 40,
+      "range_high": null,
+      "range_text": "\u2265 40",
+      "flag": null
+    },
+    {
+      "name": "Triglycerides",
+      "value": 96.0,
+      "value_text": "96",
+      "unit": "mg/dL",
+      "range_low": null,
+      "range_high": 150,
+      "range_text": "<150",
+      "flag": null
+    },
+    {
+      "name": "Non-HDL Cholesterol",
+      "value": 169.0,
+      "value_text": "169",
+      "unit": "mg/dL",
+      "range_low": null,
+      "range_high": 190,
+      "range_text": "<190",
+      "flag": null
+    },
+    {
+      "name": "hs-CRP",
+      "value": 0.6,
+      "value_text": "0.6",
+      "unit": "mg/L",
+      "range_low": null,
+      "range_high": 1.0,
+      "range_text": "<1.0",
+      "flag": null
+    },
+    {
+      "name": "Homocysteine",
+      "value": 9.1,
+      "value_text": "9.1",
+      "unit": "\u00b5mol/L",
+      "range_low": null,
+      "range_high": 11.4,
+      "range_text": "<11.4",
+      "flag": null
+    },
+    {
+      "name": "Glucose",
+      "value": 89.0,
+      "value_text": "89",
+      "unit": "mg/dL",
+      "range_low": 65,
+      "range_high": 99,
+      "range_text": "65-99",
+      "flag": null
+    },
+    {
+      "name": "Insulin",
+      "value": 5.4,
+      "value_text": "5.4",
+      "unit": "\u00b5IU/mL",
+      "range_low": null,
+      "range_high": 18.4,
+      "range_text": "\u2264 18.4",
+      "flag": null
+    },
+    {
+      "name": "Creatinine",
+      "value": 0.98,
+      "value_text": "0.98",
+      "unit": "mg/dL",
+      "range_low": 0.6,
+      "range_high": 1.29,
+      "range_text": "0.60-1.29",
+      "flag": null
+    },
+    {
+      "name": "eGFR",
+      "value": 98.0,
+      "value_text": "98",
+      "unit": "mL/min/1.73m2",
+      "range_low": 60,
+      "range_high": null,
+      "range_text": "\u2265 60",
+      "flag": null
+    },
+    {
+      "name": "BUN",
+      "value": 15.0,
+      "value_text": "15",
+      "unit": "mg/dL",
+      "range_low": 7,
+      "range_high": 25,
+      "range_text": "7-25",
+      "flag": null
+    },
+    {
+      "name": "ALT",
+      "value": 22.0,
+      "value_text": "22",
+      "unit": "U/L",
+      "range_low": 9,
+      "range_high": 46,
+      "range_text": "9-46",
+      "flag": null
+    },
+    {
+      "name": "AST",
+      "value": 19.0,
+      "value_text": "19",
+      "unit": "U/L",
+      "range_low": 10,
+      "range_high": 40,
+      "range_text": "10-40",
+      "flag": null
+    },
+    {
+      "name": "GGT",
+      "value": 18.0,
+      "value_text": "18",
+      "unit": "U/L",
+      "range_low": 3,
+      "range_high": 70,
+      "range_text": "3-70",
+      "flag": null
+    },
+    {
+      "name": "Albumin",
+      "value": 4.6,
+      "value_text": "4.6",
+      "unit": "g/dL",
+      "range_low": 3.6,
+      "range_high": 5.1,
+      "range_text": "3.6-5.1",
+      "flag": null
+    },
+    {
+      "name": "TSH",
+      "value": 1.62,
+      "value_text": "1.62",
+      "unit": "mIU/L",
+      "range_low": 0.4,
+      "range_high": 4.5,
+      "range_text": "0.40-4.50",
+      "flag": null
+    },
+    {
+      "name": "Free T4",
+      "value": 1.2,
+      "value_text": "1.2",
+      "unit": "ng/dL",
+      "range_low": 0.8,
+      "range_high": 1.8,
+      "range_text": "0.8-1.8",
+      "flag": null
+    },
+    {
+      "name": "Free T3",
+      "value": 3.2,
+      "value_text": "3.2",
+      "unit": "pg/mL",
+      "range_low": 2.3,
+      "range_high": 4.2,
+      "range_text": "2.3-4.2",
+      "flag": null
+    },
+    {
+      "name": "TPO Antibodies",
+      "value": 1.0,
+      "value_text": "<1",
+      "unit": "IU/mL",
+      "range_low": null,
+      "range_high": 9,
+      "range_text": "<9",
+      "flag": null
+    },
+    {
+      "name": "Testosterone, Total",
+      "value": 612.0,
+      "value_text": "612",
+      "unit": "ng/dL",
+      "range_low": 250,
+      "range_high": 827,
+      "range_text": "250-827",
+      "flag": null
+    },
+    {
+      "name": "SHBG",
+      "value": 38.0,
+      "value_text": "38",
+      "unit": "nmol/L",
+      "range_low": 10,
+      "range_high": 50,
+      "range_text": "10-50",
+      "flag": null
+    },
+    {
+      "name": "Cortisol",
+      "value": 14.2,
+      "value_text": "14.2",
+      "unit": "mcg/dL",
+      "range_low": 4.0,
+      "range_high": 22.0,
+      "range_text": "4.0-22.0",
+      "flag": null
+    },
+    {
+      "name": "Hemoglobin",
+      "value": 15.0,
+      "value_text": "15.0",
+      "unit": "g/dL",
+      "range_low": 13.2,
+      "range_high": 17.1,
+      "range_text": "13.2-17.1",
+      "flag": null
+    },
+    {
+      "name": "White Blood Cell Count",
+      "value": 5.6,
+      "value_text": "5.6",
+      "unit": "Thousand/\u00b5L",
+      "range_low": 3.8,
+      "range_high": 10.8,
+      "range_text": "3.8-10.8",
+      "flag": null
+    },
+    {
+      "name": "Platelet Count",
+      "value": 231.0,
+      "value_text": "231",
+      "unit": "Thousand/\u00b5L",
+      "range_low": 140,
+      "range_high": 400,
+      "range_text": "140-400",
+      "flag": null
+    },
+    {
+      "name": "Ferritin",
+      "value": 118.0,
+      "value_text": "118",
+      "unit": "ng/mL",
+      "range_low": 38,
+      "range_high": 380,
+      "range_text": "38-380",
+      "flag": null
+    },
+    {
+      "name": "Lead (Venous)",
+      "value": 1.0,
+      "value_text": "<1.0",
+      "unit": "mcg/dL",
+      "range_low": null,
+      "range_high": 3.5,
+      "range_text": "<3.5",
+      "flag": null
+    },
+    {
+      "name": "Mercury, Blood",
+      "value": 2.1,
+      "value_text": "2.1",
+      "unit": "mcg/L",
+      "range_low": null,
+      "range_high": 10,
+      "range_text": "\u2264 10",
+      "flag": null
+    },
+    {
+      "name": "ABO Group",
+      "value": null,
+      "value_text": "A",
+      "unit": null,
+      "range_low": null,
+      "range_high": null,
+      "range_text": null,
+      "flag": null
+    },
+    {
+      "name": "Rh Type",
+      "value": null,
+      "value_text": "Positive",
+      "unit": null,
+      "range_low": null,
+      "range_high": null,
+      "range_text": null,
+      "flag": null
+    },
+    {
+      "name": "Lipoprotein Fractionation, LDL Pattern",
+      "value": null,
+      "value_text": "A",
+      "unit": null,
+      "range_low": null,
+      "range_high": null,
+      "range_text": null,
+      "flag": null
+    }
+  ],
+  "notes": "Processing lab is Quest Diagnostics. Status words map Above Range -> H, Below Range -> L. Ranges use the Unicode \u2265 and \u2264 signs and units use the micro sign \u00b5."
+}

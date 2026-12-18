@@ -1,0 +1,5 @@
+{
+ "code": "unsupported_format",
+ "error": "UnsupportedFormat",
+ "message": "This isn't a 23andMe or AncestryDNA raw-data file."
+}

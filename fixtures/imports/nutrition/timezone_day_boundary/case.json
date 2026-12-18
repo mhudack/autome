@@ -1,0 +1,148 @@
+{
+ "detect": {
+  "contains": [
+   "cronometer"
+  ]
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "servings.csv",
+ "input": "input.csv",
+ "note": "A New York diary across the Mar 9 DST change: diary dates as written (a 1:30 am snack stays on Mar 9, an 11:45 pm dinner on Mar 9 though it is Mar 10 in UTC); created_at is the wall time through wall_time_to_utc.",
+ "oracle": {
+  "complete": true,
+  "days": {
+   "2025-03-08": {
+    "calories": 164.0,
+    "carbs": 6.1,
+    "fat": 14.2,
+    "protein": 6.0
+   },
+   "2025-03-09": {
+    "calories": 827.0,
+    "carbs": 88.2,
+    "fat": 33.3,
+    "protein": 45.1
+   }
+  },
+  "granularity": "entry",
+  "rows": [
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 164.0,
+    "calories_tol": 0.01,
+    "carbs": 6.1,
+    "created_at_utc": "2025-03-09T04:30:00",
+    "fat": 14.2,
+    "fiber": 3.5,
+    "food_name": "SYNTHETIC FIXTURE Almonds",
+    "granularity": "entry",
+    "log_date": "2025-03-08",
+    "meal": "snacks",
+    "protein": 6.0,
+    "servings": 1,
+    "sodium": 0.0,
+    "source": "cronometer",
+    "source_meal": "Snacks",
+    "source_meal_optional": true,
+    "sugar": 1.2
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 95.0,
+    "calories_tol": 0.01,
+    "carbs": 25.0,
+    "created_at_utc": "2025-03-09T05:30:00",
+    "fat": 0.3,
+    "fiber": 4.4,
+    "food_name": "Apple",
+    "granularity": "entry",
+    "log_date": "2025-03-09",
+    "meal": "snacks",
+    "protein": 0.5,
+    "servings": 1,
+    "sodium": 2.0,
+    "source": "cronometer",
+    "source_meal": "Snacks",
+    "source_meal_optional": true,
+    "sugar": 18.9
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 16.0,
+    "calories": 120.0,
+    "calories_tol": 0.01,
+    "carbs": 9.2,
+    "created_at_utc": "2025-03-09T06:30:00",
+    "fat": 8.5,
+    "fiber": 2.2,
+    "food_name": "Dark chocolate",
+    "granularity": "entry",
+    "log_date": "2025-03-09",
+    "meal": "snacks",
+    "protein": 1.6,
+    "servings": 1,
+    "sodium": 4.0,
+    "source": "cronometer",
+    "source_meal": "Snacks",
+    "source_meal_optional": true,
+    "sugar": 4.8
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 300.0,
+    "calories_tol": 0.01,
+    "carbs": 54.0,
+    "created_at_utc": "2025-03-09T07:30:00",
+    "fat": 5.0,
+    "fiber": 8.0,
+    "food_name": "Rolled oats",
+    "granularity": "entry",
+    "log_date": "2025-03-09",
+    "meal": "breakfast",
+    "protein": 10.0,
+    "servings": 1,
+    "sodium": 5.0,
+    "source": "cronometer",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 1.0
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 312.0,
+    "calories_tol": 0.01,
+    "carbs": 0.0,
+    "created_at_utc": "2025-03-10T03:45:00",
+    "fat": 19.5,
+    "fiber": 0.0,
+    "food_name": "Salmon fillet",
+    "granularity": "entry",
+    "log_date": "2025-03-09",
+    "meal": "dinner",
+    "protein": 33.0,
+    "servings": 1,
+    "sodium": 89.0,
+    "source": "cronometer",
+    "source_meal": "Dinner",
+    "source_meal_optional": true,
+    "sugar": 0.0
+   }
+  ],
+  "skipped": {}
+ },
+ "provenance": {
+  "columns_from": "NUT \u00a71 (milldr/crono, johnzastrow/garminview, averagejoematt/life-platform)",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "tz": "America/New_York",
+ "vendor": "cronometer",
+ "verified_against_real_export": false
+}

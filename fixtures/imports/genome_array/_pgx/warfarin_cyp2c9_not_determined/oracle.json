@@ -1,0 +1,29 @@
+{
+ "about": "CYP2C9 *1/*1 with *8, *11 (>= 1% somewhere) untested; VKORC1 called",
+ "genes": {
+  "CYP2C9": {
+   "coverage_note": null,
+   "diplotype": null,
+   "phenotype": null,
+   "status": "not_determined",
+   "variants_detected": []
+  },
+  "VKORC1": {
+   "coverage_note": null,
+   "diplotype": "rs9923231 reference (C)/rs9923231 variant (T)",
+   "phenotype": "",
+   "status": "called",
+   "variants_detected": [
+    {
+     "genotype": "0/1",
+     "rsid": "rs9923231"
+    }
+   ]
+  }
+ },
+ "recommendations": {
+  "acenocoumarol": {
+   "coverage_note": null
+  }
+ }
+}

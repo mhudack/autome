@@ -1,0 +1,78 @@
+{
+ "detect": {
+  "contains": [
+   "cronometer"
+  ]
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "servings.csv",
+ "input": "input.csv",
+ "note": "A recipe and a custom food: one row each, totals as given, no expansion; '1.5 servings' is never multiplied in (servings = 1).",
+ "oracle": {
+  "complete": true,
+  "days": {
+   "2025-03-12": {
+    "calories": 1230.0,
+    "carbs": 115.0,
+    "fat": 38.5,
+    "protein": 95.0
+   }
+  },
+  "granularity": "entry",
+  "rows": [
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 642.0,
+    "calories_tol": 0.01,
+    "carbs": 54.0,
+    "created_at_utc": "2025-03-12T19:05:00",
+    "fat": 21.0,
+    "fiber": 18.0,
+    "food_name": "SYNTHETIC FIXTURE Turkey chili (recipe)",
+    "granularity": "entry",
+    "log_date": "2025-03-12",
+    "meal": "dinner",
+    "protein": 51.0,
+    "servings": 1,
+    "sodium": 1340.0,
+    "source": "cronometer",
+    "source_meal": "Dinner",
+    "source_meal_optional": true,
+    "sugar": 9.0
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 588.0,
+    "calories_tol": 0.01,
+    "carbs": 61.0,
+    "created_at_utc": "2025-03-12T12:40:00",
+    "fat": 17.5,
+    "fiber": 11.0,
+    "food_name": "My protein bowl (custom food)",
+    "granularity": "entry",
+    "log_date": "2025-03-12",
+    "meal": "lunch",
+    "protein": 44.0,
+    "servings": 1,
+    "sodium": 720.0,
+    "source": "cronometer",
+    "source_meal": "Lunch",
+    "source_meal_optional": true,
+    "sugar": 6.0
+   }
+  ],
+  "skipped": {}
+ },
+ "provenance": {
+  "columns_from": "NUT \u00a71 (milldr/crono, johnzastrow/garminview, averagejoematt/life-platform)",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "cronometer",
+ "verified_against_real_export": false
+}

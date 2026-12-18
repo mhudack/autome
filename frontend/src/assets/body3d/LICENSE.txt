@@ -1,0 +1,20 @@
+Human Body 3D Mesh & Anatomical Écorché Map Assets
+==================================================
+
+The base 3D human body mesh and body-fat / muscularity morph targets
+(`body-mesh.bin` v2) are derived from the official MakeHuman bundled assets
+(`base.obj`, `default_weights.mhw`, and `macrodetails/universal-*-young-*`
+weight & muscle `.target` files) from:
+  https://github.com/makehumancommunity/makehuman
+
+License: CC0 1.0 Universal (Public Domain Dedication)
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+Per MakeHuman's LICENSE.md (Sections C & D) and the embedded CC0 headers in
+each `.target` file, all bundled MakeHuman graphical assets (base mesh,
+targets, skeleton weights) and outputs derived from them are explicitly
+released under CC0 1.0 Universal.
+
+The anatomical écorché muscle/tendon/striation UV maps (`muscle-map-male.png`,
+`muscle-map-female.png`) and tangent-space normal maps (`normal-map-male.png`,
+`normal-map-female.png`) were generated originally for Autome.

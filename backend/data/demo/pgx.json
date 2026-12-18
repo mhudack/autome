@@ -1,0 +1,170 @@
+{
+ "generator": "scripts/gen_demo_fixtures.py",
+ "genes": [
+  {
+   "activity_score": null,
+   "diplotype": "*1/*1",
+   "gene": "CYP2C19",
+   "guidance": [
+    {
+     "drugs": "Clopidogrel",
+     "source": "CPIC",
+     "text": "Prescribe the standard dose."
+    },
+    {
+     "drugs": "Omeprazole, lansoprazole, pantoprazole",
+     "source": "CPIC",
+     "text": "Prescribe the standard starting daily dose; for H. pylori or erosive esophagitis, consider increasing it by 50–100%."
+    },
+    {
+     "drugs": "Citalopram, escitalopram",
+     "source": "CPIC",
+     "text": "Prescribe the standard starting dose."
+    }
+   ],
+   "phenotype": "Normal metabolizer"
+  },
+  {
+   "activity_score": 1.0,
+   "diplotype": "*1/*3",
+   "gene": "CYP2C9",
+   "guidance": [
+    {
+     "drugs": "Celecoxib, ibuprofen, flurbiprofen",
+     "source": "CPIC",
+     "text": "Prescribe the lowest recommended starting dose and titrate with caution."
+    }
+   ],
+   "phenotype": "Intermediate metabolizer"
+  },
+  {
+   "activity_score": 2.0,
+   "diplotype": "*1/*2",
+   "gene": "CYP2D6",
+   "guidance": [
+    {
+     "drugs": "Codeine, tramadol",
+     "source": "CPIC",
+     "text": "Prescribe the standard dose."
+    }
+   ],
+   "phenotype": "Normal metabolizer"
+  },
+  {
+   "activity_score": null,
+   "diplotype": "*3/*3",
+   "gene": "CYP3A5",
+   "guidance": [
+    {
+     "drugs": "Tacrolimus",
+     "source": "CPIC",
+     "text": "Prescribe the standard starting dose, with drug monitoring."
+    }
+   ],
+   "phenotype": "Poor metabolizer"
+  },
+  {
+   "activity_score": null,
+   "diplotype": "*1/*15",
+   "gene": "SLCO1B1",
+   "guidance": [],
+   "phenotype": "Decreased function"
+  },
+  {
+   "activity_score": null,
+   "diplotype": "rs2231142 G/G",
+   "gene": "ABCG2",
+   "guidance": [],
+   "phenotype": "Normal function"
+  },
+  {
+   "activity_score": null,
+   "diplotype": "*1/*1",
+   "gene": "TPMT",
+   "guidance": [
+    {
+     "drugs": "Azathioprine, mercaptopurine",
+     "source": "CPIC",
+     "text": "No TPMT-based change."
+    }
+   ],
+   "phenotype": "Normal metabolizer"
+  },
+  {
+   "activity_score": 2.0,
+   "diplotype": "Reference/Reference",
+   "gene": "DPYD",
+   "guidance": [
+    {
+     "drugs": "Fluorouracil, capecitabine",
+     "source": "CPIC",
+     "text": "Prescribe the standard dose."
+    }
+   ],
+   "phenotype": "Normal metabolizer"
+  }
+ ],
+ "marker": "SYNTHETIC DEMO FIXTURE",
+ "seed": 30,
+ "source": "Synthetic genome",
+ "statins": [
+  {
+   "drugs": "Simvastatin",
+   "genes": [
+    "SLCO1B1"
+   ],
+   "source": "CPIC",
+   "text": "Prescribe an alternative statin; if simvastatin is used, under 20 mg a day."
+  },
+  {
+   "drugs": "Atorvastatin",
+   "genes": [
+    "SLCO1B1"
+   ],
+   "source": "CPIC",
+   "text": "Prescribe 40 mg a day or less as a starting dose; myopathy risk may rise at 40 mg."
+  },
+  {
+   "drugs": "Lovastatin",
+   "genes": [
+    "SLCO1B1"
+   ],
+   "source": "CPIC",
+   "text": "Prescribe an alternative statin; if lovastatin is used, 20 mg a day or less."
+  },
+  {
+   "drugs": "Pitavastatin",
+   "genes": [
+    "SLCO1B1"
+   ],
+   "source": "CPIC",
+   "text": "Prescribe 2 mg a day or less as a starting dose; if more is needed, consider an alternative statin or combination therapy."
+  },
+  {
+   "drugs": "Pravastatin",
+   "genes": [
+    "SLCO1B1"
+   ],
+   "source": "CPIC",
+   "text": "Prescribe the usual starting dose; myopathy risk may rise above 40 mg a day."
+  },
+  {
+   "drugs": "Rosuvastatin",
+   "genes": [
+    "SLCO1B1",
+    "ABCG2"
+   ],
+   "source": "CPIC",
+   "text": "Prescribe the usual starting dose; myopathy risk may rise above 20 mg a day."
+  },
+  {
+   "drugs": "Fluvastatin",
+   "genes": [
+    "CYP2C9",
+    "SLCO1B1"
+   ],
+   "source": "CPIC",
+   "text": "Prescribe 20 mg a day or less as a starting dose; if more is needed, consider an alternative statin or combination therapy."
+  }
+ ]
+}

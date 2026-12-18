@@ -1,0 +1,115 @@
+{
+ "marker": "SYNTHETIC DEMO FIXTURE",
+ "model": "claude-opus-5-5",
+ "model_name": "Claude Opus 5.5",
+ "written": "Written on Oct 11, 2026 from the demo fixture JSON alone. No Autome tool or real person's data was used. Every figure is checked against the fixtures by test_demo_fixtures.py. Prompt: answers_prompt.md.",
+ "answers": [
+  {
+   "slug": "hrv-alcohol",
+   "question": "How has my HRV changed since I cut back on alcohol?",
+   "sources": ["Sleep ring", "Food log", "Journal", "Workout log"],
+   "answer": "You started \"Weeknights off\" on {{day:-185}}, according to your journal. Comparing the 179 days before it with the 186 days since:\n\n- Drinks: 7.2 a week before, 2.0 since\n- Nightly HRV: 36.5 ms on average before, 44.6 ms since\n- Resting heart rate: 60.3 bpm before, 58.1 since\n- Sleep score: 70.7 before, 75.4 since\n\nNight by night in the 179 days before {{day:-185}}, nights with no drinks averaged 39.9 ms of HRV (79 nights) and nights with two or more averaged 31.8 ms (65 nights).\n\nThe months since {{day:-185}} also include your half-marathon training (race on {{day:-40}}), so the before-and-since comparison mixes the two changes. Comparing nights within the months before the change keeps most of the training out of it.",
+   "facts": [
+    {"text": "179", "source": "daily", "agg": "count", "from": -364, "to": -186},
+    {"text": "186", "source": "daily", "agg": "count", "from": -185, "to": 0},
+    {"text": "7.2", "source": "daily", "field": "alcohol_drinks", "agg": "per_week", "from": -364, "to": -186},
+    {"text": "2.0", "source": "daily", "field": "alcohol_drinks", "agg": "per_week", "from": -185, "to": 0},
+    {"text": "36.5", "source": "daily", "field": "hrv_ms", "agg": "mean", "from": -364, "to": -186},
+    {"text": "44.6", "source": "daily", "field": "hrv_ms", "agg": "mean", "from": -185, "to": 0},
+    {"text": "60.3", "source": "daily", "field": "resting_hr", "agg": "mean", "from": -364, "to": -186},
+    {"text": "58.1", "source": "daily", "field": "resting_hr", "agg": "mean", "from": -185, "to": 0},
+    {"text": "70.7", "source": "daily", "field": "sleep_score", "agg": "mean", "from": -364, "to": -186},
+    {"text": "75.4", "source": "daily", "field": "sleep_score", "agg": "mean", "from": -185, "to": 0},
+    {"text": "39.9", "source": "daily", "field": "hrv_ms", "agg": "mean", "from": -364, "to": -186, "where": ["alcohol_drinks", "==", 0]},
+    {"text": "79", "source": "daily", "agg": "count", "from": -364, "to": -186, "where": ["alcohol_drinks", "==", 0]},
+    {"text": "31.8", "source": "daily", "field": "hrv_ms", "agg": "mean", "from": -364, "to": -186, "where": ["alcohol_drinks", ">=", 2]},
+    {"text": "65", "source": "daily", "agg": "count", "from": -364, "to": -186, "where": ["alcohol_drinks", ">=", 2]}
+   ]
+  },
+  {
+   "slug": "statins-genes",
+   "question": "Do any of my genes change how I respond to statins?",
+   "sources": ["Genome"],
+   "answer": "Three of your results bear on statins, under CPIC's statin guideline:\n\n- **SLCO1B1 \\*1/\\*15, decreased function.** SLCO1B1 carries statins into the liver. With less of it, more of the drug stays in the blood, which mainly matters for muscle side effects. CPIC's guidance to prescribers: simvastatin, prescribe an alternative statin, or under 20 mg a day if simvastatin is used; lovastatin, an alternative statin, or 20 mg a day or less if it is used; atorvastatin, 40 mg a day or less as a starting dose, with myopathy risk that may rise at 40 mg; pitavastatin, 2 mg a day or less as a starting dose; pravastatin, the usual starting dose, with myopathy risk that may rise above 40 mg a day; rosuvastatin, the usual starting dose, with myopathy risk that may rise above 20 mg a day.\n- **CYP2C9 \\*1/\\*3, intermediate metabolizer** (activity score 1).\n- **ABCG2 rs2231142 G/G, normal function.** No change for rosuvastatin beyond the SLCO1B1 recommendation.\n\nWith your SLCO1B1 and CYP2C9 results together, CPIC's guidance for fluvastatin is 20 mg a day or less as a starting dose, and an alternative statin or combination therapy if more is needed.\n\nWhether a statin is ever right for you is a decision for a prescriber. If one is prescribed, these results bear on which statin and what dose.",
+   "facts": [
+    {"text": "1", "source": "pgx", "gene": "CYP2C9", "field": "activity_score"},
+    {"text": "20", "source": "pgx", "statin": "Simvastatin", "contains": "under 20 mg a day"},
+    {"text": "20", "source": "pgx", "statin": "Lovastatin", "contains": "20 mg a day or less"},
+    {"text": "40", "source": "pgx", "statin": "Atorvastatin", "contains": "40 mg a day or less as a starting dose"},
+    {"text": "40", "source": "pgx", "statin": "Atorvastatin", "contains": "myopathy risk may rise at 40 mg"},
+    {"text": "2", "source": "pgx", "statin": "Pitavastatin", "contains": "2 mg a day or less as a starting dose"},
+    {"text": "40", "source": "pgx", "statin": "Pravastatin", "contains": "myopathy risk may rise above 40 mg a day"},
+    {"text": "20", "source": "pgx", "statin": "Rosuvastatin", "contains": "myopathy risk may rise above 20 mg a day"},
+    {"text": "20", "source": "pgx", "statin": "Fluvastatin", "contains": "20 mg a day or less as a starting dose; if more is needed, consider an alternative statin or combination therapy"}
+   ]
+  },
+  {
+   "slug": "sleep-journal",
+   "question": "What was I writing about when my sleep got worse?",
+   "sources": ["Sleep ring", "Journal", "Food log", "Workout log"],
+   "answer": "The clearest drop in the year is the 20 days from {{day:-120}} to {{day:-101}}:\n\n- Sleep: 6h 16m a night on average, against 7h 04m the rest of the year\n- Sleep score: 67.2, against 73.5\n- Mood: 2.95 out of 5, against 3.75\n- Caffeine: 241 mg a day, against 212\n- Workouts: 7 in those 20 days, against about 10 in a typical 20 days\n\nTwo journal pages: \"Launch weeks\" ({{day:-118}}): a product launch three weeks out, working until midnight, coffee after lunch, skipping runs. \"Shipped\" ({{day:-98}}), three days after that stretch ended: the launch went out, and you slept 7h 22m the night before.",
+   "facts": [
+    {"text": "20", "source": "daily", "agg": "count", "from": -120, "to": -101},
+    {"text": "6h 16m", "source": "daily", "field": "sleep_hours", "agg": "mean", "format": "hm", "from": -120, "to": -101},
+    {"text": "7h 04m", "source": "daily", "field": "sleep_hours", "agg": "mean_outside", "format": "hm", "from": -120, "to": -101},
+    {"text": "67.2", "source": "daily", "field": "sleep_score", "agg": "mean", "from": -120, "to": -101},
+    {"text": "73.5", "source": "daily", "field": "sleep_score", "agg": "mean_outside", "from": -120, "to": -101},
+    {"text": "2.95", "source": "daily", "field": "mood", "agg": "mean", "from": -120, "to": -101},
+    {"text": "3.75", "source": "daily", "field": "mood", "agg": "mean_outside", "from": -120, "to": -101},
+    {"text": "241", "source": "daily", "field": "caffeine_mg", "agg": "mean", "from": -120, "to": -101},
+    {"text": "212", "source": "daily", "field": "caffeine_mg", "agg": "mean_outside", "from": -120, "to": -101},
+    {"text": "7", "source": "workouts", "agg": "count", "from": -120, "to": -101},
+    {"text": "10", "source": "workouts", "agg": "per_n_days_outside", "n": 20, "from": -120, "to": -101},
+    {"text": "7h 22m", "source": "journal", "day": -98, "contains": "7h 22m"}
+   ]
+  },
+  {
+   "slug": "doctor-visit",
+   "question": "What should I bring up at my doctor's visit?",
+   "sources": ["Lab reports", "Genome", "Journal"],
+   "answer": "Three things in your records to bring up:\n\n- **Cholesterol.** LDL cholesterol was 3.6 mmol/L on {{day:-340}}, 3.3 on {{day:-170}} and 3.1 on {{day:-14}}. Apolipoprotein B was 1.12, 1.01 and 0.97 g/L on the same dates.\n- **Your genome and statins.** SLCO1B1 \\*1/\\*15 (decreased function) and CYP2C9 \\*1/\\*3 (intermediate metabolizer) change CPIC's guidance to prescribers on which statin to use and at what dose. If a statin comes up, these are the results to share.\n- **Iron and vitamin D.** Your journal on {{day:-338}} says the doctor suggested iron and vitamin D. Since then ferritin went from 14 to 24 to 31 ug/L, hemoglobin from 116 to 125 to 134 g/L, and vitamin D from 37 to 74 to 68 nmol/L.\n\nWhat any of this means for you is for your doctor to judge.",
+   "facts": [
+    {"text": "3.6", "source": "labs", "report": 0, "canonical_id": "ldl_cholesterol", "field": "value"},
+    {"text": "3.3", "source": "labs", "report": 1, "canonical_id": "ldl_cholesterol", "field": "value"},
+    {"text": "3.1", "source": "labs", "report": 2, "canonical_id": "ldl_cholesterol", "field": "value"},
+    {"text": "1.12", "source": "labs", "report": 0, "canonical_id": "apolipoprotein_b", "field": "value"},
+    {"text": "1.01", "source": "labs", "report": 1, "canonical_id": "apolipoprotein_b", "field": "value"},
+    {"text": "0.97", "source": "labs", "report": 2, "canonical_id": "apolipoprotein_b", "field": "value"},
+    {"text": "14", "source": "labs", "report": 0, "canonical_id": "ferritin", "field": "value"},
+    {"text": "24", "source": "labs", "report": 1, "canonical_id": "ferritin", "field": "value"},
+    {"text": "31", "source": "labs", "report": 2, "canonical_id": "ferritin", "field": "value"},
+    {"text": "116", "source": "labs", "report": 0, "canonical_id": "haemoglobin", "field": "value"},
+    {"text": "125", "source": "labs", "report": 1, "canonical_id": "haemoglobin", "field": "value"},
+    {"text": "134", "source": "labs", "report": 2, "canonical_id": "haemoglobin", "field": "value"},
+    {"text": "37", "source": "labs", "report": 0, "canonical_id": "vitamin_d", "field": "value"},
+    {"text": "74", "source": "labs", "report": 1, "canonical_id": "vitamin_d", "field": "value"},
+    {"text": "68", "source": "labs", "report": 2, "canonical_id": "vitamin_d", "field": "value"},
+    {"text": "suggested iron and vitamin D", "source": "journal", "day": -338, "contains": "suggested iron and vitamin D"}
+   ]
+  },
+  {
+   "slug": "iron-running",
+   "question": "Did my iron come back, and did it show in my running?",
+   "sources": ["Lab reports", "Workout log"],
+   "answer": "Ferritin and hemoglobin both came back inside the lab's ranges over your three panels:\n\n- Ferritin: 14 → 24 → 31 ug/L (range 15–150)\n- Hemoglobin: 116 → 125 → 134 g/L (range 120–150)\n\nBoth were flagged low on {{day:-340}}.\n\nYour easy runs over the same year: the 7 in the first eight weeks averaged 6:25 per km at 148 bpm, and the 5 in the last eight weeks averaged 5:51 per km at 144 bpm. Training, iron and fewer drinks all changed over that time, so the run data can't separate them.",
+   "facts": [
+    {"text": "14", "source": "labs", "report": 0, "canonical_id": "ferritin", "field": "value"},
+    {"text": "24", "source": "labs", "report": 1, "canonical_id": "ferritin", "field": "value"},
+    {"text": "31", "source": "labs", "report": 2, "canonical_id": "ferritin", "field": "value"},
+    {"text": "15", "source": "labs", "report": 2, "canonical_id": "ferritin", "field": "range_low"},
+    {"text": "150", "source": "labs", "report": 2, "canonical_id": "ferritin", "field": "range_high"},
+    {"text": "116", "source": "labs", "report": 0, "canonical_id": "haemoglobin", "field": "value"},
+    {"text": "125", "source": "labs", "report": 1, "canonical_id": "haemoglobin", "field": "value"},
+    {"text": "134", "source": "labs", "report": 2, "canonical_id": "haemoglobin", "field": "value"},
+    {"text": "120", "source": "labs", "report": 2, "canonical_id": "haemoglobin", "field": "range_low"},
+    {"text": "150", "source": "labs", "report": 2, "canonical_id": "haemoglobin", "field": "range_high"},
+    {"text": "7", "source": "workouts", "agg": "count", "from": -364, "to": -309, "where": ["title", "==", "Easy run"]},
+    {"text": "6:25", "source": "workouts", "field": "pace_per_km", "agg": "mean_pace", "from": -364, "to": -309, "where": ["title", "==", "Easy run"]},
+    {"text": "148", "source": "workouts", "field": "avg_hr", "agg": "mean", "from": -364, "to": -309, "where": ["title", "==", "Easy run"]},
+    {"text": "5", "source": "workouts", "agg": "count", "from": -55, "to": 0, "where": ["title", "==", "Easy run"]},
+    {"text": "5:51", "source": "workouts", "field": "pace_per_km", "agg": "mean_pace", "from": -55, "to": 0, "where": ["title", "==", "Easy run"]},
+    {"text": "144", "source": "workouts", "field": "avg_hr", "agg": "mean", "from": -55, "to": 0, "where": ["title", "==", "Easy run"]}
+   ]
+  }
+ ]
+}

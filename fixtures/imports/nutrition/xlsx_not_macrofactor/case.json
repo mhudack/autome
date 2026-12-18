@@ -1,0 +1,28 @@
+{
+ "detect": null,
+ "expect": {
+  "error": "UnsupportedFormat",
+  "outcome": "error"
+ },
+ "filename": "budget.xlsx",
+ "input": "input.xlsx",
+ "note": "Any workbook other than MacroFactor's is refused.",
+ "oracle": {
+  "error": {
+   "codes": [
+    "unsupported_format"
+   ],
+   "messages": [
+    "This file isn't a MyFitnessPal, Cronometer or MacroFactor export."
+   ]
+  }
+ },
+ "provenance": {
+  "columns_from": "invented for the case (not a supported vendor)",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "other",
+ "verified_against_real_export": false
+}

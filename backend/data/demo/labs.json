@@ -1,0 +1,691 @@
+{
+ "generator": "scripts/gen_demo_fixtures.py",
+ "marker": "SYNTHETIC DEMO FIXTURE",
+ "reports": [
+  {
+   "day": -340,
+   "fasting": true,
+   "lab_name": "Example Diagnostics (fictional)",
+   "report_no": 1,
+   "results": [
+    {
+     "canonical_id": "ldl_cholesterol",
+     "category": "Lipids",
+     "flag": "H",
+     "name": "LDL Cholesterol",
+     "range_high": 3.0,
+     "range_low": null,
+     "unit": "mmol/L",
+     "value": 3.6
+    },
+    {
+     "canonical_id": "hdl_cholesterol",
+     "category": "Lipids",
+     "flag": null,
+     "name": "HDL Cholesterol",
+     "range_high": null,
+     "range_low": 1.2,
+     "unit": "mmol/L",
+     "value": 1.37
+    },
+    {
+     "canonical_id": "triglycerides",
+     "category": "Lipids",
+     "flag": null,
+     "name": "Triglycerides",
+     "range_high": 1.7,
+     "range_low": null,
+     "unit": "mmol/L",
+     "value": 1.4
+    },
+    {
+     "canonical_id": "apolipoprotein_b",
+     "category": "Lipids",
+     "flag": null,
+     "name": "Apolipoprotein B",
+     "range_high": 1.17,
+     "range_low": 0.6,
+     "unit": "g/L",
+     "value": 1.12
+    },
+    {
+     "canonical_id": "alt",
+     "category": "Liver",
+     "flag": null,
+     "name": "ALT",
+     "range_high": 33,
+     "range_low": null,
+     "unit": "U/L",
+     "value": 29
+    },
+    {
+     "canonical_id": "ast",
+     "category": "Liver",
+     "flag": null,
+     "name": "AST",
+     "range_high": 32,
+     "range_low": null,
+     "unit": "U/L",
+     "value": 26
+    },
+    {
+     "canonical_id": "ggt",
+     "category": "Liver",
+     "flag": "H",
+     "name": "GGT",
+     "range_high": 42,
+     "range_low": 6,
+     "unit": "U/L",
+     "value": 46
+    },
+    {
+     "canonical_id": "creatinine",
+     "category": "Kidney",
+     "flag": null,
+     "name": "Creatinine",
+     "range_high": 84,
+     "range_low": 45,
+     "unit": "umol/L",
+     "value": 68
+    },
+    {
+     "canonical_id": "glucose",
+     "category": "Metabolic",
+     "flag": null,
+     "name": "Glucose",
+     "range_high": 5.5,
+     "range_low": 3.9,
+     "unit": "mmol/L",
+     "value": 5.1
+    },
+    {
+     "canonical_id": "hba1c",
+     "category": "Metabolic",
+     "flag": null,
+     "name": "HbA1c",
+     "range_high": 41,
+     "range_low": 20,
+     "unit": "mmol/mol",
+     "value": 36
+    },
+    {
+     "canonical_id": "tsh",
+     "category": "Thyroid",
+     "flag": null,
+     "name": "TSH",
+     "range_high": 4.2,
+     "range_low": 0.27,
+     "unit": "mIU/L",
+     "value": 1.95
+    },
+    {
+     "canonical_id": "free_t4",
+     "category": "Thyroid",
+     "flag": null,
+     "name": "Free T4",
+     "range_high": 22,
+     "range_low": 12,
+     "unit": "pmol/L",
+     "value": 15.4
+    },
+    {
+     "canonical_id": "haemoglobin",
+     "category": "Hematology",
+     "flag": "L",
+     "name": "Hemoglobin",
+     "range_high": 150,
+     "range_low": 120,
+     "unit": "g/L",
+     "value": 116
+    },
+    {
+     "canonical_id": "platelets",
+     "category": "Hematology",
+     "flag": null,
+     "name": "Platelets",
+     "range_high": 400,
+     "range_low": 150,
+     "unit": "x10^9/L",
+     "value": 278
+    },
+    {
+     "canonical_id": "white_blood_cell_count",
+     "category": "Hematology",
+     "flag": null,
+     "name": "White Cell Count",
+     "range_high": 11.0,
+     "range_low": 4.0,
+     "unit": "x10^9/L",
+     "value": 6.2
+    },
+    {
+     "canonical_id": "ferritin",
+     "category": "Iron",
+     "flag": "L",
+     "name": "Ferritin",
+     "range_high": 150,
+     "range_low": 15,
+     "unit": "ug/L",
+     "value": 14
+    },
+    {
+     "canonical_id": "vitamin_d",
+     "category": "Vitamins",
+     "flag": "L",
+     "name": "Vitamin D",
+     "range_high": 175,
+     "range_low": 50,
+     "unit": "nmol/L",
+     "value": 37
+    },
+    {
+     "canonical_id": "hs_crp",
+     "category": "Inflammation",
+     "flag": null,
+     "name": "hs-CRP",
+     "range_high": 3.0,
+     "range_low": null,
+     "unit": "mg/L",
+     "value": 2.0
+    },
+    {
+     "canonical_id": "total_cholesterol",
+     "category": "Lipids",
+     "flag": "H",
+     "name": "Total Cholesterol",
+     "range_high": 5.0,
+     "range_low": null,
+     "unit": "mmol/L",
+     "value": 5.6
+    },
+    {
+     "canonical_id": "non_hdl_cholesterol",
+     "category": "Lipids",
+     "flag": "H",
+     "name": "Non-HDL Cholesterol",
+     "range_high": 4.0,
+     "range_low": null,
+     "unit": "mmol/L",
+     "value": 4.2
+    },
+    {
+     "canonical_id": "haematocrit",
+     "category": "Hematology",
+     "flag": "L",
+     "name": "Hematocrit",
+     "range_high": 0.46,
+     "range_low": 0.36,
+     "unit": "L/L",
+     "value": 0.35
+    },
+    {
+     "canonical_id": "egfr",
+     "category": "Kidney",
+     "flag": null,
+     "name": "eGFR",
+     "range_high": null,
+     "range_low": 60,
+     "unit": "mL/min/1.73m^2",
+     "value": 100
+    }
+   ]
+  },
+  {
+   "day": -170,
+   "fasting": true,
+   "lab_name": "Example Diagnostics (fictional)",
+   "report_no": 2,
+   "results": [
+    {
+     "canonical_id": "ldl_cholesterol",
+     "category": "Lipids",
+     "flag": "H",
+     "name": "LDL Cholesterol",
+     "range_high": 3.0,
+     "range_low": null,
+     "unit": "mmol/L",
+     "value": 3.3
+    },
+    {
+     "canonical_id": "hdl_cholesterol",
+     "category": "Lipids",
+     "flag": null,
+     "name": "HDL Cholesterol",
+     "range_high": null,
+     "range_low": 1.2,
+     "unit": "mmol/L",
+     "value": 1.5
+    },
+    {
+     "canonical_id": "triglycerides",
+     "category": "Lipids",
+     "flag": null,
+     "name": "Triglycerides",
+     "range_high": 1.7,
+     "range_low": null,
+     "unit": "mmol/L",
+     "value": 1.1
+    },
+    {
+     "canonical_id": "apolipoprotein_b",
+     "category": "Lipids",
+     "flag": null,
+     "name": "Apolipoprotein B",
+     "range_high": 1.17,
+     "range_low": 0.6,
+     "unit": "g/L",
+     "value": 1.01
+    },
+    {
+     "canonical_id": "alt",
+     "category": "Liver",
+     "flag": null,
+     "name": "ALT",
+     "range_high": 33,
+     "range_low": null,
+     "unit": "U/L",
+     "value": 21
+    },
+    {
+     "canonical_id": "ast",
+     "category": "Liver",
+     "flag": null,
+     "name": "AST",
+     "range_high": 32,
+     "range_low": null,
+     "unit": "U/L",
+     "value": 24
+    },
+    {
+     "canonical_id": "ggt",
+     "category": "Liver",
+     "flag": null,
+     "name": "GGT",
+     "range_high": 42,
+     "range_low": 6,
+     "unit": "U/L",
+     "value": 30
+    },
+    {
+     "canonical_id": "creatinine",
+     "category": "Kidney",
+     "flag": null,
+     "name": "Creatinine",
+     "range_high": 84,
+     "range_low": 45,
+     "unit": "umol/L",
+     "value": 68
+    },
+    {
+     "canonical_id": "glucose",
+     "category": "Metabolic",
+     "flag": null,
+     "name": "Glucose",
+     "range_high": 5.5,
+     "range_low": 3.9,
+     "unit": "mmol/L",
+     "value": 5.1
+    },
+    {
+     "canonical_id": "hba1c",
+     "category": "Metabolic",
+     "flag": null,
+     "name": "HbA1c",
+     "range_high": 41,
+     "range_low": 20,
+     "unit": "mmol/mol",
+     "value": 35
+    },
+    {
+     "canonical_id": "tsh",
+     "category": "Thyroid",
+     "flag": null,
+     "name": "TSH",
+     "range_high": 4.2,
+     "range_low": 0.27,
+     "unit": "mIU/L",
+     "value": 1.65
+    },
+    {
+     "canonical_id": "free_t4",
+     "category": "Thyroid",
+     "flag": null,
+     "name": "Free T4",
+     "range_high": 22,
+     "range_low": 12,
+     "unit": "pmol/L",
+     "value": 15.2
+    },
+    {
+     "canonical_id": "haemoglobin",
+     "category": "Hematology",
+     "flag": null,
+     "name": "Hemoglobin",
+     "range_high": 150,
+     "range_low": 120,
+     "unit": "g/L",
+     "value": 125
+    },
+    {
+     "canonical_id": "platelets",
+     "category": "Hematology",
+     "flag": null,
+     "name": "Platelets",
+     "range_high": 400,
+     "range_low": 150,
+     "unit": "x10^9/L",
+     "value": 260
+    },
+    {
+     "canonical_id": "white_blood_cell_count",
+     "category": "Hematology",
+     "flag": null,
+     "name": "White Cell Count",
+     "range_high": 11.0,
+     "range_low": 4.0,
+     "unit": "x10^9/L",
+     "value": 5.9
+    },
+    {
+     "canonical_id": "ferritin",
+     "category": "Iron",
+     "flag": null,
+     "name": "Ferritin",
+     "range_high": 150,
+     "range_low": 15,
+     "unit": "ug/L",
+     "value": 24
+    },
+    {
+     "canonical_id": "vitamin_d",
+     "category": "Vitamins",
+     "flag": null,
+     "name": "Vitamin D",
+     "range_high": 175,
+     "range_low": 50,
+     "unit": "nmol/L",
+     "value": 74
+    },
+    {
+     "canonical_id": "hs_crp",
+     "category": "Inflammation",
+     "flag": null,
+     "name": "hs-CRP",
+     "range_high": 3.0,
+     "range_low": null,
+     "unit": "mg/L",
+     "value": 1.2
+    },
+    {
+     "canonical_id": "total_cholesterol",
+     "category": "Lipids",
+     "flag": "H",
+     "name": "Total Cholesterol",
+     "range_high": 5.0,
+     "range_low": null,
+     "unit": "mmol/L",
+     "value": 5.3
+    },
+    {
+     "canonical_id": "non_hdl_cholesterol",
+     "category": "Lipids",
+     "flag": null,
+     "name": "Non-HDL Cholesterol",
+     "range_high": 4.0,
+     "range_low": null,
+     "unit": "mmol/L",
+     "value": 3.8
+    },
+    {
+     "canonical_id": "haematocrit",
+     "category": "Hematology",
+     "flag": null,
+     "name": "Hematocrit",
+     "range_high": 0.46,
+     "range_low": 0.36,
+     "unit": "L/L",
+     "value": 0.37
+    },
+    {
+     "canonical_id": "egfr",
+     "category": "Kidney",
+     "flag": null,
+     "name": "eGFR",
+     "range_high": null,
+     "range_low": 60,
+     "unit": "mL/min/1.73m^2",
+     "value": 99
+    }
+   ]
+  },
+  {
+   "day": -14,
+   "fasting": true,
+   "lab_name": "Example Diagnostics (fictional)",
+   "report_no": 3,
+   "results": [
+    {
+     "canonical_id": "ldl_cholesterol",
+     "category": "Lipids",
+     "flag": "H",
+     "name": "LDL Cholesterol",
+     "range_high": 3.0,
+     "range_low": null,
+     "unit": "mmol/L",
+     "value": 3.1
+    },
+    {
+     "canonical_id": "hdl_cholesterol",
+     "category": "Lipids",
+     "flag": null,
+     "name": "HDL Cholesterol",
+     "range_high": null,
+     "range_low": 1.2,
+     "unit": "mmol/L",
+     "value": 1.57
+    },
+    {
+     "canonical_id": "triglycerides",
+     "category": "Lipids",
+     "flag": null,
+     "name": "Triglycerides",
+     "range_high": 1.7,
+     "range_low": null,
+     "unit": "mmol/L",
+     "value": 0.9
+    },
+    {
+     "canonical_id": "apolipoprotein_b",
+     "category": "Lipids",
+     "flag": null,
+     "name": "Apolipoprotein B",
+     "range_high": 1.17,
+     "range_low": 0.6,
+     "unit": "g/L",
+     "value": 0.97
+    },
+    {
+     "canonical_id": "alt",
+     "category": "Liver",
+     "flag": null,
+     "name": "ALT",
+     "range_high": 33,
+     "range_low": null,
+     "unit": "U/L",
+     "value": 18
+    },
+    {
+     "canonical_id": "ast",
+     "category": "Liver",
+     "flag": null,
+     "name": "AST",
+     "range_high": 32,
+     "range_low": null,
+     "unit": "U/L",
+     "value": 20
+    },
+    {
+     "canonical_id": "ggt",
+     "category": "Liver",
+     "flag": null,
+     "name": "GGT",
+     "range_high": 42,
+     "range_low": 6,
+     "unit": "U/L",
+     "value": 19
+    },
+    {
+     "canonical_id": "creatinine",
+     "category": "Kidney",
+     "flag": null,
+     "name": "Creatinine",
+     "range_high": 84,
+     "range_low": 45,
+     "unit": "umol/L",
+     "value": 68
+    },
+    {
+     "canonical_id": "glucose",
+     "category": "Metabolic",
+     "flag": null,
+     "name": "Glucose",
+     "range_high": 5.5,
+     "range_low": 3.9,
+     "unit": "mmol/L",
+     "value": 4.9
+    },
+    {
+     "canonical_id": "hba1c",
+     "category": "Metabolic",
+     "flag": null,
+     "name": "HbA1c",
+     "range_high": 41,
+     "range_low": 20,
+     "unit": "mmol/mol",
+     "value": 34
+    },
+    {
+     "canonical_id": "tsh",
+     "category": "Thyroid",
+     "flag": null,
+     "name": "TSH",
+     "range_high": 4.2,
+     "range_low": 0.27,
+     "unit": "mIU/L",
+     "value": 1.95
+    },
+    {
+     "canonical_id": "free_t4",
+     "category": "Thyroid",
+     "flag": null,
+     "name": "Free T4",
+     "range_high": 22,
+     "range_low": 12,
+     "unit": "pmol/L",
+     "value": 16.1
+    },
+    {
+     "canonical_id": "haemoglobin",
+     "category": "Hematology",
+     "flag": null,
+     "name": "Hemoglobin",
+     "range_high": 150,
+     "range_low": 120,
+     "unit": "g/L",
+     "value": 134
+    },
+    {
+     "canonical_id": "platelets",
+     "category": "Hematology",
+     "flag": null,
+     "name": "Platelets",
+     "range_high": 400,
+     "range_low": 150,
+     "unit": "x10^9/L",
+     "value": 273
+    },
+    {
+     "canonical_id": "white_blood_cell_count",
+     "category": "Hematology",
+     "flag": null,
+     "name": "White Cell Count",
+     "range_high": 11.0,
+     "range_low": 4.0,
+     "unit": "x10^9/L",
+     "value": 5.4
+    },
+    {
+     "canonical_id": "ferritin",
+     "category": "Iron",
+     "flag": null,
+     "name": "Ferritin",
+     "range_high": 150,
+     "range_low": 15,
+     "unit": "ug/L",
+     "value": 31
+    },
+    {
+     "canonical_id": "vitamin_d",
+     "category": "Vitamins",
+     "flag": null,
+     "name": "Vitamin D",
+     "range_high": 175,
+     "range_low": 50,
+     "unit": "nmol/L",
+     "value": 68
+    },
+    {
+     "canonical_id": "hs_crp",
+     "category": "Inflammation",
+     "flag": null,
+     "name": "hs-CRP",
+     "range_high": 3.0,
+     "range_low": null,
+     "unit": "mg/L",
+     "value": 0.7
+    },
+    {
+     "canonical_id": "total_cholesterol",
+     "category": "Lipids",
+     "flag": "H",
+     "name": "Total Cholesterol",
+     "range_high": 5.0,
+     "range_low": null,
+     "unit": "mmol/L",
+     "value": 5.1
+    },
+    {
+     "canonical_id": "non_hdl_cholesterol",
+     "category": "Lipids",
+     "flag": null,
+     "name": "Non-HDL Cholesterol",
+     "range_high": 4.0,
+     "range_low": null,
+     "unit": "mmol/L",
+     "value": 3.5
+    },
+    {
+     "canonical_id": "haematocrit",
+     "category": "Hematology",
+     "flag": null,
+     "name": "Hematocrit",
+     "range_high": 0.46,
+     "range_low": 0.36,
+     "unit": "L/L",
+     "value": 0.42
+    },
+    {
+     "canonical_id": "egfr",
+     "category": "Kidney",
+     "flag": null,
+     "name": "eGFR",
+     "range_high": null,
+     "range_low": 60,
+     "unit": "mL/min/1.73m^2",
+     "value": 99
+    }
+   ]
+  }
+ ],
+ "seed": 30
+}

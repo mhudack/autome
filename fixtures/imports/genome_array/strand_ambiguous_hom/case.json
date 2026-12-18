@@ -1,0 +1,116 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "amb_hom.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 400,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 406,
+  "sites": [
+   {
+    "call": "AA",
+    "chrom": "chr1",
+    "expect": {
+     "alt": "A",
+     "genotype": "1/1",
+     "status": "call",
+     "strand_ambiguous": true,
+     "zygosity": "homozygous_alt"
+    },
+    "id": "rs67376798",
+    "in": "1:97547947",
+    "label": "DPYD D949V",
+    "pos": 97082391
+   },
+   {
+    "call": "AA",
+    "chrom": "chr2",
+    "expect": {
+     "reason": "strand_mismatch",
+     "status": "no_call"
+    },
+    "id": "i9000010",
+    "in": "2:136000608",
+    "label": "known alleles T/A/C: AA at R=T is not exactly {T, A}",
+    "pos": 135243038
+   },
+   {
+    "call": "GG",
+    "chrom": "chr6",
+    "expect": {
+     "reason": "strand_mismatch",
+     "status": "no_call"
+    },
+    "id": "rs1799945",
+    "in": "6:26091179",
+    "label": "HFE H63D",
+    "pos": 26090951
+   },
+   {
+    "call": "GA",
+    "chrom": "chr6",
+    "expect": {
+     "alt": "A",
+     "genotype": "0/1",
+     "status": "call",
+     "strand_ambiguous": false,
+     "zygosity": "heterozygous"
+    },
+    "id": "rs1800562",
+    "in": "6:26093141",
+    "label": "HFE C282Y",
+    "pos": 26092913
+   },
+   {
+    "call": "AA",
+    "chrom": "chr16",
+    "expect": {
+     "alt": "A",
+     "genotype": "1/1",
+     "status": "call",
+     "strand_ambiguous": true,
+     "zygosity": "homozygous_alt"
+    },
+    "id": "rs9939609",
+    "in": "16:53820527",
+    "label": "FTO",
+    "pos": 53786615
+   },
+   {
+    "call": "CC",
+    "chrom": "chr19",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs7412",
+    "in": "19:45412079",
+    "label": "APOE",
+    "pos": 44908822
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "7f7cd0336dcddec6de04e545e4d64a8469e7e49dbb266a0c77dac233df887911",
+   "kind": "array",
+   "vendor": "23andme"
+  }
+ },
+ "provenance": {
+  "description": "hom-alt at known A/T and C/G sites kept on the + strand, flagged; HFE C282Y het",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 514
+ }
+}

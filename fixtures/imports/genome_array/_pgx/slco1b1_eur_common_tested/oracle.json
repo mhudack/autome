@@ -1,0 +1,17 @@
+{
+ "about": "*1/*1 | *1/*37, European, rs4149056 / rs11045819 / rs34671512 called",
+ "genes": {
+  "SLCO1B1": {
+   "coverage_note": "Rare variants not tested on this chip",
+   "diplotype": "*1/*1 | *1/*37",
+   "phenotype": "Normal Function",
+   "status": "ambiguous",
+   "variants_detected": []
+  }
+ },
+ "recommendations": {
+  "simvastatin": {
+   "coverage_note": "Rare variants not tested on this chip"
+  }
+ }
+}

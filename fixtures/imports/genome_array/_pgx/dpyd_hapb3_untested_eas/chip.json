@@ -1,0 +1,538 @@
+{
+ "about": "DPYD, East Asian (HapB3 0% there), *2A / *13 / c.2846A>T called, HapB3 not",
+ "ancestry": {
+  "confident": true,
+  "superpopulation": "EAS"
+ },
+ "pgx_alleles": "pipeline/data/pgx_alleles_3.4.0.json",
+ "positions": [
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97078987,
+   "rsid": "rs114096998"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97078993,
+   "rsid": "rs148799944"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97079005,
+   "rsid": "rs140114515"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97079071,
+   "rsid": "rs1801268"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97079076,
+   "rsid": "rs139459586"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97079077,
+   "rsid": "rs202144771"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97079121,
+   "rsid": "rs72547601"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97079133,
+   "rsid": "rs72547602"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97079139,
+   "rsid": "rs145529148"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97082365,
+   "rsid": "rs141044036"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97082391,
+   "rsid": "rs67376798"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97098598,
+   "rsid": "rs1801267"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97098599,
+   "rsid": "rs147545709"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97098616,
+   "rsid": "rs55674432"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97098632,
+   "rsid": "rs201035051"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97193109,
+   "rsid": "rs60139309"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97193209,
+   "rsid": "rs200687447"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97234958,
+   "rsid": "rs199634007"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97234991,
+   "rsid": "rs56005131"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97305279,
+   "rsid": "rs112766203"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97305363,
+   "rsid": "rs60511679"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97305364,
+   "rsid": "rs1801160"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97305372,
+   "rsid": "rs146529561"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97306195,
+   "rsid": "rs145548112"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97373598,
+   "rsid": "rs137999090"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97373629,
+   "rsid": "rs138545885"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97382461,
+   "rsid": "rs55971861"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97450058,
+   "rsid": "rs3918290"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97450059,
+   "rsid": "rs3918289"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97450065,
+   "rsid": "rs72549303"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97450068,
+   "rsid": "rs17376848"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97450168,
+   "rsid": "rs147601618"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97450187,
+   "rsid": "rs145773863"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97450189,
+   "rsid": "rs138616379"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97450190,
+   "rsid": "rs59086055"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97515784,
+   "rsid": "rs201615754"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97515787,
+   "rsid": "rs55886062"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97515839,
+   "rsid": "rs1801159"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97515851,
+   "rsid": "rs142619737"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97515865,
+   "rsid": "rs1801158"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97515889,
+   "rsid": "rs190951787"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97515923,
+   "rsid": "rs148994843"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97549565,
+   "rsid": "rs138391898"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97549600,
+   "rsid": "rs111858276"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97549609,
+   "rsid": "rs72549304"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97549681,
+   "rsid": "rs199549923"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97549713,
+   "rsid": "rs57918000"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97549726,
+   "rsid": "rs144395748"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97549735,
+   "rsid": "rs72975710"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97573785,
+   "rsid": "rs186169810"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97573805,
+   "rsid": "rs142512579"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97573821,
+   "rsid": "rs764666241"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97573839,
+   "rsid": "rs200064537"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97573863,
+   "rsid": "rs56038477"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97573881,
+   "rsid": "rs61622928"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97573918,
+   "rsid": "rs143815742"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97573919,
+   "rsid": "rs140602333"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97573943,
+   "rsid": "rs78060119"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97579893,
+   "rsid": "rs75017182"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97593238,
+   "rsid": "rs72549305"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97593289,
+   "rsid": "rs143154602"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97593322,
+   "rsid": "rs183385770"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97593343,
+   "rsid": "rs72549306"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97593379,
+   "rsid": "rs201018345"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97595083,
+   "rsid": "rs145112791"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97595088,
+   "rsid": "rs150437414"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97595149,
+   "rsid": "rs146356975"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97679170,
+   "rsid": "rs45589337"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97691776,
+   "rsid": "rs1801266"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97699399,
+   "rsid": "rs72549307"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97699430,
+   "rsid": "rs72549308"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97699474,
+   "rsid": "rs115232898"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97699506,
+   "rsid": "rs6670886"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97699533,
+   "rsid": "rs139834141"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97699535,
+   "rsid": "rs2297595"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97721542,
+   "rsid": "rs200562975"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97721650,
+   "rsid": "rs141462178"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97740400,
+   "rsid": "rs150385342"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97740410,
+   "rsid": "rs72549309"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97883329,
+   "rsid": "rs1801265"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97883352,
+   "rsid": "rs80081766"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97883353,
+   "rsid": "rs72549310"
+  },
+  {
+   "chrom": "chr1",
+   "gene": "DPYD",
+   "pos": 97883368,
+   "rsid": "rs150036960"
+  }
+ ],
+ "rows": [
+  {
+   "alt": ".",
+   "chrom": "chr1",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 97082391,
+   "ref": "N",
+   "rsid": "rs67376798"
+  },
+  {
+   "alt": ".",
+   "chrom": "chr1",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 97450058,
+   "ref": "N",
+   "rsid": "rs3918290"
+  },
+  {
+   "alt": ".",
+   "chrom": "chr1",
+   "genotype": "0/0",
+   "no_call_reason": null,
+   "pos": 97515787,
+   "ref": "N",
+   "rsid": "rs55886062"
+  }
+ ],
+ "sex": "female"
+}

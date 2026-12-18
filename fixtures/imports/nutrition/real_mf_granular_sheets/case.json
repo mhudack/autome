@@ -1,0 +1,99 @@
+{
+ "detect": {
+  "contains": [
+   "macrofactor"
+  ]
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "MacroFactor-Granular-Export.xlsx",
+ "input": "input.xlsx",
+ "note": "A granular export with seven nutrition and weight datasets ticked, one sheet each. Only the Food Log is read; 'Calories & Macros' (the same day's totals) is not a layout we import, so nothing is counted twice and nothing is superseded.",
+ "oracle": {
+  "complete": true,
+  "days": {
+   "2025-09-22": {
+    "calories": 871.0,
+    "carbs": 95.0,
+    "fat": 34.0,
+    "protein": 47.0
+   }
+  },
+  "granularity": "entry",
+  "rows": [
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 239.0,
+    "calories_tol": 0.01,
+    "carbs": 8.0,
+    "created_at_utc": "2025-09-22T07:00:00",
+    "fat": 21.0,
+    "fiber": 4.4,
+    "food_name": "SYNTHETIC FIXTURE Almonds, dry roasted, unsalted",
+    "granularity": "entry",
+    "log_date": "2025-09-22",
+    "meal": "snacks",
+    "protein": 8.0,
+    "servings": 1,
+    "sodium": 1.2,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": false,
+    "sugar": 1.6
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 282.0,
+    "calories_tol": 0.01,
+    "carbs": 47.0,
+    "created_at_utc": "2025-09-22T09:00:00",
+    "fat": 3.0,
+    "fiber": 6.6,
+    "food_name": "Pan Integral",
+    "granularity": "entry",
+    "log_date": "2025-09-22",
+    "meal": "snacks",
+    "protein": 14.0,
+    "servings": 1,
+    "sodium": 480.0,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": false,
+    "sugar": 5.2
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 350.0,
+    "calories_tol": 0.01,
+    "carbs": 40.0,
+    "created_at_utc": "2025-09-22T16:18:00",
+    "fat": 10.0,
+    "fiber": null,
+    "food_name": "Quick Add",
+    "granularity": "entry",
+    "log_date": "2025-09-22",
+    "meal": "snacks",
+    "protein": 25.0,
+    "servings": 1,
+    "sodium": null,
+    "source": "macrofactor",
+    "source_meal": null,
+    "source_meal_optional": false,
+    "sugar": null
+   }
+  ],
+  "skipped": {}
+ },
+ "provenance": {
+  "columns_from": "SOURCES.md \u00a7MacroFactor: header lists in shockerqt/balance, herbievine/tessera-api, averagejoematt/life-platform, lenghuang/nycm-2026, ZachOfNoTrades/GRIMOIRE",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "macrofactor",
+ "verified_against_real_export": false
+}

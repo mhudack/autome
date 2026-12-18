@@ -1,0 +1,5 @@
+{
+ "code": "unsupported_format",
+ "error": "UnsupportedFormat",
+ "message": "This file uses genome build 36, which can't be imported. Download the raw data again from your provider; current files use build 37."
+}

@@ -1,0 +1,21 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "any"
+ },
+ "filename": "23andme_allele.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": false
+ },
+ "provenance": {
+  "kind": "vendored",
+  "license": "LICENSE.snps",
+  "license_name": "BSD-3-Clause",
+  "notes": "upstream parser test input; no build header, toy positions",
+  "sha256": "9d5a42785d7ea2ea1fd653198fbf0add2aa30bf3c9438a4f80f9822c864c2ceb",
+  "source": "https://raw.githubusercontent.com/apriha/snps/f9a7443c3075b2187f788cf3a4c18979576f4513/tests/input/23andme_allele.txt"
+ }
+}

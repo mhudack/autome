@@ -1,0 +1,9 @@
+Your data export is ready.
+
+Download it from Settings in Autome within 24 hours. It's deleted once it's downloaded, or after 24 hours.
+
+${site_url}
+
+Didn't ask for this? Reply to this email.
+
+Autome

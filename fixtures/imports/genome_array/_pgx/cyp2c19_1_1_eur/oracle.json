@@ -1,0 +1,17 @@
+{
+ "about": "CYP2C19 *1/*1, European, *2 / *3 / *17 called, *35 not on the chip",
+ "genes": {
+  "CYP2C19": {
+   "coverage_note": "Rare variants not tested on this chip",
+   "diplotype": "*1/*1",
+   "phenotype": "Normal Metabolizer",
+   "status": "called",
+   "variants_detected": []
+  }
+ },
+ "recommendations": {
+  "clopidogrel": {
+   "coverage_note": "Rare variants not tested on this chip"
+  }
+ }
+}

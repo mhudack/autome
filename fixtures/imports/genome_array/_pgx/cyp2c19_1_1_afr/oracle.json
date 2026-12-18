@@ -1,0 +1,13 @@
+{
+ "about": "the same chip, African ancestry: *9 and *35 are >= 1%",
+ "genes": {
+  "CYP2C19": {
+   "coverage_note": null,
+   "diplotype": null,
+   "phenotype": null,
+   "status": "not_determined",
+   "variants_detected": []
+  }
+ },
+ "recommendations": {}
+}

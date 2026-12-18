@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>autome — Brand Kit</title>
+  <link rel="icon" type="image/svg+xml" href="assets/svg/autome-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--autome-page);
+      color: var(--autome-ink);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    ::selection {
+      background: var(--autome-ink);
+      color: var(--autome-panel);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+    a:hover { text-decoration-style: solid; }
+
+    /* Sticky monochrome bar — flat, hairline */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--autome-panel) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--autome-border);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1;
+    }
+    .brand-link svg { width: 24px; height: 24px; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    nav a { text-decoration: none; color: var(--autome-muted); }
+    nav a:hover { color: var(--autome-ink); }
+    @media (max-width: 820px) { nav { display: none; } }
+
+    .toggle-row { display: inline-flex; gap: 6px; }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--autome-border);
+      background: transparent;
+      color: var(--autome-ink);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.2;
+    }
+    .pill:hover { border-color: var(--autome-ink); }
+    .pill.active {
+      background: var(--autome-ink);
+      color: var(--autome-panel);
+      border-color: var(--autome-ink);
+    }
+    .pill.pine {
+      background: var(--autome-pine);
+      color: #F6F4EF;
+      border-color: var(--autome-pine);
+    }
+    .pill.pine:hover { background: var(--autome-pine-hover); border-color: var(--autome-pine-hover); }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 24px 112px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* THEME.md flat card: rounded-2xl, 1px hairline, zero shadows */
+    .card {
+      background: var(--autome-panel);
+      border: 1px solid var(--autome-border);
+      border-radius: var(--radius-card);
+      padding: 32px;
+    }
+    @media (max-width: 640px) { .card { padding: 22px; } }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .micro {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--autome-muted);
+    }
+
+    .prose {
+      max-width: 64ch;
+      color: var(--autome-ink-2);
+      font-size: 15px;
+      line-height: 1.62;
+    }
+
+    .rule {
+      border: 0;
+      border-top: 1px solid var(--autome-border);
+      margin: 26px 0;
+    }
+
+    .divide > * + * {
+      border-top: 1px solid var(--autome-hairline);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .hero-h1 {
+      font-size: clamp(28px, 3.6vw, 38px);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.14;
+      margin: 12px 0 16px;
+    }
+
+    .hero-specimen {
+      border: 1px solid var(--autome-border);
+      border-radius: var(--radius-inner);
+      background: var(--autome-page);
+      padding: 52px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .lockup-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 46px;
+      font-weight: 400;
+      letter-spacing: -0.028em;
+      line-height: 1;
+    }
+    .lockup-hero svg { width: 58px; height: 58px; }
+
+    /* Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 800px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    /* Lockup stages */
+    .stage {
+      border: 1px solid var(--autome-border);
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+    }
+    .stage-canvas {
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lockup-md {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 31px;
+      font-weight: 400;
+      letter-spacing: -0.025em;
+    }
+    .lockup-md svg { width: 40px; height: 40px; }
+
+    .stage-foot {
+      padding: 10px 14px;
+      border-top: 1px solid var(--autome-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--autome-muted);
+    }
+
+    /* Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    .swatch {
+      border: 1px solid var(--autome-border);
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+      background: var(--autome-panel);
+      color: inherit;
+      font-family: var(--font-mono);
+      text-align: left;
+      cursor: pointer;
+    }
+    .swatch:hover { border-color: var(--autome-ink); }
+    .swatch-chip {
+      height: 56px;
+      position: relative;
+      border-bottom: 1px solid var(--autome-border);
+    }
+    .swatch-copied {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--autome-ink);
+      color: var(--autome-panel);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity 0.12s;
+    }
+    .swatch.copied .swatch-copied { opacity: 1; }
+    .swatch-meta { padding: 10px 12px; }
+    .swatch-name { font-family: var(--font-sans); font-size: 13px; font-weight: 600; }
+    .swatch-hex { font-size: 11px; color: var(--autome-muted); margin-top: 1px; }
+
+    /* Compact Chart Stroke Key (THEME.md: stroke sample, not dot) */
+    .stroke-ledger {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      padding: 14px 16px;
+      border: 1px solid var(--autome-border);
+      border-radius: var(--radius-inner);
+      background: var(--autome-page);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+    .stroke-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .stroke-line {
+      width: 18px;
+      height: 2.5px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* MetricSlab & Controls */
+    .metric-slab {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--autome-border);
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+    }
+    @media (max-width: 680px) { .metric-slab { grid-template-columns: repeat(2, 1fr); } }
+    .metric-cell {
+      padding: 14px 16px;
+      border-right: 1px solid var(--autome-border);
+    }
+    .metric-cell:last-child { border-right: 0; }
+    .metric-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .verdict {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .switch {
+      width: 40px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 1px solid var(--autome-border);
+      background: transparent;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    .switch[aria-checked="true"] {
+      background: var(--autome-ink);
+      border-color: var(--autome-ink);
+      justify-content: flex-end;
+    }
+    .switch-knob {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--autome-ink);
+    }
+    .switch[aria-checked="true"] .switch-knob { background: var(--autome-panel); }
+
+    .field {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: transparent;
+      color: var(--autome-ink);
+      border: 1px solid var(--autome-border);
+      border-radius: var(--radius-inner);
+      padding: 8px 12px;
+      outline: none;
+      width: 100%;
+      max-width: 270px;
+    }
+    .field:focus { border-color: var(--autome-ink); }
+
+    /* LoadingSpinner */
+    .spinner-dash {
+      stroke-dasharray: 28 72;
+      animation: autome-contour-trace 1.6s linear infinite;
+    }
+
+    /* Omarchy Terminal Specimen */
+    .terminal {
+      background: #0A0B0A;
+      color: #F2F0EB;
+      border: 1px solid #252826;
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+    }
+    .terminal-bar {
+      padding: 10px 16px;
+      border-bottom: 1px solid #1A1D1B;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #8E928E;
+    }
+    .terminal-tabs { display: inline-flex; gap: 6px; }
+    .term-tab {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 1px solid #2A2E2C;
+      background: transparent;
+      color: #8E928E;
+      cursor: pointer;
+    }
+    .term-tab.active {
+      background: #F2F0EB;
+      color: #0A0B0A;
+      border-color: #F2F0EB;
+    }
+    .terminal-pre {
+      padding: 22px 24px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.15;
+      overflow-x: auto;
+      color: #F2F0EB;
+    }
+    .t-sage { color: #7AA694; }
+    .t-muted { color: #686B68; }
+    .t-good { color: #5FA88A; }
+    .t-amber { color: #D9A45B; }
+
+    /* Mockups */
+    .mockup-card {
+      border: 1px solid var(--autome-border);
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+      background: var(--autome-panel);
+    }
+    .mockup-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+    .mockup-cap {
+      padding: 12px 16px;
+      border-top: 1px solid var(--autome-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .mockup-cap span { font-family: var(--font-mono); font-size: 10.5px; color: var(--autome-muted); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 11, 10, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      border: 1px solid #252826;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand-link" href="#">
+        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 14 61 A 46 46 0 1 1 65.5 105.7"/>
+          <path d="M 20.5 83.5 C 26.5 76.5, 27 68, 27 60 A 33 33 0 1 1 83.3 83.3 C 76 90.6, 61.5 91.5, 52.5 105.2"/>
+          <path d="M 30.5 95.2 C 38.5 86, 40.5 75, 40.5 60 A 19.5 19.5 0 1 1 73.8 73.8 C 66.5 81.1, 49.5 82.5, 40.5 101.5"/>
+        </svg>
+        <span>autome</span>
+      </a>
+      <nav>
+        <a href="#identity">Mark</a>
+        <a href="#palette">Palette</a>
+        <a href="#type">Type</a>
+        <a href="#ui">UI</a>
+        <a href="#terminal">Terminal</a>
+        <a href="#kit">Kit</a>
+      </nav>
+      <div class="toggle-row" role="group" aria-label="Theme">
+        <button id="btn-light" class="pill active" type="button">Alabaster</button>
+        <button id="btn-dark" class="pill" type="button">Obsidian</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="card">
+      <div class="hero-grid">
+        <div>
+          <div class="micro">Autome Brand System · Direction 4A</div>
+          <h1 class="hero-h1">Warm clinical calm, built with terminal discipline.</h1>
+          <p class="prose" style="margin-bottom:22px;">
+            Pairs the <strong>4A Biometric Contour</strong> and lowercase <strong>autome</strong> wordmark
+            with <code>THEME.md</code>'s flat monochrome structure and Omarchy's low-glare, text-native craft.
+            Chrome stays quiet; colour means something or it isn't there.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a class="pill pine" href="tokens.css" download>tokens.css</a>
+            <a class="pill" href="tokens.json" download>tokens.json</a>
+            <a class="pill" href="colors.toml" download>colors.toml</a>
+            <a class="pill" href="assets/svg/autome-lockup-horizontal-dark.svg" download>Lockup SVG</a>
+          </div>
+        </div>
+
+        <div class="hero-specimen">
+          <div class="lockup-hero">
+            <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 14 61 A 46 46 0 1 1 65.5 105.7"/>
+              <path d="M 20.5 83.5 C 26.5 76.5, 27 68, 27 60 A 33 33 0 1 1 83.3 83.3 C 76 90.6, 61.5 91.5, 52.5 105.2"/>
+              <path d="M 30.5 95.2 C 38.5 86, 40.5 75, 40.5 60 A 19.5 19.5 0 1 1 73.8 73.8 C 66.5 81.1, 49.5 82.5, 40.5 101.5"/>
+            </svg>
+            <span>autome</span>
+          </div>
+          <div class="micro">Plus Jakarta Sans 400 · 4A Contour · Flat Monochrome</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Mark & Lockups -->
+    <section id="identity" class="card">
+      <div class="section-head">
+        <div class="section-label">01 · Mark, Lockups &amp; Icons</div>
+        <div class="micro">Two optical weights · 5.0 display / 1.3–1.4 micro</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="stage">
+          <div class="stage-canvas" style="background:#F6F4EF;color:#171918;">
+            <div class="lockup-md">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+                <path d="M 14 61 A 46 46 0 1 1 65.5 105.7"/>
+                <path d="M 20.5 83.5 C 26.5 76.5, 27 68, 27 60 A 33 33 0 1 1 83.3 83.3 C 76 90.6, 61.5 91.5, 52.5 105.2"/>
+                <path d="M 30.5 95.2 C 38.5 86, 40.5 75, 40.5 60 A 19.5 19.5 0 1 1 73.8 73.8 C 66.5 81.1, 49.5 82.5, 40.5 101.5"/>
+              </svg>
+              <span>autome</span>
+            </div>
+          </div>
+          <div class="stage-foot">
+            <span>Primary · Alabaster</span>
+            <a href="assets/svg/autome-lockup-horizontal-dark.svg" download>SVG</a>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="stage-canvas" style="background:#000000;color:#F6F4EF;">
+            <div class="lockup-md">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+                <path d="M 14 61 A 46 46 0 1 1 65.5 105.7"/>
+                <path d="M 20.5 83.5 C 26.5 76.5, 27 68, 27 60 A 33 33 0 1 1 83.3 83.3 C 76 90.6, 61.5 91.5, 52.5 105.2"/>
+                <path d="M 30.5 95.2 C 38.5 86, 40.5 75, 40.5 60 A 19.5 19.5 0 1 1 73.8 73.8 C 66.5 81.1, 49.5 82.5, 40.5 101.5"/>
+              </svg>
+              <span>autome</span>
+            </div>
+          </div>
+          <div class="stage-foot">
+            <span>Reversed · Matte Black</span>
+            <a href="assets/svg/autome-lockup-horizontal-light.svg" download>SVG</a>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="stage-canvas" style="background:#1C3D32;color:#F6F4EF;">
+            <div class="lockup-md">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+                <path d="M 14 61 A 46 46 0 1 1 65.5 105.7"/>
+                <path d="M 20.5 83.5 C 26.5 76.5, 27 68, 27 60 A 33 33 0 1 1 83.3 83.3 C 76 90.6, 61.5 91.5, 52.5 105.2"/>
+                <path d="M 30.5 95.2 C 38.5 86, 40.5 75, 40.5 60 A 19.5 19.5 0 1 1 73.8 73.8 C 66.5 81.1, 49.5 82.5, 40.5 101.5"/>
+              </svg>
+              <span>autome</span>
+            </div>
+          </div>
+          <div class="stage-foot">
+            <span>Signature · Deep Pine</span>
+            <a href="assets/svg/autome-mark-pine.svg" download>Mark SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="rule" />
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px;">
+          <div style="text-align:center;">
+            <img src="assets/png/autome-app-icon-pine-1024.png" alt="Deep Pine iOS Icon" style="width:64px;height:64px;border-radius:15px;border:1px solid var(--autome-border);display:block;margin-bottom:6px;" />
+            <span class="micro">Pine RGB</span>
+          </div>
+          <div style="text-align:center;">
+            <img src="assets/png/autome-app-icon-obsidian-1024.png" alt="Obsidian iOS Icon" style="width:64px;height:64px;border-radius:15px;border:1px solid var(--autome-border);display:block;margin-bottom:6px;" />
+            <span class="micro">Obsidian RGB</span>
+          </div>
+          <div style="text-align:center;">
+            <img src="assets/png/favicon-32.png" alt="32px favicon" style="width:32px;height:32px;border-radius:6px;border:1px solid var(--autome-border);display:block;margin:0 auto 6px;" />
+            <span class="micro">32px</span>
+          </div>
+          <div style="text-align:center;">
+            <img src="assets/png/favicon-20.png" alt="20px favicon" style="width:20px;height:20px;border-radius:4px;border:1px solid var(--autome-border);display:block;margin:0 auto 6px;" />
+            <span class="micro">20px</span>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;border:1px solid var(--autome-border);border-radius:var(--radius-inner);padding:12px 18px;background:var(--autome-page);">
+          <svg style="width:34px;height:34px;" viewBox="0 0 24 24" fill="none">
+            <g stroke="currentColor" stroke-opacity="0.18" stroke-width="1.3" stroke-linecap="round">
+              <path d="M 2.8 12.2 A 9.2 9.2 0 1 1 13.1 21.14"/>
+              <path d="M 4.1 16.7 C 5.3 15.3, 5.4 13.6, 5.4 12 A 6.6 6.6 0 1 1 16.66 16.66 C 15.2 18.12, 12.3 18.3, 10.5 21.04"/>
+              <path d="M 6.1 19.04 C 7.7 17.2, 8.1 15, 8.1 12 A 3.9 3.9 0 1 1 14.76 14.76 C 13.3 16.22, 9.9 16.5, 8.1 20.3"/>
+            </g>
+            <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <path class="spinner-dash" pathLength="100" d="M 2.8 12.2 A 9.2 9.2 0 1 1 13.1 21.14"/>
+              <path class="spinner-dash" pathLength="100" d="M 4.1 16.7 C 5.3 15.3, 5.4 13.6, 5.4 12 A 6.6 6.6 0 1 1 16.66 16.66 C 15.2 18.12, 12.3 18.3, 10.5 21.04"/>
+              <path class="spinner-dash" pathLength="100" d="M 6.1 19.04 C 7.7 17.2, 8.1 15, 8.1 12 A 3.9 3.9 0 1 1 14.76 14.76 C 13.3 16.22, 9.9 16.5, 8.1 20.3"/>
+            </g>
+          </svg>
+          <div>
+            <div style="font-size:13px;font-weight:600;">LoadingSpinner · 4A Trace</div>
+            <div class="micro">pathLength=100 · ink only · <a href="assets/svg/autome-spinner.svg" download>SVG</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Palette -->
+    <section id="palette" class="card">
+      <div class="section-head">
+        <div class="section-label">02 · Colour System</div>
+        <div class="micro">Click any swatch or stroke to copy HEX</div>
+      </div>
+
+      <div class="divide">
+        <div>
+          <div class="micro" style="margin-bottom:10px;">Core Neutrals &amp; Brand Anchor</div>
+          <div class="swatch-grid">
+            <button class="swatch" data-copy="#F6F4EF" type="button">
+              <div class="swatch-chip" style="background:#F6F4EF;"><span class="swatch-copied">Copied</span></div>
+              <div class="swatch-meta"><div class="swatch-name">Alabaster</div><div class="swatch-hex">#F6F4EF · light page</div></div>
+            </button>
+            <button class="swatch" data-copy="#ECE8DF" type="button">
+              <div class="swatch-chip" style="background:#ECE8DF;"><span class="swatch-copied">Copied</span></div>
+              <div class="swatch-meta"><div class="swatch-name">Bone</div><div class="swatch-hex">#ECE8DF · well / divider</div></div>
+            </button>
+            <button class="swatch" data-copy="#D8D3C8" type="button">
+              <div class="swatch-chip" style="background:#D8D3C8;"><span class="swatch-copied">Copied</span></div>
+              <div class="swatch-meta"><div class="swatch-name">Stone</div><div class="swatch-hex">#D8D3C8 · light border</div></div>
+            </button>
+            <button class="swatch" data-copy="#171918" type="button">
+              <div class="swatch-chip" style="background:#171918;"><span class="swatch-copied">Copied</span></div>
+              <div class="swatch-meta"><div class="swatch-name">Obsidian</div><div class="swatch-hex">#171918 · primary ink</div></div>
+            </button>
+            <button class="swatch" data-copy="#0A0B0A" type="button">
+              <div class="swatch-chip" style="background:linear-gradient(135deg,#0A0B0A 50%,#000000 50%);"><span class="swatch-copied">Copied</span></div>
+              <div class="swatch-meta"><div class="swatch-name">Matte Dark Pair</div><div class="swatch-hex">#0A0B0A / #000000</div></div>
+            </button>
+            <button class="swatch" data-copy="#1C3D32" type="button">
+              <div class="swatch-chip" style="background:#1C3D32;"><span class="swatch-copied">Copied</span></div>
+              <div class="swatch-meta"><div class="swatch-name">Deep Pine</div><div class="swatch-hex">#1C3D32 · kit &amp; icon</div></div>
+            </button>
+            <button class="swatch" data-copy="#5E8373" type="button">
+              <div class="swatch-chip" style="background:linear-gradient(135deg,#5E8373 50%,#7AA694 50%);"><span class="swatch-copied">Copied</span></div>
+              <div class="swatch-meta"><div class="swatch-name">Sage</div><div class="swatch-hex">#5E8373 / #7AA694</div></div>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="micro" style="margin-bottom:10px;">Semantic Data — Harmonized Light / Dark Pairs</div>
+          <div class="swatch-grid">
+            <button class="swatch" data-copy="#2B6B54" type="button">
+              <div class="swatch-chip" style="background:linear-gradient(135deg,#2B6B54 50%,#5FA88A 50%);"><span class="swatch-copied">Copied</span></div>
+              <div class="swatch-meta"><div class="swatch-name">Optimal</div><div class="swatch-hex">#2B6B54 / #5FA88A</div></div>
+            </button>
+            <button class="swatch" data-copy="#9C6219" type="button">
+              <div class="swatch-chip" style="background:linear-gradient(135deg,#9C6219 50%,#D9A45B 50%);"><span class="swatch-copied">Copied</span></div>
+              <div class="swatch-meta"><div class="swatch-name">Watch</div><div class="swatch-hex">#9C6219 / #D9A45B</div></div>
+            </button>
+            <button class="swatch" data-copy="#B44332" type="button">
+              <div class="swatch-chip" style="background:linear-gradient(135deg,#B44332 50%,#DF6E5E 50%);"><span class="swatch-copied">Copied</span></div>
+              <div class="swatch-meta"><div class="swatch-name">Elevated</div><div class="swatch-hex">#B44332 / #DF6E5E</div></div>
+            </button>
+            <button class="swatch" data-copy="#2F5E7A" type="button">
+              <div class="swatch-chip" style="background:linear-gradient(135deg,#2F5E7A 50%,#6EA4BF 50%);"><span class="swatch-copied">Copied</span></div>
+              <div class="swatch-meta"><div class="swatch-name">Genomic</div><div class="swatch-hex">#2F5E7A / #6EA4BF</div></div>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="micro" style="margin-bottom:10px;">THEME.md Chart &amp; Chrome Tokens (3+ Series Axis · Range Rule · Alert)</div>
+          <div class="stroke-ledger">
+            <span class="stroke-item" data-copy="#7C8CF8"><span class="stroke-line" style="background:#7C8CF8;"></span>#7C8CF8 Sleep / Protein</span>
+            <span class="stroke-item" data-copy="#4FB3C4"><span class="stroke-line" style="background:#4FB3C4;"></span>#4FB3C4 Readiness / Fat</span>
+            <span class="stroke-item" data-copy="#D9A441"><span class="stroke-line" style="background:#D9A441;"></span>#D9A441 Activity / Carbs</span>
+            <span class="stroke-item" data-copy="#C9789B"><span class="stroke-line" style="background:#C9789B;"></span>#C9789B Series 4</span>
+            <span class="stroke-item" data-copy="#9B8BC4"><span class="stroke-line" style="background:#9B8BC4;"></span>#9B8BC4 Series 5</span>
+            <span class="stroke-item" data-copy="#2B6B54"><span class="stroke-line" style="background:var(--autome-range-rule);"></span>RANGE_RULE</span>
+            <span class="stroke-item" data-copy="#D71921"><span class="stroke-line" style="background:#D71921;"></span>#D71921 ALERT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Typography (Clean Two-Voice System) -->
+    <section id="type" class="card">
+      <div class="section-head">
+        <div class="section-label">03 · Two-Voice Typography</div>
+        <div class="micro">Self-hosted offline · Zero serif</div>
+      </div>
+      <div class="grid-2">
+        <div style="border:1px solid var(--autome-border);border-radius:var(--radius-inner);padding:22px;">
+          <div class="micro" style="margin-bottom:12px;">Voice 01 · Plus Jakarta Sans / Geist (.prose-body)</div>
+          <div style="font-size:32px;font-weight:400;letter-spacing:-0.025em;margin-bottom:10px;">autome</div>
+          <p class="prose" style="font-size:15px;">
+            Used for the lowercase wordmark, display headlines, and every multi-sentence narrative —
+            daily notes, wiki pages, life insight explanations, and DNA summaries — at 15px, 1.6 leading,
+            and a 68ch measure with proportional figures.
+          </p>
+        </div>
+
+        <div style="border:1px solid var(--autome-border);border-radius:var(--radius-inner);padding:22px;">
+          <div class="micro" style="margin-bottom:12px;">Voice 02 · Geist Mono (Default Data &amp; Chrome)</div>
+          <div class="mono" style="font-size:22px;font-weight:600;margin-bottom:8px;">71 ms · 89 · 5.97 mmol/L</div>
+          <div class="mono" style="font-size:11px;color:var(--autome-muted);margin-bottom:12px;">rs429358 · chr19:44908684 · T/T</div>
+          <p class="prose" style="font-size:14px;">
+            Drives section labels, tables, controls, charts, genomic coordinates, and every live numeric readout
+            with <code>tabular-nums</code> so columns never shift.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 UI & Chart Rules -->
+    <section id="ui" class="card">
+      <div class="section-head">
+        <div class="section-label">04 · Interface &amp; Chart Idioms (THEME.md)</div>
+        <div class="micro">Flat hairlines · Ink controls · Text verdicts</div>
+      </div>
+
+      <div class="divide">
+        <div class="metric-slab">
+          <div class="metric-cell">
+            <div class="micro">Readiness</div>
+            <div class="metric-val" style="color:var(--autome-good);">89</div>
+          </div>
+          <div class="metric-cell">
+            <div class="micro">Sleep · Good</div>
+            <div class="metric-val">79</div>
+          </div>
+          <div class="metric-cell">
+            <div class="micro">HRV · Oura</div>
+            <div class="metric-val">71 ms</div>
+          </div>
+          <div class="metric-cell">
+            <div class="micro">Lean Mass</div>
+            <div class="metric-val">71.8 kg</div>
+          </div>
+        </div>
+
+        <!-- Single-series monochrome chart with solid RANGE_RULE and no line dots -->
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+            <span class="micro">ApoB · Single Series (Ink, dot=false) + RANGE_RULE (&lt; 90 mg/dL)</span>
+            <span class="mono" style="font-size:12px;font-weight:600;">74 mg/dL</span>
+          </div>
+          <svg viewBox="0 0 640 74" style="width:100%;height:74px;display:block;" fill="none">
+            <line x1="0" y1="20" x2="640" y2="20" stroke="var(--autome-range-rule)" stroke-width="1.5"/>
+            <path d="M 12 46 L 116 42 L 220 34 L 324 38 L 428 29 L 532 33 L 628 28" stroke="var(--autome-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+          <button class="pill active" type="button">New workout</button>
+          <div class="toggle-row">
+            <button class="pill active" type="button">90d</button>
+            <button class="pill" type="button">1y</button>
+            <button class="pill" type="button">All</button>
+          </div>
+          <button id="demo-switch" class="switch" role="switch" aria-checked="true" aria-label="Sample switch" type="button">
+            <span class="switch-knob"></span>
+          </button>
+          <input class="field" type="text" placeholder="Search rsID or biomarker..." />
+          <a href="#ui" class="mono" style="font-size:12px;">Dotted ink link</a>
+        </div>
+
+        <!-- Meaning first, filing information last -->
+        <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;font-size:13.5px;">
+          <div style="flex:1;min-width:220px;">Normal ApoE ε3/ε3 lipid clearance baseline</div>
+          <div class="verdict" style="color:var(--autome-ink);width:88px;">NEUTRAL</div>
+          <div class="mono" style="font-size:10.5px;color:var(--autome-muted);">rs429358 · chr19:44908684 · T/T</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;font-size:13.5px;">
+          <div style="flex:1;min-width:220px;">Apolipoprotein B within optimal reference ceiling</div>
+          <div class="verdict" style="color:var(--autome-good);width:88px;">OPTIMAL</div>
+          <div class="mono" style="font-size:10.5px;color:var(--autome-muted);">ApoB · 74 mg/dL · &lt; 90</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Omarchy & Terminal Craft -->
+    <section id="terminal" class="card">
+      <div class="section-head">
+        <div class="section-label">05 · Omarchy &amp; Terminal Craft</div>
+        <div class="micro"><a href="colors.toml" download>colors.toml</a> · <a href="assets/ascii/logo.txt" download>logo.txt</a> · <a href="assets/ascii/icon.txt" download>icon.txt</a></div>
+      </div>
+      <p class="prose" style="margin-bottom:18px;">
+        Malleable, text-native brand artifacts built for Linux, Ghostty, Claude Code, and MCP workflows —
+        bringing the exact same warm monochrome calm into the terminal.
+      </p>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span>ghostty · ~/.config/omarchy/themes/autome-dark/colors.toml</span>
+          <div class="terminal-tabs" role="group">
+            <button id="tab-logo" class="term-tab active" type="button">logo.txt</button>
+            <button id="tab-icon" class="term-tab" type="button">icon.txt</button>
+          </div>
+        </div>
+        <pre id="term-view-logo" class="terminal-pre"><span class="t-sage">         ▄▄▄▄▄▄▄▄▄</span>
+<span class="t-sage">      ▄▄▀▀       ▀▀█▄</span>
+<span class="t-sage">     █▀  ▄█▀▀▀▀▀█▄▄ ▀█▄</span>
+<span class="t-sage">   ▄█  ▄▀  ▄▄▄▄▄  ▀█  █▄</span>                       ▄▄
+<span class="t-sage">   █  █▀ ▄█▀   ▀█▄  █  █</span>        ▄▄▄▄▄  ▄    ▄ ▄██▄  ▄▄█▄▄  ▄▄▄▄▄▄▄▄▄▄   ▄▄█▄▄
+<span class="t-sage">   █  █  █       █▄ █▄ █▄</span>      ▀▀   █  █    █  ██  █▀   █▄ █▀   █▀  ▀█ ▄█   ▀█
+<span class="t-sage">   ▀ ██ ▄█       █▀ █▀ █▀</span>      ▄█▀▀▀█  █    █  ██  █     █ █    █    █ ██▀▀▀▀▀
+<span class="t-sage">     █▀ ██     ▄█▀ ▄█  █</span>       █▄  ▄█  █▄  ▄█  ██  █▄  ▄█▀ █    █    █ ▀█▄  ▄█
+<span class="t-sage">    ▄▀  █   ▄█▀▀  ▄█  █▀</span>        ▀▀▀ ▀   ▀▀▀ ▀   ▀▀  ▀▀▀▀   ▀    ▀    ▀   ▀▀▀▀
+<span class="t-sage">       █▀ ▄▀▀ ▄▄█▀  ▄█▀</span>
+<span class="t-sage">         █▀ ▄█▀  ▄▄█▀</span>
+<span class="t-sage">           ▀▀ ▀▀▀▀</span>
+
+<span class="t-muted">$</span> autome status
+  readiness   <span class="t-good">89  OPTIMAL</span>   hrv 71 ms (7d avg 66) · rhr 51 bpm
+  body        71.8 kg lean · 14.2% fat · withings 7d mean
+  genome      30× WGS indexed · mcp://autome ready
+  diary       2 entries today · <span class="t-amber">1 open note</span></pre>
+        <pre id="term-view-icon" class="terminal-pre" style="display:none;"><span class="t-sage">            ▄▄███▀▀▀▀███▄▄
+         ▄██▀           ▀▀██▄
+       ▄█▀   ▄▄███▀▀███▄▄   ▀█▄
+      ██   ▄█▀▀        ▀▀█▄   ██
+     █▀  ▄█▀   ▄██████▄   ▀█▄  ██
+    ██  ▄█▀  ▄█▀      ▀█▄  ▀█▄  ██
+    █▀  ██  ██          ██  ██  ▀█
+    █   █   ██          ██   █   █
+        █   ██          ██  ██  ▄█
+       ██   █▀        ▄█▀  ▄█▀  ██
+      ▄█▀  ██     ▄▄██▀   ▄█▀  ██
+      ▀   ▄█▀  ▄▄█▀▀   ▄▄█▀   ██
+         ▄█▀ ▄██▀  ▄▄██▀▀   ▄█▀
+         ▀  ▄█▀  ▄█▀▀   ▄▄██▀
+            ▀▀  ██  ▄███▀▀</span>
+
+<span class="t-muted"># assets/ascii/icon.txt — drop into boot screens, TUI headers, or CLI banners</span></pre>
+      </div>
+    </section>
+
+    <!-- 06 Physical Kit & Product -->
+    <section id="kit" class="card">
+      <div class="section-head">
+        <div class="section-label">06 · Physical Kit, App &amp; Print</div>
+        <div class="micro">Click any board to inspect</div>
+      </div>
+      <div class="grid-2">
+        <div class="mockup-card">
+          <img src="assets/mockups/dna-kit-packaging.jpg" alt="Autome Home Collection Kit" />
+          <div class="mockup-cap">
+            <strong>Home Collection Kit</strong>
+            <span>Alabaster · Deep Pine · blind-debossed 4A</span>
+          </div>
+        </div>
+        <div class="mockup-card">
+          <img src="assets/mockups/mobile-app-ui.jpg" alt="Autome Mobile App & Icons" />
+          <div class="mockup-cap">
+            <strong>Mobile App &amp; Icons</strong>
+            <span>Alabaster UI · Deep Pine &amp; Obsidian icons</span>
+          </div>
+        </div>
+        <div class="mockup-card">
+          <img src="assets/mockups/brand-collateral.jpg" alt="Autome Clinical Reports & Collateral" />
+          <div class="mockup-cap">
+            <strong>Reports &amp; Collateral</strong>
+            <span>Deep Pine binder · Swiss-grid summary</span>
+          </div>
+        </div>
+        <div class="mockup-card">
+          <img src="assets/mockups/hero-4a-lockup.jpg" alt="Autome Direction 4A Identity Sheet" />
+          <div class="mockup-cap">
+            <strong>Direction 4A Identity Sheet</strong>
+            <span>Primary Alabaster &amp; Obsidian lockup</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    const btnLight = document.getElementById('btn-light');
+    const btnDark = document.getElementById('btn-dark');
+    function setTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      btnDark.classList.toggle('active', dark);
+      btnLight.classList.toggle('active', !dark);
+    }
+    btnLight.addEventListener('click', () => setTheme(false));
+    btnDark.addEventListener('click', () => setTheme(true));
+
+    const demoSwitch = document.getElementById('demo-switch');
+    demoSwitch.addEventListener('click', () => {
+      const next = demoSwitch.getAttribute('aria-checked') !== 'true';
+      demoSwitch.setAttribute('aria-checked', String(next));
+    });
+
+    const tabLogo = document.getElementById('tab-logo');
+    const tabIcon = document.getElementById('tab-icon');
+    const viewLogo = document.getElementById('term-view-logo');
+    const viewIcon = document.getElementById('term-view-icon');
+    tabLogo.addEventListener('click', () => {
+      tabLogo.classList.add('active'); tabIcon.classList.remove('active');
+      viewLogo.style.display = 'block'; viewIcon.style.display = 'none';
+    });
+    tabIcon.addEventListener('click', () => {
+      tabIcon.classList.add('active'); tabLogo.classList.remove('active');
+      viewIcon.style.display = 'block'; viewLogo.style.display = 'none';
+    });
+
+    document.querySelectorAll('[data-copy]').forEach((el) => {
+      el.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(el.dataset.copy); } catch (_) {}
+        el.classList.add('copied');
+        setTimeout(() => el.classList.remove('copied'), 900);
+      });
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.mockup-card img').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+    });
+  </script>
+</body>
+</html>

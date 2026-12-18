@@ -1,0 +1,401 @@
+id	chrom	pos	status	genotype	zygosity	alt	reason
+rs9100000000	chr2	135242430	call	0/0	homozygous_ref		
+rs9100000001	chr2	135242434	call	0/0	homozygous_ref		
+rs9100000002	chr2	135242438	call	0/0	homozygous_ref		
+rs9100000003	chr2	135242442	skip				invalid_row
+rs9100000004	chr2	135242446	call	0/0	homozygous_ref		
+rs9100000005	chr2	135242450	call	0/0	homozygous_ref		
+rs9100000006	chr2	135242454	call	0/0	homozygous_ref		
+rs9100000007	chr2	135242458	call	0/0	homozygous_ref		
+rs9100000008	chr2	135242462	call	0/0	homozygous_ref		
+rs9100000009	chr2	135242466	call	0/0	homozygous_ref		
+rs9100000010	chr2	135242470	call	0/0	homozygous_ref		
+rs9100000011	chr2	135242474	call	0/0	homozygous_ref		
+rs9100000012	chr2	135242478	call	0/0	homozygous_ref		
+rs9100000013	chr2	135242482	call	0/0	homozygous_ref		
+rs9100000014	chr2	135242486	call	0/0	homozygous_ref		
+rs9100000015	chr2	135242490	call	0/0	homozygous_ref		
+rs9100000016	chr2	135242494	call	0/0	homozygous_ref		
+rs9100000017	chr2	135242498	call	1/1	homozygous_alt	C	
+rs9100000018	chr2	135242502	call	0/1	heterozygous	A	
+rs9100000019	chr2	135242506	call	0/0	homozygous_ref		
+rs9100000020	chr2	135242510	call	0/0	homozygous_ref		
+rs9100000021	chr2	135242514	call	0/0	homozygous_ref		
+rs9100000022	chr2	135242518	call	0/0	homozygous_ref		
+rs9100000023	chr2	135242522	call	0/0	homozygous_ref		
+rs9100000024	chr2	135242526	call	0/0	homozygous_ref		
+rs9100000025	chr2	135242530	call	0/0	homozygous_ref		
+rs9100000026	chr2	135242534	call	0/0	homozygous_ref		
+rs9100000027	chr2	135242538	call	0/0	homozygous_ref		
+rs9100000028	chr2	135242542	call	0/0	homozygous_ref		
+rs9100000029	chr2	135242546	call	0/1	heterozygous	G	
+rs9100000030	chr2	135242550	call	0/1	heterozygous	G	
+rs9100000031	chr2	135242554	call	0/1	heterozygous	T	
+rs9100000032	chr2	135242558	call	0/0	homozygous_ref		
+rs9100000033	chr2	135242562	call	0/0	homozygous_ref		
+rs9100000034	chr2	135242566	call	0/0	homozygous_ref		
+rs9100000035	chr2	135242570	call	0/0	homozygous_ref		
+rs9100000036	chr2	135242574	call	0/0	homozygous_ref		
+rs9100000037	chr2	135242578	call	0/1	heterozygous	T	
+rs9100000038	chr2	135242582	call	0/0	homozygous_ref		
+rs9100000039	chr2	135242586	call	0/0	homozygous_ref		
+rs9100000040	chr2	135242590	call	0/0	homozygous_ref		
+rs9100000041	chr2	135242594	call	0/1	heterozygous	C	
+rs9100000042	chr2	135242598	call	0/0	homozygous_ref		
+rs9100000043	chr2	135242602	call	0/0	homozygous_ref		
+rs9100000044	chr2	135242606	call	0/0	homozygous_ref		
+rs9100000045	chr2	135242610	call	0/1	heterozygous	G	
+rs9100000046	chr2	135242614	call	0/0	homozygous_ref		
+rs9100000047	chr2	135242618	call	0/0	homozygous_ref		
+rs9100000048	chr2	135242622	call	1/1	homozygous_alt	A	
+rs9100000049	chr2	135242626	call	0/0	homozygous_ref		
+rs9100000050	chr2	135242630	call	0/0	homozygous_ref		
+rs9100000051	chr2	135242634	call	0/0	homozygous_ref		
+rs9100000052	chr2	135242638	call	0/1	heterozygous	A	
+rs9100000053	chr2	135242642	call	0/0	homozygous_ref		
+rs9100000054	chr2	135242646	call	0/1	heterozygous	G	
+rs9100000055	chr2	135242650	call	0/0	homozygous_ref		
+rs9100000056	chr2	135242654	call	0/0	homozygous_ref		
+rs9100000057	chr2	135242658	call	0/0	homozygous_ref		
+rs9100000058	chr2	135242662	call	0/0	homozygous_ref		
+rs9100000059	chr2	135242666	call	0/0	homozygous_ref		
+rs9100000060	chr2	135242670	call	0/0	homozygous_ref		
+rs9100000061	chr2	135242674	call	0/1	heterozygous	A	
+rs9100000062	chr2	135242678	call	0/0	homozygous_ref		
+rs9100000063	chr2	135242682	call	0/0	homozygous_ref		
+rs9100000064	chr2	135242686	call	0/0	homozygous_ref		
+rs9100000065	chr2	135242690	call	0/1	heterozygous	G	
+rs9100000066	chr2	135242694	call	0/0	homozygous_ref		
+rs9100000067	chr2	135242698	call	0/0	homozygous_ref		
+rs9100000068	chr2	135242702	call	0/0	homozygous_ref		
+rs9100000069	chr2	135242706	call	0/0	homozygous_ref		
+rs9100000070	chr2	135242710	call	0/0	homozygous_ref		
+rs9100000071	chr2	135242714	call	0/0	homozygous_ref		
+rs9100000072	chr2	135242718	call	0/0	homozygous_ref		
+rs9100000073	chr2	135242722	call	0/0	homozygous_ref		
+rs9100000074	chr2	135242726	call	0/0	homozygous_ref		
+rs9100000075	chr2	135242730	call	0/0	homozygous_ref		
+rs9100000076	chr2	135242734	call	0/0	homozygous_ref		
+rs9100000077	chr2	135242738	call	0/0	homozygous_ref		
+rs9100000078	chr2	135242742	call	0/1	heterozygous	C	
+rs9100000079	chr2	135242746	call	0/0	homozygous_ref		
+rs9100000080	chr2	135242750	call	0/1	heterozygous	A	
+rs9100000081	chr2	135242754	call	0/0	homozygous_ref		
+rs9100000082	chr2	135242758	call	0/1	heterozygous	T	
+rs9100000083	chr2	135242762	call	0/0	homozygous_ref		
+rs9100000084	chr2	135242766	call	0/1	heterozygous	C	
+rs9100000085	chr2	135242770	call	0/0	homozygous_ref		
+rs9100000086	chr2	135242774	call	0/0	homozygous_ref		
+rs9100000087	chr2	135242778	call	0/0	homozygous_ref		
+rs9100000088	chr2	135242782	call	0/1	heterozygous	C	
+rs9100000089	chr2	135242786	call	0/0	homozygous_ref		
+rs9100000090	chr2	135242790	call	0/0	homozygous_ref		
+rs9100000091	chr2	135242794	call	0/1	heterozygous	C	
+rs9100000092	chr2	135242798	call	0/0	homozygous_ref		
+rs9100000093	chr2	135242802	call	0/0	homozygous_ref		
+rs9100000094	chr2	135242806	call	0/1	heterozygous	C	
+rs9100000095	chr2	135242810	call	0/0	homozygous_ref		
+rs9100000096	chr2	135242814	call	0/1	heterozygous	G	
+rs9100000097	chr2	135242818	call	0/0	homozygous_ref		
+rs9100000098	chr2	135242822	call	0/0	homozygous_ref		
+rs9100000099	chr2	135242826	call	0/0	homozygous_ref		
+rs9100100000	chr7	87370684	call	0/0	homozygous_ref		
+rs9100100001	chr7	87370688	call	0/0	homozygous_ref		
+rs9100100002	chr7	87370692	call	0/0	homozygous_ref		
+rs9100100003	chr7	87370696	call	0/0	homozygous_ref		
+rs9100100004	chr7	87370700	call	1/1	homozygous_alt	A	
+rs9100100005	chr7	87370704	call	0/0	homozygous_ref		
+rs9100100006	chr7	87370708	call	0/0	homozygous_ref		
+rs9100100007	chr7	87370712	call	0/0	homozygous_ref		
+rs9100100008	chr7	87370716	call	0/0	homozygous_ref		
+rs9100100009	chr7	87370720	call	0/0	homozygous_ref		
+rs9100100010	chr7	87370724	call	0/0	homozygous_ref		
+rs9100100011	chr7	87370728	call	0/0	homozygous_ref		
+rs9100100012	chr7	87370732	call	0/0	homozygous_ref		
+rs9100100013	chr7	87370736	call	0/0	homozygous_ref		
+rs9100100014	chr7	87370740	call	0/0	homozygous_ref		
+rs9100100015	chr7	87370744	call	0/0	homozygous_ref		
+rs9100100016	chr7	87370748	call	0/0	homozygous_ref		
+rs9100100017	chr7	87370752	call	0/0	homozygous_ref		
+rs9100100018	chr7	87370756	call	0/0	homozygous_ref		
+rs9100100019	chr7	87370760	call	0/1	heterozygous	C	
+rs9100100020	chr7	87370764	call	0/0	homozygous_ref		
+rs9100100021	chr7	87370768	call	0/0	homozygous_ref		
+rs9100100022	chr7	87370772	call	0/0	homozygous_ref		
+rs9100100023	chr7	87370776	call	0/0	homozygous_ref		
+rs9100100024	chr7	87370780	call	0/0	homozygous_ref		
+rs9100100025	chr7	87370784	call	0/0	homozygous_ref		
+rs9100100026	chr7	87370788	call	0/1	heterozygous	C	
+rs9100100027	chr7	87370792	call	0/0	homozygous_ref		
+rs9100100028	chr7	87370796	call	0/0	homozygous_ref		
+rs9100100029	chr7	87370800	call	0/0	homozygous_ref		
+rs9100100030	chr7	87370804	call	0/0	homozygous_ref		
+rs9100100031	chr7	87370808	call	0/1	heterozygous	C	
+rs9100100032	chr7	87370812	call	0/0	homozygous_ref		
+rs9100100033	chr7	87370816	call	0/0	homozygous_ref		
+rs9100100034	chr7	87370820	call	0/0	homozygous_ref		
+rs9100100035	chr7	87370824	call	0/0	homozygous_ref		
+rs9100100036	chr7	87370828	call	0/0	homozygous_ref		
+rs9100100037	chr7	87370832	call	0/0	homozygous_ref		
+rs9100100038	chr7	87370836	call	0/0	homozygous_ref		
+rs9100100039	chr7	87370840	call	0/0	homozygous_ref		
+rs9100100040	chr7	87370844	call	0/0	homozygous_ref		
+rs9100100041	chr7	87370848	call	0/1	heterozygous	A	
+rs9100100042	chr7	87370852	call	0/0	homozygous_ref		
+rs9100100043	chr7	87370856	call	0/1	heterozygous	A	
+rs9100100044	chr7	87370860	call	0/0	homozygous_ref		
+rs9100100045	chr7	87370864	call	0/0	homozygous_ref		
+rs9100100046	chr7	87370868	call	0/0	homozygous_ref		
+rs9100100047	chr7	87370872	call	0/0	homozygous_ref		
+rs9100100048	chr7	87370876	call	0/0	homozygous_ref		
+rs9100100049	chr7	87370880	call	0/0	homozygous_ref		
+rs9100100050	chr7	87370884	call	0/0	homozygous_ref		
+rs9100100051	chr7	87370888	call	1/1	homozygous_alt	T	
+rs9100100052	chr7	87370892	call	0/1	heterozygous	C	
+rs9100100053	chr7	87370896	call	0/0	homozygous_ref		
+rs9100100054	chr7	87370900	call	0/0	homozygous_ref		
+rs9100100055	chr7	87370904	call	0/0	homozygous_ref		
+rs9100100056	chr7	87370908	call	0/0	homozygous_ref		
+rs9100100057	chr7	87370912	call	0/0	homozygous_ref		
+rs9100100058	chr7	87370916	call	0/0	homozygous_ref		
+rs9100100059	chr7	87370920	call	0/1	heterozygous	G	
+rs9100100060	chr7	87370924	call	0/0	homozygous_ref		
+rs9100100061	chr7	87370928	call	0/0	homozygous_ref		
+rs9100100062	chr7	87370932	call	0/0	homozygous_ref		
+rs9100100063	chr7	87370936	call	0/0	homozygous_ref		
+rs9100100064	chr7	87370940	call	0/0	homozygous_ref		
+rs9100100065	chr7	87370944	call	0/0	homozygous_ref		
+rs9100100066	chr7	87370948	call	0/0	homozygous_ref		
+rs9100100067	chr7	87370952	call	0/0	homozygous_ref		
+rs9100100068	chr7	87370956	call	0/0	homozygous_ref		
+rs9100100069	chr7	87370960	call	0/0	homozygous_ref		
+rs9100100070	chr7	87370964	call	0/0	homozygous_ref		
+rs9100100071	chr7	87370968	call	0/1	heterozygous	T	
+rs9100100072	chr7	87370972	call	0/0	homozygous_ref		
+rs9100100073	chr7	87370976	call	0/1	heterozygous	C	
+rs9100100074	chr7	87370980	call	0/0	homozygous_ref		
+rs9100100075	chr7	87370984	call	0/0	homozygous_ref		
+rs9100100076	chr7	87370988	call	0/0	homozygous_ref		
+rs9100100077	chr7	87370992	call	0/1	heterozygous	G	
+rs9100100078	chr7	87370996	call	0/0	homozygous_ref		
+rs9100100079	chr7	87371000	call	0/0	homozygous_ref		
+rs9100100080	chr7	87371004	call	0/0	homozygous_ref		
+rs9100100081	chr7	87371008	call	0/1	heterozygous	A	
+rs9100100082	chr7	87371012	call	0/0	homozygous_ref		
+rs9100100083	chr7	87371016	call	0/0	homozygous_ref		
+rs9100100084	chr7	87371020	call	0/0	homozygous_ref		
+rs9100100085	chr7	87371024	call	0/1	heterozygous	T	
+rs9100100086	chr7	87371028	call	0/0	homozygous_ref		
+rs9100100087	chr7	87371032	call	0/0	homozygous_ref		
+rs9100100088	chr7	87371036	call	0/1	heterozygous	C	
+rs9100100089	chr7	87371040	call	1/1	homozygous_alt	G	
+rs9100100090	chr7	87371044	call	0/1	heterozygous	C	
+rs9100100091	chr7	87371048	call	0/0	homozygous_ref		
+rs9100100092	chr7	87371052	call	0/0	homozygous_ref		
+rs9100100093	chr7	87371056	call	1/1	homozygous_alt	G	
+rs9100100094	chr7	87371060	call	0/0	homozygous_ref		
+rs9100100095	chr7	87371064	call	0/0	homozygous_ref		
+rs9100100096	chr7	87371068	call	1/1	homozygous_alt	A	
+rs9100100097	chr7	87371072	call	0/0	homozygous_ref		
+rs9100100098	chr7	87371076	call	0/0	homozygous_ref		
+rs9100100099	chr7	87371080	call	0/1	heterozygous	G	
+rs9100300000	chr12	20847066	call	0/0	homozygous_ref		
+rs9100300001	chr12	20847070	call	1/1	homozygous_alt	A	
+rs9100300002	chr12	20847074	call	0/0	homozygous_ref		
+rs9100300003	chr12	20847078	call	0/1	heterozygous	G	
+rs9100300004	chr12	20847082	call	0/0	homozygous_ref		
+rs9100300005	chr12	20847086	call	0/0	homozygous_ref		
+rs9100300006	chr12	20847090	call	0/1	heterozygous	T	
+rs9100300007	chr12	20847094	call	0/0	homozygous_ref		
+rs9100300008	chr12	20847098	call	0/0	homozygous_ref		
+rs9100300009	chr12	20847102	call	0/0	homozygous_ref		
+rs9100300010	chr12	20847106	call	0/0	homozygous_ref		
+rs9100300011	chr12	20847110	call	0/0	homozygous_ref		
+rs9100300012	chr12	20847114	call	0/0	homozygous_ref		
+rs9100300013	chr12	20847118	call	0/0	homozygous_ref		
+rs9100300014	chr12	20847122	call	0/0	homozygous_ref		
+rs9100300015	chr12	20847126	call	0/0	homozygous_ref		
+rs9100300016	chr12	20847130	call	0/0	homozygous_ref		
+rs9100300017	chr12	20847134	call	0/0	homozygous_ref		
+rs9100300018	chr12	20847138	call	0/1	heterozygous	C	
+rs9100300019	chr12	20847142	call	0/0	homozygous_ref		
+rs9100300020	chr12	20847146	call	0/0	homozygous_ref		
+rs9100300021	chr12	20847150	call	0/1	heterozygous	A	
+rs9100300022	chr12	20847154	call	0/1	heterozygous	C	
+rs9100300023	chr12	20847158	call	0/0	homozygous_ref		
+rs9100300024	chr12	20847162	call	0/0	homozygous_ref		
+rs9100300025	chr12	20847166	call	0/1	heterozygous	C	
+rs9100300026	chr12	20847170	call	0/0	homozygous_ref		
+rs9100300027	chr12	20847174	call	0/1	heterozygous	A	
+rs9100300028	chr12	20847178	call	0/0	homozygous_ref		
+rs9100300029	chr12	20847182	call	0/0	homozygous_ref		
+rs9100300030	chr12	20847186	call	0/1	heterozygous	T	
+rs9100300031	chr12	20847190	call	0/0	homozygous_ref		
+rs9100300032	chr12	20847194	call	0/0	homozygous_ref		
+rs9100300033	chr12	20847198	call	0/1	heterozygous	A	
+rs9100300034	chr12	20847202	call	0/0	homozygous_ref		
+rs9100300035	chr12	20847206	call	0/0	homozygous_ref		
+rs9100300036	chr12	20847210	call	0/1	heterozygous	C	
+rs9100300037	chr12	20847214	call	0/0	homozygous_ref		
+rs9100300038	chr12	20847218	call	0/0	homozygous_ref		
+rs9100300039	chr12	20847222	call	0/1	heterozygous	G	
+rs9100300040	chr12	20847226	call	0/0	homozygous_ref		
+rs9100300041	chr12	20847230	call	0/1	heterozygous	C	
+rs9100300042	chr12	20847234	call	0/1	heterozygous	G	
+rs9100300043	chr12	20847238	call	0/0	homozygous_ref		
+rs9100300044	chr12	20847242	call	0/0	homozygous_ref		
+rs9100300045	chr12	20847246	call	0/0	homozygous_ref		
+rs9100300046	chr12	20847250	call	0/0	homozygous_ref		
+rs9100300047	chr12	20847254	call	0/0	homozygous_ref		
+rs9100300048	chr12	20847258	call	0/0	homozygous_ref		
+rs9100300049	chr12	20847262	call	0/0	homozygous_ref		
+rs9100300050	chr12	20847266	call	0/0	homozygous_ref		
+rs9100300051	chr12	20847270	call	0/0	homozygous_ref		
+rs9100300052	chr12	20847274	call	1/1	homozygous_alt	C	
+rs9100300053	chr12	20847278	call	0/0	homozygous_ref		
+rs9100300054	chr12	20847282	call	0/0	homozygous_ref		
+rs9100300055	chr12	20847286	call	0/1	heterozygous	G	
+rs9100300056	chr12	20847290	call	0/0	homozygous_ref		
+rs9100300057	chr12	20847294	call	0/0	homozygous_ref		
+rs9100300058	chr12	20847298	call	0/0	homozygous_ref		
+rs9100300059	chr12	20847302	call	0/0	homozygous_ref		
+rs9100300060	chr12	20847306	call	0/1	heterozygous	A	
+rs9100300061	chr12	20847310	call	0/0	homozygous_ref		
+rs9100300062	chr12	20847314	call	0/0	homozygous_ref		
+rs9100300063	chr12	20847318	call	0/0	homozygous_ref		
+rs9100300064	chr12	20847322	call	0/0	homozygous_ref		
+rs9100300065	chr12	20847326	call	0/0	homozygous_ref		
+rs9100300066	chr12	20847330	call	0/0	homozygous_ref		
+rs9100300067	chr12	20847334	call	0/0	homozygous_ref		
+rs9100300068	chr12	20847338	call	0/0	homozygous_ref		
+rs9100300069	chr12	20847342	call	0/0	homozygous_ref		
+rs9100300070	chr12	20847346	call	0/0	homozygous_ref		
+rs9100300071	chr12	20847350	call	0/0	homozygous_ref		
+rs9100300072	chr12	20847354	call	0/0	homozygous_ref		
+rs9100300073	chr12	20847358	call	0/0	homozygous_ref		
+rs9100300074	chr12	20847362	call	0/0	homozygous_ref		
+rs9100300075	chr12	20847366	call	0/0	homozygous_ref		
+rs9100300076	chr12	20847370	call	0/0	homozygous_ref		
+rs9100300077	chr12	20847374	call	0/0	homozygous_ref		
+rs9100300078	chr12	20847378	call	0/0	homozygous_ref		
+rs9100300079	chr12	20847382	call	1/1	homozygous_alt	G	
+rs9100300080	chr12	20847386	call	0/0	homozygous_ref		
+rs9100300081	chr12	20847390	call	0/0	homozygous_ref		
+rs9100300082	chr12	20847394	call	0/0	homozygous_ref		
+rs9100300083	chr12	20847398	call	0/1	heterozygous	G	
+rs9100300084	chr12	20847402	call	0/0	homozygous_ref		
+rs9100300085	chr12	20847406	call	0/0	homozygous_ref		
+rs9100300086	chr12	20847410	call	0/1	heterozygous	T	
+rs9100300087	chr12	20847414	call	0/0	homozygous_ref		
+rs9100300088	chr12	20847418	call	0/0	homozygous_ref		
+rs9100300089	chr12	20847422	call	0/0	homozygous_ref		
+rs9100300090	chr12	20847426	call	0/1	heterozygous	T	
+rs9100300091	chr12	20847430	call	0/0	homozygous_ref		
+rs9100300092	chr12	20847434	call	0/0	homozygous_ref		
+rs9100300093	chr12	20847438	call	0/0	homozygous_ref		
+rs9100300094	chr12	20847442	call	0/0	homozygous_ref		
+rs9100300095	chr12	20847446	call	0/0	homozygous_ref		
+rs9100300096	chr12	20847450	call	0/0	homozygous_ref		
+rs9100300097	chr12	20847454	call	0/0	homozygous_ref		
+rs9100300098	chr12	20847458	call	0/0	homozygous_ref		
+rs9100300099	chr12	20847462	call	0/0	homozygous_ref		
+rs9100200000	chr16	52966088	call	0/0	homozygous_ref		
+rs9100200001	chr16	52966092	call	0/0	homozygous_ref		
+rs9100200002	chr16	52966096	call	0/0	homozygous_ref		
+rs9100200003	chr16	52966100	call	0/0	homozygous_ref		
+rs9100200004	chr16	52966104	call	0/0	homozygous_ref		
+rs9100200005	chr16	52966108	call	0/0	homozygous_ref		
+rs9100200006	chr16	52966112	call	0/0	homozygous_ref		
+rs9100200007	chr16	52966116	call	0/0	homozygous_ref		
+rs9100200008	chr16	52966120	call	0/0	homozygous_ref		
+rs9100200009	chr16	52966124	call	1/1	homozygous_alt	A	
+rs9100200010	chr16	52966128	call	0/0	homozygous_ref		
+rs9100200011	chr16	52966132	call	0/1	heterozygous	A	
+rs9100200012	chr16	52966136	call	0/1	heterozygous	C	
+rs9100200013	chr16	52966140	call	1/1	homozygous_alt	A	
+rs9100200014	chr16	52966144	call	0/0	homozygous_ref		
+rs9100200015	chr16	52966148	call	0/0	homozygous_ref		
+rs9100200016	chr16	52966152	call	0/0	homozygous_ref		
+rs9100200017	chr16	52966156	call	0/0	homozygous_ref		
+rs9100200018	chr16	52966160	call	0/0	homozygous_ref		
+rs9100200019	chr16	52966164	call	0/0	homozygous_ref		
+rs9100200020	chr16	52966168	call	0/0	homozygous_ref		
+rs9100200021	chr16	52966172	call	0/0	homozygous_ref		
+rs9100200022	chr16	52966176	call	0/0	homozygous_ref		
+rs9100200023	chr16	52966180	call	0/0	homozygous_ref		
+rs9100200024	chr16	52966184	call	0/0	homozygous_ref		
+rs9100200025	chr16	52966188	call	0/1	heterozygous	G	
+rs9100200026	chr16	52966192	call	0/0	homozygous_ref		
+rs9100200027	chr16	52966196	call	0/0	homozygous_ref		
+rs9100200028	chr16	52966200	call	0/0	homozygous_ref		
+rs9100200029	chr16	52966204	call	0/0	homozygous_ref		
+rs9100200030	chr16	52966208	call	0/0	homozygous_ref		
+rs9100200031	chr16	52966212	call	0/0	homozygous_ref		
+rs9100200032	chr16	52966216	call	0/0	homozygous_ref		
+rs9100200033	chr16	52966220	call	0/0	homozygous_ref		
+rs9100200034	chr16	52966224	call	0/0	homozygous_ref		
+rs9100200035	chr16	52966228	call	0/1	heterozygous	G	
+rs9100200036	chr16	52966232	call	0/0	homozygous_ref		
+rs9100200037	chr16	52966236	call	0/0	homozygous_ref		
+rs9100200038	chr16	52966240	call	0/1	heterozygous	G	
+rs9100200039	chr16	52966244	call	0/1	heterozygous	C	
+rs9100200040	chr16	52966248	call	0/0	homozygous_ref		
+rs9100200041	chr16	52966252	call	0/0	homozygous_ref		
+rs9100200042	chr16	52966256	call	0/0	homozygous_ref		
+rs9100200043	chr16	52966260	call	0/0	homozygous_ref		
+rs9100200044	chr16	52966264	call	0/0	homozygous_ref		
+rs9100200045	chr16	52966268	call	0/0	homozygous_ref		
+rs9100200046	chr16	52966272	call	0/0	homozygous_ref		
+rs9100200047	chr16	52966276	call	0/0	homozygous_ref		
+rs9100200048	chr16	52966280	call	0/0	homozygous_ref		
+rs9100200049	chr16	52966284	call	0/0	homozygous_ref		
+rs9100200050	chr16	52966288	call	0/0	homozygous_ref		
+rs9100200051	chr16	52966292	call	0/1	heterozygous	C	
+rs9100200052	chr16	52966296	call	0/1	heterozygous	A	
+rs9100200053	chr16	52966300	call	0/0	homozygous_ref		
+rs9100200054	chr16	52966304	call	0/1	heterozygous	A	
+rs9100200055	chr16	52966308	call	0/0	homozygous_ref		
+rs9100200056	chr16	52966312	call	0/0	homozygous_ref		
+rs9100200057	chr16	52966316	call	0/0	homozygous_ref		
+rs9100200058	chr16	52966320	call	0/0	homozygous_ref		
+rs9100200059	chr16	52966324	call	0/0	homozygous_ref		
+rs9100200060	chr16	52966328	call	0/0	homozygous_ref		
+rs9100200061	chr16	52966332	call	0/0	homozygous_ref		
+rs9100200062	chr16	52966336	call	0/0	homozygous_ref		
+rs9100200063	chr16	52966340	call	0/0	homozygous_ref		
+rs9100200064	chr16	52966344	call	0/0	homozygous_ref		
+rs9100200065	chr16	52966348	call	0/0	homozygous_ref		
+rs9100200066	chr16	52966352	call	0/0	homozygous_ref		
+rs9100200067	chr16	52966356	call	0/0	homozygous_ref		
+rs9100200068	chr16	52966360	call	0/0	homozygous_ref		
+rs9100200069	chr16	52966364	call	0/0	homozygous_ref		
+rs9100200070	chr16	52966368	call	0/0	homozygous_ref		
+rs9100200071	chr16	52966372	call	0/0	homozygous_ref		
+rs9100200072	chr16	52966376	call	0/0	homozygous_ref		
+rs9100200073	chr16	52966380	call	0/0	homozygous_ref		
+rs9100200074	chr16	52966384	call	0/0	homozygous_ref		
+rs9100200075	chr16	52966388	call	0/0	homozygous_ref		
+rs9100200076	chr16	52966392	call	0/0	homozygous_ref		
+rs9100200077	chr16	52966396	call	0/0	homozygous_ref		
+rs9100200078	chr16	52966400	call	0/0	homozygous_ref		
+rs9100200079	chr16	52966404	call	0/0	homozygous_ref		
+rs9100200080	chr16	52966408	call	0/1	heterozygous	C	
+rs9100200081	chr16	52966412	call	0/0	homozygous_ref		
+rs9100200082	chr16	52966416	call	0/0	homozygous_ref		
+rs9100200083	chr16	52966420	call	0/0	homozygous_ref		
+rs9100200084	chr16	52966424	call	0/0	homozygous_ref		
+rs9100200085	chr16	52966428	call	0/0	homozygous_ref		
+rs9100200086	chr16	52966432	call	0/0	homozygous_ref		
+rs9100200087	chr16	52966436	call	0/0	homozygous_ref		
+rs9100200088	chr16	52966440	call	0/0	homozygous_ref		
+rs9100200089	chr16	52966444	call	0/0	homozygous_ref		
+rs9100200090	chr16	52966448	call	0/0	homozygous_ref		
+rs9100200091	chr16	52966452	call	0/0	homozygous_ref		
+rs9100200092	chr16	52966456	call	0/0	homozygous_ref		
+rs9100200093	chr16	52966460	call	0/0	homozygous_ref		
+rs9100200094	chr16	52966464	call	0/0	homozygous_ref		
+rs9100200095	chr16	52966468	call	0/0	homozygous_ref		
+rs9100200096	chr16	52966472	call	0/0	homozygous_ref		
+rs9100200097	chr16	52966476	call	0/0	homozygous_ref		
+rs9100200098	chr16	52966480	call	0/0	homozygous_ref		
+rs9100200099	chr16	52966484	call	0/0	homozygous_ref		

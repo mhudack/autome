@@ -1,0 +1,55 @@
+{
+ "generator": "scripts/gen_demo_fixtures.py",
+ "marker": "SYNTHETIC DEMO FIXTURE",
+ "pages": [
+  {
+   "body": "Starting the year with two goals: a half marathon in the fall, and sleeping like a person who isn't tired all the time. First long run of the plan was 9.9 km at 6:36 per km and it felt hard.",
+   "day": -352,
+   "mood": 3,
+   "title": "A year of keeping track"
+  },
+  {
+   "body": "Results back. Ferritin 14 ug/L and vitamin D 37 nmol/L, both under range, which would explain some of the tiredness. GGT 46 U/L, also over. The doctor suggested iron and vitamin D and a recheck in six months.",
+   "day": -338,
+   "mood": 4,
+   "title": "First blood panel"
+  },
+  {
+   "body": "Trying something simple: no drinks Monday through Thursday. Weekends as normal, more or less. Curious whether the ring notices.",
+   "day": -185,
+   "mood": 4,
+   "title": "Weeknights off"
+  },
+  {
+   "body": "13.2 km this morning at 6:06 per km and I could have kept going. Not sure if it's the iron, the training or the weeknights off. Probably all three.",
+   "day": -148,
+   "mood": 5,
+   "title": "Long run felt easy"
+  },
+  {
+   "body": "The product launch is three weeks out and the evenings have gone. Working until midnight, coffee after lunch, skipping Tuesday runs. Writing this down so I remember it was a choice.",
+   "day": -118,
+   "mood": 2,
+   "title": "Launch weeks"
+  },
+  {
+   "body": "Launch went out. Slept 7h 22m last night. Back to the plan on Monday.",
+   "day": -98,
+   "mood": 3,
+   "title": "Shipped"
+  },
+  {
+   "body": "Half marathon in 1:48:56. Average heart rate 164. Legs went at kilometer 17 but I held on. Under two hours was the goal.",
+   "day": -40,
+   "mood": 3,
+   "title": "Race day"
+  },
+  {
+   "body": "Ferritin 31, vitamin D 68: both back in range. LDL 3.1 mmol/L, down from 3.6 but still over the lab's line. Booking a visit to talk it through.",
+   "day": -13,
+   "mood": 5,
+   "title": "Third panel"
+  }
+ ],
+ "seed": 30
+}

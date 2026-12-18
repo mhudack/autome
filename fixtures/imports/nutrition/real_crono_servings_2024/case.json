@@ -1,0 +1,156 @@
+{
+ "detect": {
+  "contains": [
+   "cronometer"
+  ]
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "servings.csv",
+ "input": "input.csv",
+ "note": "The 2024 servings layout: no Time column (so the meal-typical hour), 'Added Sugars (g)' after 'Sugars (g)' and before 'Net Carbs (g)'.",
+ "oracle": {
+  "complete": true,
+  "days": {
+   "2025-09-20": {
+    "calories": 1141.18,
+    "carbs": 148.2,
+    "fat": 23.59,
+    "protein": 54.89
+   }
+  },
+  "granularity": "entry",
+  "rows": [
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 554.4,
+    "calories_tol": 0.01,
+    "carbs": 107.8,
+    "created_hours": [
+     5,
+     10
+    ],
+    "fat": 3.52,
+    "fiber": 4.62,
+    "food_name": "Bagels, plain, enriched, with calcium propionate",
+    "granularity": "entry",
+    "log_date": "2025-09-20",
+    "meal": "breakfast",
+    "protein": 21.56,
+    "servings": 1,
+    "sodium": 968.0,
+    "source": "cronometer",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 9.68
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 88.5,
+    "calories_tol": 0.01,
+    "carbs": 5.4,
+    "created_hours": [
+     5,
+     10
+    ],
+    "fat": 0.6,
+    "fiber": 0.0,
+    "food_name": "Greek Yogurt, Plain, Nonfat",
+    "granularity": "entry",
+    "log_date": "2025-09-20",
+    "meal": "breakfast",
+    "protein": 15.3,
+    "servings": 1,
+    "sodium": 54.0,
+    "source": "cronometer",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 4.86
+   },
+   {
+    "alcohol_drinks": null,
+    "caffeine": null,
+    "calories": 369.02,
+    "calories_tol": 0.01,
+    "carbs": 31.2,
+    "created_hours": [
+     11,
+     14
+    ],
+    "fat": 19.4,
+    "fiber": 2.1,
+    "food_name": "Chicken Salad Sandwich, Prepared",
+    "granularity": "entry",
+    "log_date": "2025-09-20",
+    "meal": "lunch",
+    "protein": 17.5,
+    "servings": 1,
+    "sodium": 702.0,
+    "source": "cronometer",
+    "source_meal": "Lunch",
+    "source_meal_optional": true,
+    "sugar": null
+   },
+   {
+    "alcohol_drinks": 1.1143,
+    "caffeine": 0.0,
+    "calories": 125.0,
+    "calories_tol": 0.01,
+    "carbs": 3.8,
+    "created_hours": [
+     17,
+     21
+    ],
+    "fat": 0.0,
+    "fiber": 0.0,
+    "food_name": "Wine, red",
+    "granularity": "entry",
+    "log_date": "2025-09-20",
+    "meal": "dinner",
+    "protein": 0.1,
+    "servings": 1,
+    "sodium": 6.0,
+    "source": "cronometer",
+    "source_meal": "Dinner",
+    "source_meal_optional": true,
+    "sugar": 0.9
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 142.0,
+    "calories": 4.26,
+    "calories_tol": 0.01,
+    "carbs": 0.0,
+    "created_hours": [
+     5,
+     10
+    ],
+    "fat": 0.07,
+    "fiber": 0.0,
+    "food_name": "SYNTHETIC FIXTURE Coffee, brewed from grounds",
+    "granularity": "entry",
+    "log_date": "2025-09-20",
+    "meal": "breakfast",
+    "protein": 0.43,
+    "servings": 1,
+    "sodium": 7.1,
+    "source": "cronometer",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 0.0
+   }
+  ],
+  "skipped": {}
+ },
+ "provenance": {
+  "columns_from": "SOURCES.md \u00a7Cronometer: public servings.csv files with nutrient columns (2023, 2024)",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "cronometer",
+ "verified_against_real_export": false
+}

@@ -1,0 +1,249 @@
+{
+  "version": "2026-12-05.1",
+  "build": "GRCh38",
+  "description": "Curated panel of classic human evolutionary adaptation and balancing-selection loci on GRCh38, verified against Ensembl GRCh38 sequence and 1000 Genomes allele frequencies.",
+  "markers": [
+    {
+      "rsid": "rs2814778",
+      "chrom": "chr1",
+      "pos": 159204893,
+      "ref": "T",
+      "alt": "C",
+      "derived_allele": "C",
+      "gene": "ACKR1 (DARC)",
+      "title": "Duffy-null malaria resistance",
+      "era": "~42,000 years ago · Sub-Saharan Africa",
+      "era_kya": 42,
+      "region": "Sub-Saharan Africa",
+      "story": "Silences the Duffy chemokine receptor specifically on red blood cells, blocking Plasmodium vivax malaria from entering erythrocytes. One of the strongest selective sweeps ever measured in the human genome.",
+      "genotype_interpretations": {
+        "0": "Ancestral Duffy-positive promoter (typical outside Sub-Saharan Africa; standard erythroid receptor expression).",
+        "1": "One copy of the Duffy-null allele (partial reduction in erythroid Duffy expression).",
+        "2": "Two copies of the Duffy-null allele — confers near-complete resistance to Plasmodium vivax malaria and explains lower baseline neutrophil counts (Duffy-null associated neutrophil count, DANC, formerly benign ethnic neutropenia)."
+      },
+      "reference_freq": {"AFR": 0.964, "EUR": 0.006, "EAS": 0.000, "SAS": 0.000, "AMR": 0.078},
+      "citation": "Hamblin & Di Rienzo 2000 (AJHG); McManus et al. 2017 (PLOS Genetics)",
+      "pmid": "28282382"
+    },
+    {
+      "rsid": "rs3827760",
+      "chrom": "chr2",
+      "pos": 108897145,
+      "ref": "A",
+      "alt": "G",
+      "derived_allele": "G",
+      "gene": "EDAR",
+      "title": "Hair thickness & sweat gland density",
+      "era": "~30,000–35,000 years ago · East Asia",
+      "era_kya": 32,
+      "region": "East Asia & Americas",
+      "story": "The EDAR Val370Ala mutation arose in Ice Age East Asia and swept across East Asian and Indigenous American ancestors, increasing scalp hair shaft diameter, eccrine sweat gland density, and shovel-shaped incisor morphology.",
+      "genotype_interpretations": {
+        "0": "Ancestral EDAR variant (typical of European, African, and South Asian lineages).",
+        "1": "One copy of the derived Val370Ala allele (intermediate effect on hair shaft thickness and eccrine sweat gland density).",
+        "2": "Two copies of the derived Val370Ala allele — strongly associated with thicker straight hair shafts and denser eccrine sweat glands."
+      },
+      "reference_freq": {"AFR": 0.003, "EUR": 0.011, "EAS": 0.873, "SAS": 0.013, "AMR": 0.392},
+      "citation": "Kamberov et al. 2013 (Cell)",
+      "pmid": "23415220"
+    },
+    {
+      "rsid": "rs17822931",
+      "chrom": "chr16",
+      "pos": 48224287,
+      "ref": "C",
+      "alt": "T",
+      "derived_allele": "T",
+      "gene": "ABCC11",
+      "title": "Dry vs. wet earwax & axillary sweat",
+      "era": "~20,000–30,000 years ago · Northeast Asia",
+      "era_kya": 25,
+      "region": "East & Northeast Asia",
+      "story": "A single amino-acid change (Gly180Arg) disables an apocrine sweat-gland transporter, producing dry, flaky earwax and dramatically reducing underarm odor precursors—a classic signature of cold-climate East Asian selection.",
+      "genotype_interpretations": {
+        "0": "Ancestral functional ABCC11 transporter — wet earwax type and typical apocrine axillary secretion.",
+        "1": "One copy of the derived variant — wet earwax is dominant, with slightly reduced apocrine secretion.",
+        "2": "Two copies of the derived variant — dry earwax type and minimal apocrine underarm odor production."
+      },
+      "reference_freq": {"AFR": 0.012, "EUR": 0.136, "EAS": 0.780, "SAS": 0.482, "AMR": 0.140},
+      "citation": "Yoshiura et al. 2006 (Nature Genetics)",
+      "pmid": "16444273"
+    },
+    {
+      "rsid": "rs1426654",
+      "chrom": "chr15",
+      "pos": 48134287,
+      "ref": "A",
+      "alt": "G",
+      "derived_allele": "A",
+      "gene": "SLC24A5",
+      "title": "West Eurasian skin pigmentation sweep",
+      "era": "~10,000–28,000 years ago · West Eurasia",
+      "era_kya": 19,
+      "region": "West Eurasia & South Asia",
+      "story": "The Ala111Thr substitution in the melanosome cation exchanger SLC24A5 drove one of the sharpest selective sweeps in West Eurasian prehistory, facilitating vitamin D synthesis at lower-UV northern latitudes.",
+      "genotype_interpretations": {
+        "0": "Two copies of the ancestral Ala111 allele (typical in Sub-Saharan African and East Asian ancestries).",
+        "1": "One copy of the derived Thr111 allele (intermediate effect on melanin synthesis).",
+        "2": "Two copies of the derived Thr111 allele — nearly fixed across Europe (~99.7%) and common across South and West Asia."
+      },
+      "reference_freq": {"AFR": 0.074, "EUR": 0.997, "EAS": 0.012, "SAS": 0.685, "AMR": 0.589},
+      "citation": "Lamason et al. 2005 (Science)",
+      "pmid": "16357253"
+    },
+    {
+      "rsid": "rs1229984",
+      "chrom": "chr4",
+      "pos": 99318162,
+      "ref": "T",
+      "alt": "C",
+      "derived_allele": "T",
+      "gene": "ADH1B",
+      "title": "Rapid alcohol oxidation sweep",
+      "era": "~7,000–10,000 years ago · Neolithic East Asia",
+      "era_kya": 9,
+      "region": "East Asia",
+      "story": "The ADH1B*2 (Arg48His) variant accelerates conversion of ethanol into acetaldehyde by ~40-fold and rose sharply alongside Neolithic rice domestication and fermented-beverage production in East Asia.",
+      "genotype_interpretations": {
+        "0": "Ancestral ADH1B allele — standard ethanol oxidation rate.",
+        "1": "One copy of the derived rapid-metabolizer allele (faster acetaldehyde production; strongly protective against heavy alcohol dependence).",
+        "2": "Two copies of the derived rapid-metabolizer allele — markedly faster ethanol-to-acetaldehyde conversion."
+      },
+      "reference_freq": {"AFR": 0.002, "EUR": 0.029, "EAS": 0.697, "SAS": 0.020, "AMR": 0.058},
+      "citation": "Peng et al. 2010 (BMC Evol Biol)",
+      "pmid": "20089146"
+    },
+    {
+      "rsid": "rs16891982",
+      "chrom": "chr5",
+      "pos": 33951588,
+      "ref": "C",
+      "alt": "G",
+      "derived_allele": "G",
+      "gene": "SLC45A2",
+      "title": "European pigmentation sweep",
+      "era": "~6,000–12,000 years ago · Early Europe",
+      "era_kya": 9,
+      "region": "Europe",
+      "story": "The Leu374Phe substitution in SLC45A2 rose from low frequency in early European farmers to near fixation across Northern and Western Europe over the last ~6,000 years.",
+      "genotype_interpretations": {
+        "0": "Ancestral Leu374 allele (associated with darker baseline skin and hair pigmentation).",
+        "1": "One copy of the derived Phe374 allele (intermediate lightening effect).",
+        "2": "Two copies of the derived Phe374 allele — the major European pigmentation sweep allele."
+      },
+      "reference_freq": {"AFR": 0.036, "EUR": 0.938, "EAS": 0.006, "SAS": 0.059, "AMR": 0.464},
+      "citation": "Norton et al. 2007 (Mol Biol Evol)",
+      "pmid": "17182896"
+    },
+    {
+      "rsid": "rs4988235",
+      "chrom": "chr2",
+      "pos": 135851076,
+      "ref": "G",
+      "alt": "A",
+      "derived_allele": "A",
+      "gene": "MCM6 / LCT",
+      "title": "Adult lactase persistence",
+      "era": "~8,000 years ago · Neolithic Europe",
+      "era_kya": 8,
+      "region": "Europe & Western Eurasia",
+      "story": "An enhancer mutation inside MCM6 keeps the neighboring LCT (lactase) gene switched on after childhood, spreading rapidly through European dairy-herding populations during the Neolithic and Bronze Age.",
+      "genotype_interpretations": {
+        "0": "Ancestral lactase non-persistence at the European MCM6 site (note: independent East African and Arabian lactase-persistence mutations exist at nearby bases).",
+        "1": "One copy of the European lactase-persistence allele — sufficient to sustain adult lactase production (dominant trait).",
+        "2": "Two copies of the European lactase-persistence allele — sustained adult lactase enzyme activity for digesting fresh milk."
+      },
+      "reference_freq": {"AFR": 0.027, "EUR": 0.508, "EAS": 0.000, "SAS": 0.113, "AMR": 0.216},
+      "citation": "Bersaglieri et al. 2004 (AJHG); Enattah et al. 2002 (Nat Genet)",
+      "pmid": "15114531"
+    },
+    {
+      "rsid": "rs12913832",
+      "chrom": "chr15",
+      "pos": 28120472,
+      "ref": "A",
+      "alt": "G",
+      "derived_allele": "G",
+      "gene": "HERC2 / OCA2",
+      "title": "Blue & light iris regulatory switch",
+      "era": "~6,000–10,000 years ago · Black Sea region",
+      "era_kya": 8,
+      "region": "Europe & West Asia",
+      "story": "A single regulatory base inside HERC2 dims the promoter of neighboring OCA2 specifically in the iris—tracing back to a founder haplotype that spread across Mesolithic and Neolithic Europe.",
+      "genotype_interpretations": {
+        "0": "Two copies of the ancestral allele — strongly predicts brown eyes.",
+        "1": "One copy of the derived HERC2 switch — typically brown, hazel, or green eyes depending on other eye-color modifiers.",
+        "2": "Two copies of the derived HERC2 switch — strongly predicts blue, gray, or light green eyes."
+      },
+      "reference_freq": {"AFR": 0.028, "EUR": 0.636, "EAS": 0.002, "SAS": 0.071, "AMR": 0.202},
+      "citation": "Eiberg et al. 2008 (Human Genetics)",
+      "pmid": "18172690"
+    },
+    {
+      "rsid": "rs174546",
+      "chrom": "chr11",
+      "pos": 61802358,
+      "ref": "C",
+      "alt": "T",
+      "derived_allele": "C",
+      "gene": "FADS1",
+      "title": "Agricultural fatty-acid desaturation shift",
+      "era": "~5,000–8,000 years ago · Agricultural transition",
+      "era_kya": 6,
+      "region": "Global (diet-driven selection)",
+      "story": "The FADS1/FADS2 cluster controls conversion of plant omega-3/6 precursors into long-chain fatty acids (EPA, DHA, arachidonic acid). The high-conversion haplotype (C) experienced renewed selection in grain-farming populations, while the low-conversion haplotype (T) was favored in marine-rich Arctic and coastal diets.",
+      "genotype_interpretations": {
+        "0": "Two copies of the lower-conversion FADS1 haplotype (T) — historically favored in marine- and animal-fat-rich diets with direct dietary EPA/DHA.",
+        "1": "One copy of the higher-conversion agricultural haplotype (C) — intermediate omega-3/6 desaturase activity.",
+        "2": "Two copies of the higher-conversion agricultural haplotype (C) — stronger endogenous conversion of plant-based fatty acids into long-chain PUFAs."
+      },
+      "reference_freq": {"AFR": 0.978, "EUR": 0.653, "EAS": 0.434, "SAS": 0.863, "AMR": 0.414},
+      "citation": "Mathieson et al. 2015 (Nature); Ameur et al. 2012 (AJHG)",
+      "pmid": "26595274"
+    },
+    {
+      "rsid": "rs671",
+      "chrom": "chr12",
+      "pos": 111803962,
+      "ref": "G",
+      "alt": "A",
+      "derived_allele": "A",
+      "gene": "ALDH2",
+      "title": "Aldehyde dehydrogenase 2 (alcohol flush)",
+      "era": "~2,000–3,000 years ago · East Asia",
+      "era_kya": 3,
+      "region": "East Asia",
+      "story": "The ALDH2*2 (Glu504Lys) mutation markedly slows clearance of acetaldehyde after drinking alcohol, causing facial flushing and nausea. Spread across East Asia over the past few millennia.",
+      "genotype_interpretations": {
+        "0": "Ancestral active ALDH2 enzyme — typical acetaldehyde clearance.",
+        "1": "One copy of the derived ALDH2*2 allele — reduced enzyme activity (~10–20% of normal), typically causing alcohol flush reaction.",
+        "2": "Two copies of the derived ALDH2*2 allele — near-absent ALDH2 activity with pronounced alcohol intolerance."
+      },
+      "reference_freq": {"AFR": 0.002, "EUR": 0.000, "EAS": 0.174, "SAS": 0.000, "AMR": 0.003},
+      "citation": "Oota et al. 2004 (Ann Hum Genet)",
+      "pmid": "15008789"
+    },
+    {
+      "rsid": "rs713598",
+      "chrom": "chr7",
+      "pos": 141973545,
+      "ref": "C",
+      "alt": "G",
+      "derived_allele": "C",
+      "gene": "TAS2R38",
+      "title": "Bitter-taste receptor (balancing selection)",
+      "era": "Ancient (>100,000 years) · Worldwide balancing selection",
+      "era_kya": 150,
+      "region": "Worldwide",
+      "story": "One of the signature examples of ancient balancing selection in humans: both the ancestral bitter-taster (Pro49, G) and derived non-taster (Ala49, C) forms of TAS2R38 have been maintained across Africa, Europe, Asia, and the Americas for hundreds of thousands of years—shaping sensitivity to thiourea compounds in brassica vegetables.",
+      "genotype_interpretations": {
+        "0": "Two copies of the ancestral Pro49 (taster) allele — heightened sensitivity to bitter compounds like PTC/PROP and brassica glucosinolates.",
+        "1": "One ancestral Pro49 (taster) copy and one derived Ala49 (non-taster) copy — typically able to taste moderate PTC/PROP bitterness.",
+        "2": "Two copies of the derived Ala49 (non-taster) allele at this site — reduced sensitivity to PTC/PROP bitterness in cruciferous vegetables."
+      },
+      "reference_freq": {"AFR": 0.525, "EUR": 0.578, "EAS": 0.324, "SAS": 0.655, "AMR": 0.341},
+      "citation": "Wooding et al. 2004 (AJHG); Kim et al. 2003 (Science)",
+      "pmid": "14997422"
+    }
+  ]
+}

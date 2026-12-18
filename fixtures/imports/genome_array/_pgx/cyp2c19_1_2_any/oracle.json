@@ -1,0 +1,18 @@
+{
+ "about": "CYP2C19 *1/*2, ancestry not confident, *9 and *35 not on the chip",
+ "genes": {
+  "CYP2C19": {
+   "coverage_note": null,
+   "diplotype": null,
+   "phenotype": null,
+   "status": "not_determined",
+   "variants_detected": [
+    {
+     "genotype": "0/1",
+     "rsid": "rs4244285"
+    }
+   ]
+  }
+ },
+ "recommendations": {}
+}

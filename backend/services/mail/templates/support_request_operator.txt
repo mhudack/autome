@@ -1,0 +1,5 @@
+New support request #${request_id} from user ${user_id} (${kind_label}).
+
+${site_url}/operator/support/${request_id}
+
+Autome

@@ -1,0 +1,33 @@
+{
+ "detect": {
+  "contains": [
+   "myfitnesspal",
+   "mfp"
+  ]
+ },
+ "expect": {
+  "error": "ImportError",
+  "outcome": "error"
+ },
+ "filename": "Nutrition-Summary-2025-10-01-to-2025-10-20.csv",
+ "input": "input.csv",
+ "note": "TODAY'S BEHAVIOR, DECISION PENDING. A 2019-style export whose day note is not quoted: the note's four non-blank continuation lines follow each of Oct 1's four meal rows as records of their own (16 of 96), so the whole file is refused under the 1% rule. Whether such lines should be skipped instead is open; change this case when that is decided.",
+ "oracle": {
+  "error": {
+   "codes": [
+    "invalid_rows"
+   ],
+   "messages": [
+    "16 of 96 rows couldn't be read. Nothing was imported."
+   ]
+  }
+ },
+ "provenance": {
+  "columns_from": "SOURCES.md \u00a7MyFitnessPal: six public Nutrition-Summary exports (2016\u20132026, structure only) and the Exercise/Measurement summaries beside them",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "myfitnesspal",
+ "verified_against_real_export": false
+}

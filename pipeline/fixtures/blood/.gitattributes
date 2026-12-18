@@ -1,0 +1,2 @@
+# Generated PDFs: never diff or convert line endings.
+*.pdf binary

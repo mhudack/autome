@@ -1,0 +1,8 @@
+You're in.
+
+Sign in with Google as ${email}:
+${sign_in_url}
+
+Questions? Reply to this email.
+
+Autome

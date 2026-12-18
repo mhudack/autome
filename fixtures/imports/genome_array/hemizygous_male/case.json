@@ -1,0 +1,101 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "male.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 689,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 694,
+  "sex": "male",
+  "sites": [
+   {
+    "call": "T",
+    "chrom": "chrX",
+    "expect": {
+     "alt": "T",
+     "genotype": "1",
+     "status": "call",
+     "zygosity": "hemizygous"
+    },
+    "id": "rs1050828",
+    "in": "X:153764217",
+    "label": "G6PD",
+    "pos": 154536002
+   },
+   {
+    "call": "A",
+    "chrom": "chrY",
+    "expect": {
+     "genotype": "0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs9786184",
+    "in": "Y:2887824",
+    "label": "Y SNP",
+    "pos": 3019783
+   },
+   {
+    "call": "AG",
+    "chrom": "chrY",
+    "expect": {
+     "reason": "heterozygous_haploid",
+     "status": "no_call"
+    },
+    "id": "rs2032658",
+    "in": "Y:15581983",
+    "label": "Y SNP (large shift)",
+    "pos": 13470103
+   },
+   {
+    "call": "G",
+    "chrom": "chrM",
+    "expect": {
+     "alt": "G",
+     "genotype": "1",
+     "status": "call",
+     "zygosity": "hemizygous"
+    },
+    "id": "rs267606617",
+    "in": "MT:1555",
+    "label": "MT-RNR1 m.1555",
+    "pos": 1555
+   },
+   {
+    "call": "A",
+    "chrom": "chrM",
+    "expect": {
+     "genotype": "0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs199474657",
+    "in": "MT:3243",
+    "label": "MT-TL1 m.3243",
+    "pos": 3243
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "8060fa5242be718b307e48afb93ba8411f74d2eb36d823950aef9715b9af7468",
+   "kind": "array",
+   "vendor": "23andme"
+  }
+ },
+ "provenance": {
+  "description": "male: haploid X/Y/MT, het-on-haploid \u2192 no_call",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 505
+ }
+}

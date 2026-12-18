@@ -1,0 +1,5 @@
+{
+ "code": "unknown_member",
+ "error": "MalformedInput",
+ "message": "This zip contains files that aren't part of a MyFitnessPal export."
+}

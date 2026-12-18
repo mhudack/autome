@@ -1,0 +1,60 @@
+# VCF parsing
+cyvcf2>=0.31.0
+
+# .genome bundles (genome.computer) are hive-partitioned parquet; see
+# backend/services/genome_bundle.py.
+pyarrow>=15
+
+# Web framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+
+# HTTP client
+requests>=2.31.0
+
+# Utilities
+python-dotenv>=1.0.0
+tqdm>=4.66.0
+
+# Database
+psycopg2-binary>=2.9.9
+
+# PDF parsing
+# pdfplumber, pdfminer.six and pypdfium2 read untrusted uploads, so the copies
+# installed are the hash-checked ones from requirements-hashed.txt, installed
+# first (HUD-75). Listed here only so this run installs pdfplumber's other
+# dependencies; constraints.txt holds this run to the same versions.
+pdfplumber==0.11.10
+
+# DICOM parsing
+pydicom>=2.4.0
+
+# Authentication
+authlib>=1.3.0
+python-jose[cryptography]>=3.3.0
+itsdangerous>=2.1.0
+httpx>=0.26.0
+h2>=4.0.0
+
+# MCP Server
+# Capped below 2.0: mcp 2.x moved `mcp.server.fastmcp`, which mcp_server/
+# dna_server.py imports, so an unbounded spec takes uvicorn down at boot with
+# ModuleNotFoundError the first time a build misses the layer cache and
+# re-resolves. That happened on 2026-08-03 (release v338).
+mcp[cli]>=1.28.1,<2.0.0
+
+# Error tracking. One major, the one backend/services/secret_scrub.py's
+# sentry_options and its scrubbing hooks are written and tested against; a
+# new major is a deliberate change, not something a rebuild picks up (HUD-111).
+sentry-sdk[fastapi]>=2,<3
+
+# AI features run through the webui channel into the Claude Code
+# session on the server (see backend/services/claude_channel.py +
+# plugins/webui), so no in-process LLM SDK is needed here.
+
+# Image processing
+Pillow>=10.0.0
+
+timezonefinder>=6.5.0
+anthropic>=0.40.0

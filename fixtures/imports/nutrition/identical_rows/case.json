@@ -1,0 +1,99 @@
+{
+ "detect": {
+  "contains": [
+   "cronometer"
+  ]
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "servings.csv",
+ "input": "input.csv",
+ "note": "Two identical coffees at 08:00 are two rows with distinct source_keys (ordinal), never collapsed.",
+ "oracle": {
+  "complete": true,
+  "days": {
+   "2025-03-15": {
+    "calories": 304.0,
+    "carbs": 54.0,
+    "fat": 5.0,
+    "protein": 10.6
+   }
+  },
+  "granularity": "entry",
+  "rows": [
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 95.0,
+    "calories": 2.0,
+    "calories_tol": 0.01,
+    "carbs": 0.0,
+    "created_at_utc": "2025-03-15T08:00:00",
+    "fat": 0.0,
+    "fiber": 0.0,
+    "food_name": "Black coffee",
+    "granularity": "entry",
+    "log_date": "2025-03-15",
+    "meal": "breakfast",
+    "protein": 0.3,
+    "servings": 1,
+    "sodium": 5.0,
+    "source": "cronometer",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 0.0
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 95.0,
+    "calories": 2.0,
+    "calories_tol": 0.01,
+    "carbs": 0.0,
+    "created_at_utc": "2025-03-15T08:00:00",
+    "fat": 0.0,
+    "fiber": 0.0,
+    "food_name": "Black coffee",
+    "granularity": "entry",
+    "log_date": "2025-03-15",
+    "meal": "breakfast",
+    "protein": 0.3,
+    "servings": 1,
+    "sodium": 5.0,
+    "source": "cronometer",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 0.0
+   },
+   {
+    "alcohol_drinks": 0.0,
+    "caffeine": 0.0,
+    "calories": 300.0,
+    "calories_tol": 0.01,
+    "carbs": 54.0,
+    "created_at_utc": "2025-03-15T08:05:00",
+    "fat": 5.0,
+    "fiber": 8.0,
+    "food_name": "SYNTHETIC FIXTURE Rolled oats",
+    "granularity": "entry",
+    "log_date": "2025-03-15",
+    "meal": "breakfast",
+    "protein": 10.0,
+    "servings": 1,
+    "sodium": 5.0,
+    "source": "cronometer",
+    "source_meal": "Breakfast",
+    "source_meal_optional": true,
+    "sugar": 1.0
+   }
+  ],
+  "skipped": {}
+ },
+ "provenance": {
+  "columns_from": "NUT \u00a71 (milldr/crono, johnzastrow/garminview, averagejoematt/life-platform)",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "cronometer",
+ "verified_against_real_export": false
+}

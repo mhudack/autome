@@ -1,0 +1,30 @@
+{
+ "detect": {
+  "any": true
+ },
+ "expect": {
+  "error": "ImportError",
+  "outcome": "error"
+ },
+ "filename": "servings.csv",
+ "input": "input.csv",
+ "note": "Free-account servings.csv: refused, never imported as zeros.",
+ "oracle": {
+  "error": {
+   "codes": [
+    "no_nutrients"
+   ],
+   "messages": [
+    "This Cronometer food log has no nutrient columns. Export Daily Nutrition and upload that file."
+   ]
+  }
+ },
+ "provenance": {
+  "columns_from": "NUT \u00a71 (milldr/crono, johnzastrow/garminview, averagejoematt/life-platform)",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "cronometer",
+ "verified_against_real_export": false
+}

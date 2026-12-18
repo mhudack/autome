@@ -1,0 +1,10 @@
+Autome replied to your support request:
+
+${reply}
+
+Replies to this email don't reach this thread.
+
+Reply in Autome:
+${site_url}/support/${request_id}
+
+${thread}Autome

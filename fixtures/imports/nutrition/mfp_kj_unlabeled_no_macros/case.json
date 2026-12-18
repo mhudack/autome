@@ -1,0 +1,33 @@
+{
+ "detect": {
+  "contains": [
+   "myfitnesspal",
+   "mfp"
+  ]
+ },
+ "expect": {
+  "error": "ImportError",
+  "outcome": "error"
+ },
+ "filename": "Nutrition-Summary-2025-06-10-to-2025-06-13.csv",
+ "input": "input.csv",
+ "note": "Calories only (Quick Add), 9,200 a day under a plain 'Calories' header: too few macros to tell kJ by ratio, and no day like that is kcal. Refused (review W3).",
+ "oracle": {
+  "error": {
+   "codes": [
+    "energy_unit"
+   ],
+   "messages": [
+    "This file's energy figures look like kilojoules but don't say so. Set the app to kcal, export again and upload that file."
+   ]
+  }
+ },
+ "provenance": {
+  "columns_from": "NUT \u00a71 (TraceApps/nutritrace, lenghuang/nycm-2026, marcus-furius/health-intel); food_diary.csv layout from the lead's note of Oct 10, 2026",
+  "generator": "scripts/gen_nutrition_fixtures.py",
+  "kind": "synthetic",
+  "seed": 20261010
+ },
+ "vendor": "myfitnesspal",
+ "verified_against_real_export": false
+}

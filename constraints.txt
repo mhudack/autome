@@ -1,0 +1,13 @@
+# Applied to the `pip install -r requirements.txt` run (Dockerfile, CI), which
+# comes after the hash-checked install of requirements-hashed.txt. Keeps that
+# run from swapping a checked package for an unchecked version while resolving
+# something else's dependencies. Keep in step with requirements-hashed.txt.
+pypdfium2==5.14.0
+pdfplumber==0.11.10
+pdfminer.six==20260107
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+defusedxml==0.7.1
+pillow==12.3.0
+cryptography==50.0.2
+charset-normalizer==3.5.2

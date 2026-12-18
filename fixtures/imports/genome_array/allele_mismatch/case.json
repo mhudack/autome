@@ -1,0 +1,59 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "ok"
+ },
+ "filename": "mismatch.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": true,
+  "filler": {
+   "file": "oracle.tsv",
+   "rows": 400,
+   "rule": "spec \u00a74.3/\u00a710 orientation against the GRCh38 base"
+  },
+  "rows": 402,
+  "sites": [
+   {
+    "call": "AT",
+    "chrom": "chr10",
+    "expect": {
+     "reason": "nonref_het",
+     "status": "no_call"
+    },
+    "id": "rs1799853",
+    "in": "10:96702047",
+    "label": "CYP2C9*2",
+    "pos": 94942290
+   },
+   {
+    "call": "CC",
+    "chrom": "chr19",
+    "expect": {
+     "genotype": "0/0",
+     "status": "call",
+     "zygosity": "homozygous_ref"
+    },
+    "id": "rs7412",
+    "in": "19:45412079",
+    "label": "APOE",
+    "pos": 44908822
+   }
+  ],
+  "source": {
+   "build_in": "GRCh37",
+   "build_out": "GRCh38",
+   "file_sha256": "0d60e932370ed3f6c22da7ee76c6c5b42aa7999dab7fc8f5fb5f88f5eda54c26",
+   "kind": "array",
+   "vendor": "23andme"
+  }
+ },
+ "provenance": {
+  "description": "nonref_het (v1 has no 1/2) and a non-ACGT call",
+  "generator": "scripts/gen_array_fixtures.py",
+  "kind": "synthetic",
+  "seed": 517
+ }
+}

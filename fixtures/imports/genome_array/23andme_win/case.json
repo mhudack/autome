@@ -1,0 +1,22 @@
+{
+ "detect": {
+  "contains": "23andme"
+ },
+ "expect": {
+  "outcome": "any"
+ },
+ "filename": "23andme_win.txt",
+ "input": "input.txt",
+ "oracle": {
+  "complete": false,
+  "same_outcome_as": "23andme"
+ },
+ "provenance": {
+  "kind": "vendored",
+  "license": "LICENSE.snps",
+  "license_name": "BSD-3-Clause",
+  "notes": "upstream parser test input; no build header, toy positions",
+  "sha256": "06e934b32c4a9f2a0d5c1ebfbb8720b4cdbdccbecdbfcf90bb34edce7d4c793f",
+  "source": "https://raw.githubusercontent.com/apriha/snps/f9a7443c3075b2187f788cf3a4c18979576f4513/tests/input/23andme_win.txt"
+ }
+}

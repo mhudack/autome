@@ -1,0 +1,22 @@
+{
+ "about": "rs4149056 T/C, European, the common alleles tested",
+ "genes": {
+  "SLCO1B1": {
+   "coverage_note": "Rare variants not tested on this chip",
+   "diplotype": "*1/*5",
+   "phenotype": "Decreased Function",
+   "status": "called",
+   "variants_detected": [
+    {
+     "genotype": "0/1",
+     "rsid": "rs4149056"
+    }
+   ]
+  }
+ },
+ "recommendations": {
+  "simvastatin": {
+   "coverage_note": "Rare variants not tested on this chip"
+  }
+ }
+}
