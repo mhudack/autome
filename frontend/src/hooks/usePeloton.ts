@@ -82,6 +82,7 @@ export function usePelotonSyncStatus() {
 export function usePelotonConnect() {
   const queryClient = useQueryClient()
   return useMutation({
+    gcTime: 0,
     mutationFn: (payload: PelotonConnectPayload) =>
       postJson<{ connected: boolean; username: string | null; sync_started: boolean }>(
         `${API_BASE}/auth/connect`,

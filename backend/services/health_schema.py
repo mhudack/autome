@@ -29,8 +29,11 @@ always filter on it. Read-only: SELECT, one statement per call.
   mL/kg/min. Not every day has one; a day can have more than one.
 - `oura_heart_rate` — high-frequency samples; large, rarely what you want.
 
-## Body composition (Withings)
+## Body composition (Withings and RENPHO)
 
+- `renpho_measurements(measured_at, weight, fat_ratio, fat_free_mass, muscle_mass,
+  bone_mass, hydration, from_cloud)` — RENPHO Health CSV or cloud, local time, kg and body fat percent.
+  RENPHO Apple Health body_mass samples can duplicate CSV or cloud days. Prefer renpho_measurements on those days.
 - `withings_measurements(date, weight, fat_mass, fat_free_mass, fat_ratio,
   muscle_mass, bone_mass, hydration, heart_rate, pulse_wave_velocity,
   extracellular_water, intracellular_water, visceral_fat, basal_metabolic_rate,
@@ -42,6 +45,13 @@ always filter on it. Read-only: SELECT, one statement per call.
   segmental composition (`torso`=12, `left_arm`=3, `right_arm`=2, `left_leg`=10,
   `right_leg`=11)
 - `withings_blood_pressure(date, timestamp, systolic, diastolic, heart_rate)`
+- `body_comp_scans(scan_type, scan_date, scan_time, device_model, facility_name,
+  weight_kg, body_fat_pct, fat_mass_kg, lean_mass_kg, skeletal_muscle_mass_kg,
+  bone_mineral_content_kg, total_body_water_kg, visceral_fat_level,
+  visceral_fat_area_cm2, visceral_fat_mass_g, bmr_kcal, ecw_tbw_ratio,
+  phase_angle_deg, inbody_score, bmd_total_g_cm2, bmd_t_score, bmd_z_score,
+  almi_kg_m2, ag_ratio, segmental_json, notes)` — uploaded clinical InBody &
+  DEXA body composition scans (`scan_type` is `'inbody'` or `'dexa'`).
 
 ## Training
 

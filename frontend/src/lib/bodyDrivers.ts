@@ -386,6 +386,40 @@ export function photoBfSeries<
   return [...byIdx.values()].sort((a, b) => a.idx - b.idx)
 }
 
+export interface ScanBfPoint {
+  idx: number
+  id: number
+  date: string
+  scanType: 'inbody' | 'dexa'
+  bodyFatPct: number
+  label: string
+}
+
+/** Extract chronological InBody & DEXA body-fat points aligned to `dates`.
+ *  Preserves multiple modalities on the same date; if two scans of the same
+ *  modality share a date, keeps the latest upload (`id`). */
+export function scanBfSeries<
+  T extends { id: number; date: string; scanType: 'inbody' | 'dexa'; bodyFatPct: number | null; label?: string },
+>(dates: string[], scans: T[]): ScanBfPoint[] {
+  if (!dates.length || !scans.length) return []
+  const idxByDate = new Map(dates.map((d, i) => [d, i]))
+  const byKey = new Map<string, ScanBfPoint>()
+  const asc = [...scans].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id))
+  for (const s of asc) {
+    const idx = idxByDate.get(s.date)
+    if (idx == null || s.bodyFatPct == null || !Number.isFinite(s.bodyFatPct)) continue
+    byKey.set(`${s.scanType}:${idx}`, {
+      idx,
+      id: s.id,
+      date: s.date,
+      scanType: s.scanType,
+      bodyFatPct: s.bodyFatPct,
+      label: s.label || (s.scanType === 'dexa' ? 'DEXA' : 'InBody'),
+    })
+  }
+  return [...byKey.values()].sort((a, b) => (a.idx !== b.idx ? a.idx - b.idx : a.scanType < b.scanType ? -1 : 1))
+}
+
 /** Expand a body-fat % Y-axis domain so independent readings (progress photo
  *  ranges, InBody/DEXA scans) sit cleanly inside the plot without clipping. */
 export function expandBodyFatDomain(

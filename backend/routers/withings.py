@@ -11,6 +11,7 @@ from urllib.parse import urlencode
 import requests
 
 from ..database import get_db, get_db_context, purge_expired_oauth_states
+from ..services.renpho import SCALE_READINGS
 from ..auth.dependencies import require_auth, User
 # "Today" is the user's, not the server's UTC. A window ending on the UTC date
 # is a day short anywhere east of London, which drops this morning's weigh-in
@@ -71,6 +72,8 @@ class WithingsSummary(BaseModel):
     total_measurements: int
     first_date: Optional[str]
     last_date: Optional[str]
+    mixed_scales: bool = False
+    latest_source: Optional[str] = None
     latest_weight: Optional[float]
     latest_fat_ratio: Optional[float]
     latest_muscle_mass: Optional[float]
@@ -107,7 +110,7 @@ def get_withings_summary(user: User = Depends(require_auth)):
 
         # Count total measurements (excluding flagged outliers)
         total = conn.execute(
-            "SELECT COUNT(*) FROM withings_measurements "
+            f"SELECT COUNT(*) FROM {SCALE_READINGS} "
             "WHERE user_id = ? AND COALESCE(is_outlier, FALSE) = FALSE", (owner_id,)
         ).scalar(0)
 
@@ -127,16 +130,17 @@ def get_withings_summary(user: User = Depends(require_auth)):
             }
 
         # Date range
-        date_range = conn.execute("""
-            SELECT MIN(date) as first_date, MAX(date) as last_date
-            FROM withings_measurements
+        date_range = conn.execute(f"""
+            SELECT MIN(date) as first_date, MAX(date) as last_date,
+                   COUNT(DISTINCT CASE WHEN source = 'withings' THEN 'withings' ELSE 'renpho' END) as brands
+            FROM {SCALE_READINGS}
             WHERE user_id = ? AND COALESCE(is_outlier, FALSE) = FALSE
         """, (owner_id,)).fetchone()
 
         # Latest measurement with all body composition data
-        latest = conn.execute("""
-            SELECT weight, fat_ratio, muscle_mass, fat_free_mass
-            FROM withings_measurements
+        latest = conn.execute(f"""
+            SELECT source, weight, fat_ratio, muscle_mass, fat_free_mass
+            FROM {SCALE_READINGS}
             WHERE weight IS NOT NULL AND user_id = ? AND COALESCE(is_outlier, FALSE) = FALSE
             ORDER BY timestamp DESC
             LIMIT 1
@@ -146,36 +150,36 @@ def get_withings_summary(user: User = Depends(require_auth)):
         thirty_days_ago = (today_for(conn, owner_id) - timedelta(days=30)).isoformat()
 
         # Get measurements from around 30 days ago for each metric
-        past_weight = conn.execute("""
+        past_weight = conn.execute(f"""
             SELECT weight
-            FROM withings_measurements
+            FROM {SCALE_READINGS}
             WHERE weight IS NOT NULL AND date <= ? AND user_id = ?
               AND COALESCE(is_outlier, FALSE) = FALSE
             ORDER BY date DESC
             LIMIT 1
         """, (thirty_days_ago, owner_id)).fetchone()
 
-        past_fat = conn.execute("""
+        past_fat = conn.execute(f"""
             SELECT fat_ratio
-            FROM withings_measurements
+            FROM {SCALE_READINGS}
             WHERE fat_ratio IS NOT NULL AND date <= ? AND user_id = ?
               AND COALESCE(is_outlier, FALSE) = FALSE
             ORDER BY date DESC
             LIMIT 1
         """, (thirty_days_ago, owner_id)).fetchone()
 
-        past_muscle = conn.execute("""
+        past_muscle = conn.execute(f"""
             SELECT muscle_mass
-            FROM withings_measurements
+            FROM {SCALE_READINGS}
             WHERE muscle_mass IS NOT NULL AND date <= ? AND user_id = ?
               AND COALESCE(is_outlier, FALSE) = FALSE
             ORDER BY date DESC
             LIMIT 1
         """, (thirty_days_ago, owner_id)).fetchone()
 
-        past_fat_free = conn.execute("""
+        past_fat_free = conn.execute(f"""
             SELECT fat_free_mass
-            FROM withings_measurements
+            FROM {SCALE_READINGS}
             WHERE fat_free_mass IS NOT NULL AND date <= ? AND user_id = ?
               AND COALESCE(is_outlier, FALSE) = FALSE
             ORDER BY date DESC
@@ -203,6 +207,8 @@ def get_withings_summary(user: User = Depends(require_auth)):
             "total_measurements": total,
             "first_date": date_range['first_date'],
             "last_date": date_range['last_date'],
+            "mixed_scales": date_range["brands"] > 1,
+            "latest_source": latest["source"] if latest else None,
             "latest_weight": round(latest['weight'], 2) if latest and latest['weight'] else None,
             "latest_fat_ratio": round(latest['fat_ratio'], 1) if latest and latest['fat_ratio'] else None,
             "latest_muscle_mass": round(latest['muscle_mass'], 2) if latest and latest['muscle_mass'] else None,
@@ -230,10 +236,10 @@ def get_measurements(
         if not start_date:
             start_date = (date.fromisoformat(end_date) - timedelta(days=days)).isoformat()
 
-        results = conn.execute("""
-            SELECT id, date, timestamp, weight, fat_mass, fat_free_mass, fat_ratio,
+        results = conn.execute(f"""
+            SELECT id, source, date, timestamp, weight, fat_mass, fat_free_mass, fat_ratio,
                    muscle_mass, bone_mass, hydration, pulse_wave_velocity
-            FROM withings_measurements
+            FROM {SCALE_READINGS}
             WHERE date >= ? AND date <= ? AND user_id = ?
               AND COALESCE(is_outlier, FALSE) = FALSE
             ORDER BY timestamp DESC
@@ -252,9 +258,9 @@ def get_weight_trend(days: int = Query(default=365, le=9999), user: User = Depen
         end_date = today.isoformat()
         start_date = (today - timedelta(days=days)).isoformat()
 
-        results = conn.execute("""
+        results = conn.execute(f"""
             SELECT date, weight as value
-            FROM withings_measurements
+            FROM {SCALE_READINGS}
             WHERE date >= ? AND date <= ? AND weight IS NOT NULL AND user_id = ?
               AND COALESCE(is_outlier, FALSE) = FALSE
             ORDER BY date
@@ -277,9 +283,9 @@ def get_fat_ratio_trend(days: int = Query(default=365, le=9999), user: User = De
         end_date = today.isoformat()
         start_date = (today - timedelta(days=days)).isoformat()
 
-        results = conn.execute("""
+        results = conn.execute(f"""
             SELECT date, fat_ratio as value
-            FROM withings_measurements
+            FROM {SCALE_READINGS}
             WHERE date >= ? AND date <= ? AND fat_ratio IS NOT NULL AND user_id = ?
               AND COALESCE(is_outlier, FALSE) = FALSE
             ORDER BY date
@@ -302,9 +308,9 @@ def get_muscle_mass_trend(days: int = Query(default=365, le=9999), user: User = 
         end_date = today.isoformat()
         start_date = (today - timedelta(days=days)).isoformat()
 
-        results = conn.execute("""
+        results = conn.execute(f"""
             SELECT date, muscle_mass as value
-            FROM withings_measurements
+            FROM {SCALE_READINGS}
             WHERE date >= ? AND date <= ? AND muscle_mass IS NOT NULL AND user_id = ?
               AND COALESCE(is_outlier, FALSE) = FALSE
             ORDER BY date
@@ -323,10 +329,10 @@ def get_latest_measurement(user: User = Depends(require_auth)):
     with get_db_context() as conn:
         owner_id = user.user_id
 
-        result = conn.execute("""
-            SELECT id, date, timestamp, weight, fat_mass, fat_free_mass, fat_ratio,
+        result = conn.execute(f"""
+            SELECT id, source, date, timestamp, weight, fat_mass, fat_free_mass, fat_ratio,
                    muscle_mass, bone_mass, hydration, pulse_wave_velocity
-            FROM withings_measurements
+            FROM {SCALE_READINGS}
             WHERE weight IS NOT NULL AND user_id = ?
               AND COALESCE(is_outlier, FALSE) = FALSE
             ORDER BY timestamp DESC
@@ -371,19 +377,19 @@ def get_averages(user: User = Depends(require_auth)):
         past_start = (four_weeks_ago - timedelta(days=6)).isoformat()
 
         # Current 7-day averages
-        current_avgs = conn.execute("""
+        current_avgs = conn.execute(f"""
             SELECT AVG(weight) as weight_avg, AVG(fat_ratio) as fat_ratio_avg,
                    AVG(muscle_mass) as muscle_mass_avg, AVG(fat_free_mass) as fat_free_mass_avg
-            FROM withings_measurements
+            FROM {SCALE_READINGS}
             WHERE date >= %s AND date <= %s AND user_id = %s
               AND COALESCE(is_outlier, FALSE) = FALSE
         """, (current_start, current_end, owner_id)).fetchone()
 
         # 4-weeks-ago 7-day averages
-        past_avgs = conn.execute("""
+        past_avgs = conn.execute(f"""
             SELECT AVG(weight) as weight_avg, AVG(fat_ratio) as fat_ratio_avg,
                    AVG(muscle_mass) as muscle_mass_avg, AVG(fat_free_mass) as fat_free_mass_avg
-            FROM withings_measurements
+            FROM {SCALE_READINGS}
             WHERE date >= %s AND date <= %s AND user_id = %s
               AND COALESCE(is_outlier, FALSE) = FALSE
         """, (past_start, past_end, owner_id)).fetchone()

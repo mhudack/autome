@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../lib/api'
 import { FRESH_ON_RETURN_MS } from '../lib/queryFreshness'
 
@@ -237,23 +237,18 @@ export function useWorkoutSummary() {
   })
 }
 
-export function useWorkouts(
+export function workoutsListQueryOptions(
   limit = 50,
   offset = 0,
   source: 'all' | 'strong' | 'oura' | 'manual' | 'healthkit' | 'peloton' = 'all',
   startDate?: string,
   endDate?: string,
   activityType?: string,
-  /** Free text over the session's name, its activity, and — for a strength
-   *  session — the exercises inside it. Server-side, because "the day I
-   *  squatted" cannot be answered from a list of workout names. */
   q?: string,
-  enabled = true
 ) {
-  return useQuery<UnifiedWorkout[]>({
-    queryKey: ['workouts', 'list', limit, offset, source, startDate, endDate, activityType, q],
-    enabled,
-    queryFn: async () => {
+  return {
+    queryKey: ['workouts', 'list', limit, offset, source, startDate, endDate, activityType, q] as const,
+    queryFn: async (): Promise<UnifiedWorkout[]> => {
       const params = new URLSearchParams({
         limit: String(limit),
         offset: String(offset),
@@ -267,6 +262,29 @@ export function useWorkouts(
       if (!res.ok) throw new Error('Failed to fetch workouts')
       return res.json()
     },
+  }
+}
+
+export function useWorkouts(
+  limit = 50,
+  offset = 0,
+  source: 'all' | 'strong' | 'oura' | 'manual' | 'healthkit' | 'peloton' = 'all',
+  startDate?: string,
+  endDate?: string,
+  activityType?: string,
+  /** Free text over the session's name, its activity, and — for a strength
+   *  session — the exercises inside it. Server-side, because "the day I
+   *  squatted" cannot be answered from a list of workout names. */
+  q?: string,
+  enabled = true,
+  /** Keep previous page/filter rows visible during refetches (opt-in so day-scoped
+   *  callers like DayWorkouts don't mistake another day's cached rows for empty). */
+  keepPrevious = false,
+) {
+  return useQuery<UnifiedWorkout[]>({
+    ...workoutsListQueryOptions(limit, offset, source, startDate, endDate, activityType, q),
+    enabled,
+    placeholderData: keepPrevious ? keepPreviousData : undefined,
   })
 }
 

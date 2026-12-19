@@ -68,6 +68,7 @@ EXEMPT: dict[str, str] = {
     "user_identities": _CREDENTIAL,
     "mcp_tokens": _CREDENTIAL,
     "oauth_tokens": _CREDENTIAL,
+    "renpho_accounts": _CREDENTIAL,
     "oauth_clients": _CREDENTIAL,
     "oauth_states": _CREDENTIAL,
     "oauth_refresh_tokens": _CREDENTIAL,

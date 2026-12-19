@@ -547,6 +547,11 @@ def test_feature_model_routing():
           len(upload_calls) == 1 and upload_calls[0][2] == "MODEL_SONNET",
           upload_calls)
 
+    scan_calls = _extract_calls("backend/routers/body_comp_scans.py")
+    check("backend/routers/body_comp_scans.py: scan extract routed to MODEL_SONNET",
+          len(scan_calls) == 1 and scan_calls[0][2] == "MODEL_SONNET",
+          scan_calls)
+
     from backend.services import life_insights as li
     check("daily narrative / life_insights stays on Opus 5.5",
           li._LIFE_INSIGHTS_MODEL == cx.MODEL_OPUS, li._LIFE_INSIGHTS_MODEL)

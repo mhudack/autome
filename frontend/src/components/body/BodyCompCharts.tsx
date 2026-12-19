@@ -24,6 +24,7 @@ import {
   MIN_PLAUSIBLE_MAINT,
   mondayOf,
   photoBfSeries,
+  scanBfSeries,
   trailingAverageSeries,
   trailingMean,
   trailingSumSeries,
@@ -43,6 +44,8 @@ import {
 
 const FAT_COLOR = PALETTE[1]
 const PHOTO_BF_COLOR = PALETTE[2]
+const INBODY_COLOR = PALETTE[0]
+const DEXA_COLOR = PALETTE[3]
 const PROTEIN_COLOR = MACRO_COLORS.protein
 const ZONE2_COLOR = PALETTE[2]
 const STEPS_COLOR = PALETTE[3]
@@ -144,6 +147,14 @@ export interface PhotoMarker {
   bfHigh?: number | null
   bfMid?: number | null
   firstMarker?: string | null
+}
+
+export interface ScanMarker {
+  id: number
+  date: string
+  scanType: 'inbody' | 'dexa'
+  bodyFatPct: number | null
+  label?: string
 }
 
 const signedInt = (v: number, unit: string) =>
@@ -305,9 +316,9 @@ function FourWeekRead({
   avgBal4w,
   avgProt4w,
 }: {
-  wDelta: { delta: number | null; significant: boolean; asOf: string | null }
-  fDelta: { delta: number | null; significant: boolean; asOf: string | null }
-  lDelta: { delta: number | null; significant: boolean; asOf: string | null }
+  wDelta: ReturnType<typeof trendDelta>
+  fDelta: ReturnType<typeof trendDelta>
+  lDelta: ReturnType<typeof trendDelta>
   wu: BodyWeightUnit
   avgBal4w: number | null
   avgProt4w: number | null
@@ -320,8 +331,9 @@ function FourWeekRead({
     deltaSub(d, null, 'pts', wu).sub?.replace(/ 4w$/, '') ?? null
 
   const wStr = massTxt(wDelta)
-  const fStr = ptsTxt(fDelta)
-  const lStr = massTxt(lDelta)
+  // A weight-only sync can be newer than the last composition reading.
+  const fStr = wStr && wDelta.endDate !== fDelta.endDate ? null : ptsTxt(fDelta)
+  const lStr = wDelta.endDate === lDelta.endDate ? massTxt(lDelta) : null
   // Match deltaSub's formatted sign so stone's whole-lb rounding ("0 lb") reads as steady.
   const wSteady = wStr != null && !/^[+−]/.test(wStr)
   const fSteady = fStr != null && !/^[+−]/.test(fStr)
@@ -429,6 +441,8 @@ export function BodyCompCharts({
   zone2Goal = null,
   photos = [],
   onSelectPhoto,
+  scans = [],
+  onSelectScan,
   footer,
 }: {
   weight: { date: string; value: number | null }[] | undefined
@@ -447,9 +461,12 @@ export function BodyCompCharts({
   ouraBurnByDate?: Map<string, number | null>
   proteinGoal?: number | null
   zone2Goal?: number | null
-  /** Progress photos, plotted as subtle interactive markers and shown on hover. */
+  /** Progress photos, plotted as error bars & midpoint trend and shown on hover. */
   photos?: PhotoMarker[]
   onSelectPhoto?: (photoId: number) => void
+  /** Clinical InBody & DEXA scans, plotted on the shared body-fat % axis. */
+  scans?: ScanMarker[]
+  onSelectScan?: (scanId: number) => void
   footer?: ReactNode
 }) {
   const panels = useMemo(() => bodyPanels(weight, fatPct, today, range, wu), [weight, fatPct, today, range, wu])
@@ -678,6 +695,8 @@ export function BodyCompCharts({
             zone2Goal={zone2Goal}
             photos={photos}
             onSelectPhoto={onSelectPhoto}
+            scans={scans}
+            onSelectScan={onSelectScan}
           />
         )}
       </section>
@@ -737,6 +756,8 @@ function CalmBodyBands({
   zone2Goal,
   photos,
   onSelectPhoto,
+  scans,
+  onSelectScan,
 }: {
   w: Day[] | null
   f: Day[] | null
@@ -759,6 +780,8 @@ function CalmBodyBands({
   zone2Goal: number | null
   photos: PhotoMarker[]
   onSelectPhoto?: (photoId: number) => void
+  scans: ScanMarker[]
+  onSelectScan?: (scanId: number) => void
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const width = useMeasuredWidth(ref, 760)
@@ -865,7 +888,7 @@ function CalmBodyBands({
   }
 
   const handleBandClick = (e: React.MouseEvent<SVGSVGElement>) => {
-    if ((e.target as Element)?.closest('[data-photo-id]')) return
+    if ((e.target as Element)?.closest('[data-photo-id],[data-scan-id]')) return
     // On touch devices, tapping a band scrubs/inspects; the photo card itself is tappable to open.
     if (pointerDownRef.current.type === 'touch' || pointerDownRef.current.dragged) return
     if (matchedPhoto && onSelectPhoto) onSelectPhoto(matchedPhoto.id)
@@ -888,16 +911,34 @@ function CalmBodyBands({
   const photoBfByIdx = useMemo(() => new Map(photoBfPoints.map((pt) => [pt.idx, pt])), [photoBfPoints])
   const hasPhotoBf = photoBfPoints.length > 0
 
+  const scanBfPoints = useMemo(() => scanBfSeries(dates, scans), [dates, scans])
+  const scanBfByIdx = useMemo(() => {
+    const m = new Map<number, typeof scanBfPoints>()
+    for (const pt of scanBfPoints) {
+      const list = m.get(pt.idx) ?? []
+      list.push(pt)
+      m.set(pt.idx, list)
+    }
+    return m
+  }, [scanBfPoints])
+  const inbodyPoints = useMemo(() => scanBfPoints.filter((s) => s.scanType === 'inbody'), [scanBfPoints])
+  const dexaPoints = useMemo(() => scanBfPoints.filter((s) => s.scanType === 'dexa'), [scanBfPoints])
+  const latestInbody = inbodyPoints.length ? inbodyPoints[inbodyPoints.length - 1] : null
+  const latestDexa = dexaPoints.length ? dexaPoints[dexaPoints.length - 1] : null
+
   const effectiveFDomain = useMemo<[number, number]>(
     () =>
       expandBodyFatDomain(
         fDomain,
         Boolean(f),
-        photoBfPoints.flatMap((pt) => [pt.low, pt.high]),
+        [
+          ...photoBfPoints.flatMap((pt) => [pt.low, pt.high]),
+          ...scanBfPoints.map((s) => s.bodyFatPct),
+        ],
       ),
-    [fDomain, f, photoBfPoints],
+    [fDomain, f, photoBfPoints, scanBfPoints],
   )
-  const hasAnyFatAxis = Boolean(f) || hasPhotoBf
+  const hasAnyFatAxis = Boolean(f) || hasPhotoBf || scanBfPoints.length > 0
 
   // ── BAND 1: BODY COMPOSITION (Dual-axis Weight + Body Fat %) ────────────
   const bodyHasAxis = lastBand === 'body'
@@ -933,6 +974,18 @@ function CalmBodyBands({
       .map((pt, i) => `${i === 0 ? 'M' : 'L'}${toX(pt.idx).toFixed(1)},${toFY(pt.mid).toFixed(1)}`)
       .join(' ')
   }, [photoBfPoints, width, effectiveFDomain, bcBot])
+  const inbodyPath = useMemo(() => {
+    if (inbodyPoints.length < 2) return ''
+    return inbodyPoints
+      .map((pt, i) => `${i === 0 ? 'M' : 'L'}${toX(pt.idx).toFixed(1)},${toFY(pt.bodyFatPct).toFixed(1)}`)
+      .join(' ')
+  }, [inbodyPoints, width, effectiveFDomain, bcBot])
+  const dexaPath = useMemo(() => {
+    if (dexaPoints.length < 2) return ''
+    return dexaPoints
+      .map((pt, i) => `${i === 0 ? 'M' : 'L'}${toX(pt.idx).toFixed(1)},${toFY(pt.bodyFatPct).toFixed(1)}`)
+      .join(' ')
+  }, [dexaPoints, width, effectiveFDomain, bcBot])
   const latestPhotoBf = photoBfPoints.length ? photoBfPoints[photoBfPoints.length - 1] : null
 
   // Memoize static scatter dots so 60Hz hover on `All` (3,650d) never re-diffs thousands of circles.
@@ -1222,6 +1275,19 @@ function CalmBodyBands({
                 </strong>
               </span>
             )}
+            {scanBfByIdx.get(hi)?.map((s) => (
+              <button
+                key={`hsc-${s.id}`}
+                type="button"
+                onClick={() => onSelectScan?.(s.id)}
+                className="text-left hover:underline sm:pointer-events-auto"
+              >
+                {s.scanType === 'dexa' ? 'DEXA' : 'InBody'}{' '}
+                <strong className="font-semibold" style={{ color: s.scanType === 'dexa' ? DEXA_COLOR : INBODY_COLOR }}>
+                  {s.bodyFatPct.toFixed(1)}%
+                </strong>
+              </button>
+            ))}
             {lean != null && (
               <span>
                 Est. lean{' '}
@@ -1346,6 +1412,14 @@ function CalmBodyBands({
                       </strong>
                     </span>
                   )}
+                  {scanBfByIdx.get(hi)?.map((s) => (
+                    <span key={`bhsc-${s.id}`} className="inline-flex items-center whitespace-nowrap">
+                      <SwatchDot color={s.scanType === 'dexa' ? DEXA_COLOR : INBODY_COLOR} />
+                      <strong className="font-semibold" style={{ color: s.scanType === 'dexa' ? DEXA_COLOR : INBODY_COLOR }}>
+                        {`${s.bodyFatPct.toFixed(1)}% ${s.scanType === 'dexa' ? 'DEXA' : 'InBody'}`}
+                      </strong>
+                    </span>
+                  ))}
                 </>
               ) : (
                 <>
@@ -1373,6 +1447,22 @@ function CalmBodyBands({
                       <SwatchDot color={PHOTO_BF_COLOR} />
                       <strong className="font-semibold" style={{ color: PHOTO_BF_COLOR }}>
                         {`${fmtPhotoRange(latestPhotoBf.low, latestPhotoBf.high)} photo`}
+                      </strong>
+                    </span>
+                  )}
+                  {latestInbody && (
+                    <span className="inline-flex items-center whitespace-nowrap">
+                      <SwatchDot color={INBODY_COLOR} />
+                      <strong className="font-semibold" style={{ color: INBODY_COLOR }}>
+                        {`${latestInbody.bodyFatPct.toFixed(1)}% InBody`}
+                      </strong>
+                    </span>
+                  )}
+                  {latestDexa && (
+                    <span className="inline-flex items-center whitespace-nowrap">
+                      <SwatchDot color={DEXA_COLOR} />
+                      <strong className="font-semibold" style={{ color: DEXA_COLOR }}>
+                        {`${latestDexa.bodyFatPct.toFixed(1)}% DEXA`}
                       </strong>
                     </span>
                   )}
@@ -1545,6 +1635,55 @@ function CalmBodyBands({
                     className={HALO}
                   />
                 </g>
+              )
+            })}
+
+            {/* Clinical InBody (diamonds) & DEXA (squares) markers on shared BF% axis */}
+            {inbodyPath && (
+              <path
+                d={inbodyPath}
+                fill="none"
+                stroke={INBODY_COLOR}
+                strokeWidth={1.6}
+                strokeOpacity={0.85}
+                data-series="inbody-bf-line"
+              />
+            )}
+            {dexaPath && (
+              <path
+                d={dexaPath}
+                fill="none"
+                stroke={DEXA_COLOR}
+                strokeWidth={1.8}
+                strokeOpacity={0.9}
+                data-series="dexa-bf-line"
+              />
+            )}
+            {scanBfPoints.map((s) => {
+              const cx = toX(s.idx)
+              const cy = toFY(s.bodyFatPct)
+              const active = hi === s.idx
+              const r = active ? 6 : 4.8
+              const color = s.scanType === 'dexa' ? DEXA_COLOR : INBODY_COLOR
+              // Diamond for InBody, square for DEXA (both SVG polygons)
+              const pts =
+                s.scanType === 'dexa'
+                  ? `${cx - r * 0.8},${cy - r * 0.8} ${cx + r * 0.8},${cy - r * 0.8} ${cx + r * 0.8},${cy + r * 0.8} ${cx - r * 0.8},${cy + r * 0.8}`
+                  : `${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`
+              return (
+                <polygon
+                  key={`sc-${s.id}`}
+                  data-scan-id={s.id}
+                  data-series={`${s.scanType}-bf-point`}
+                  points={pts}
+                  fill={color}
+                  strokeWidth={1.6}
+                  className={`${HALO} cursor-pointer`}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onSelectScan?.(s.id)
+                  }}
+                />
               )
             })}
 

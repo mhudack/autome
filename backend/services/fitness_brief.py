@@ -832,6 +832,10 @@ def _vigorous_by_day(
 ) -> dict[str, tuple[int, int]]:
     """Return { 'YYYY-MM-DD': (vigorous_z4_plus_min, peak_z5_min) } using the
     same deduplicated Oura + HealthKit HR sample merge as services/zone2.py."""
+    lo_day = (start - timedelta(days=1)).isoformat()
+    hi_day = (end + timedelta(days=1)).isoformat()
+    lo_ts = f"{lo_day} 00:00:00"
+    hi_ts = f"{(end + timedelta(days=2)).isoformat()} 00:00:00"
     rows = conn.execute(
         """
         WITH oura AS (
@@ -844,6 +848,8 @@ def _vigorous_by_day(
             SELECT w.id
             FROM manual_workouts w
             WHERE w.user_id = %s AND w.source = 'healthkit' AND w.status <> 'planned'
+              AND w.start_time >= %s::timestamp
+              AND w.start_time < %s::timestamp
               AND EXISTS (
                 SELECT 1 FROM oura o
                 WHERE o.ts >= w.start_time AT TIME ZONE 'UTC'
@@ -856,7 +862,9 @@ def _vigorous_by_day(
             SELECT s.ts_utc AT TIME ZONE 'UTC' AS ts, s.bpm
             FROM workout_hr_samples s
             WHERE s.user_id = %s
-              AND s.workout_id NOT IN (SELECT id FROM covered)
+              AND s.ts_utc >= %s::timestamp
+              AND s.ts_utc < %s::timestamp
+              AND NOT EXISTS (SELECT 1 FROM covered c WHERE c.id = s.workout_id)
         ),
         spans AS (
             SELECT ts, bpm, LEAD(ts) OVER (ORDER BY ts) AS next_ts
@@ -872,9 +880,9 @@ def _vigorous_by_day(
         GROUP BY 1
         """,
         (
-            user_id, start.isoformat(), end.isoformat(),
-            user_id,
-            user_id,
+            user_id, lo_day, hi_day,
+            user_id, lo_ts, hi_ts,
+            user_id, lo_ts, hi_ts,
             tz_name,
             z4_bpm,
             z5_bpm,

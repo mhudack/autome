@@ -100,7 +100,7 @@ BY_USER_ID = frozenset(set(APPLE_TABLES) | {
     "peloton_sync_state", "peloton_workouts",
     "personal_medical_history", "pharmcat_diplotypes", "pharmcat_recommendations",
     "phenoage_results", "portfolio_snapshots", "prior_phenotype_status", "prs_runs",
-    "prs_scores", "progress_photos", "questionnaire_drafts", "saved_places", "screen_time_crossings",
+    "prs_scores", "progress_photos", "body_comp_scans", "renpho_measurements", "questionnaire_drafts", "saved_places", "screen_time_crossings",
     "screen_time_targets", "spotify_artists", "spotify_concerts", "spotify_genres",
     "spotify_recent_plays", "spotify_tracks", "strong_sets", "strong_workouts",
     "supplement_definitions", "supplement_recommendations", "supplements",
@@ -124,7 +124,7 @@ BY_USER_ID = frozenset(set(APPLE_TABLES) | {
     "oauth_states", "oauth_refresh_tokens", "oauth_authorization_codes",
     "oauth_client_consents", "push_device_tokens",
     "onboarding", "ai_answer_sources", "ai_clients", "weekly_activity",
-    "spotify_tokens",
+    "spotify_tokens", "renpho_accounts",
     # Dropped in m267 (HUD-564); kept classified for pre-m267 backup restores.
     "granola_auth", "granola_oauth_state",
     # This module's own export jobs.
@@ -302,6 +302,7 @@ NOT_EXPORTED = {
     "user_sessions": "session credentials",
     "mcp_tokens": "bearer credentials",
     "mcp_refresh_tokens": "bearer credentials",
+    "renpho_accounts": "encrypted RENPHO session credentials",
     "oauth_tokens": "Oura and Withings credentials",
     "oauth_states": "sign-in state",
     "oauth_refresh_tokens": "credentials",
@@ -411,6 +412,8 @@ DICTIONARY = {
     "import_jobs": "your unified file imports and their stage progress",
     "task": "tasks, projects, labels and comments",
     "progress_photos": "progress photos",
+    "renpho_measurements": "RENPHO scale readings",
+    "body_comp_scans": "InBody and DEXA body composition scans",
     "workout_videos": "workout exercise and set videos (metadata; video files live in private R2 storage)",
     "support_requests": "support requests you sent: kind, status, app details, the record each was about",
     "support_messages": "the messages in your support threads, yours and ours",
@@ -460,6 +463,7 @@ _SECRET_COLUMN = re.compile(
 FILE_COLUMNS = {
     "medical_documents": ("file_path",),
     "progress_photos": ("file_path",),
+    "body_comp_scans": ("file_path",),
     "food_photos": ("file_path",),
     "upload_jobs": ("file_path",),
     "import_jobs": ("file_path", "secondary_file_path"),

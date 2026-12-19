@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useSearchParams } from 'react-router-dom'
 
 import {
   BODY_TREND_HISTORY_DAYS,
@@ -11,14 +11,18 @@ import {
   useWithingsSync,
   useWithingsSyncStatus,
 } from '../hooks/useWithings'
+import { useRenphoStatus, useRenphoSync } from '../hooks/useRenpho'
 import { EmptyState } from '../components/common/EmptyState'
 import { SkeletonBlock } from '../components/common/ModuleSkeleton'
 import { ConnectNotice, isJustConnected } from '../components/devices/ConnectNotice'
+import { RenphoConnectModal } from '../components/devices/RenphoConnectModal'
 import { reportSyncRetry } from '../lib/deviceConnect'
 import { ACTION_PILL_CLS, SECONDARY_PILL_CLS } from '../components/common/controls'
 import { ProgressPhotosSection, useProgressPhotosList } from '../components/body/ProgressPhotos'
+import { BodyCompScansSection } from '../components/body/BodyCompScans'
 import { SegmentalBodyComp } from '../components/body/SegmentalBodyComp'
-import { BodyCompCharts, RANGE_OPTIONS, type PhotoMarker } from '../components/body/BodyCompCharts'
+import { BodyCompCharts, RANGE_OPTIONS, type PhotoMarker, type ScanMarker } from '../components/body/BodyCompCharts'
+import { useBodyCompScans } from '../hooks/useBodyCompScans'
 import { localDay, shiftDay } from '../hooks/useToday'
 import { relativeTime } from '../lib/datetime'
 import { useUnits } from '../hooks/useUnits'
@@ -106,12 +110,16 @@ function DashboardTab({
   rangeLabel,
   photos,
   onSelectPhoto,
+  scans,
+  onSelectScan,
 }: {
   days: number
   onDays: (days: number) => void
   rangeLabel: string
   photos: PhotoMarker[]
   onSelectPhoto: (id: number) => void
+  scans: ScanMarker[]
+  onSelectScan: (id: number) => void
 }) {
   const { data: summary, isLoading: summaryLoading } = useWithingsSummary()
   // Always the full history: the noise band is a trailing year of the user's
@@ -141,6 +149,8 @@ function DashboardTab({
       zone2Goal={zone2Goal}
       photos={photos}
       onSelectPhoto={onSelectPhoto}
+      scans={scans}
+      onSelectScan={onSelectScan}
       footer={
         <div className="text-[10px] uppercase tracking-[0.14em] tabular-nums text-neutral-400 dark:text-neutral-500">
           {summary.total_measurements} measurements · {fmtDay(summary.first_date)} — {fmtDay(summary.last_date)}
@@ -157,32 +167,62 @@ function fmtDay(day: string | null | undefined): string {
   return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
-/** No measurements at all: connect, or — connected — sync. */
+/** No measurements at all: connect Withings or RENPHO, import CSV, or — connected — sync. */
 function WithingsEmpty() {
   const { data: authStatus } = useWithingsAuthStatus()
   const { data: syncStatus } = useWithingsSyncStatus()
+  const { data: renphoStatus } = useRenphoStatus()
   const connect = useWithingsConnect()
   const sync = useWithingsSync()
-  if (!authStatus?.connected) {
+  const renphoSync = useRenphoSync()
+  const [renphoModalOpen, setRenphoModalOpen] = useState(false)
+
+  const withingsConnected = !!authStatus?.connected
+  const renphoConnected = !!renphoStatus?.connected
+  const anyConnected = withingsConnected || renphoConnected
+
+  if (!anyConnected) {
     return (
-      <EmptyState
-        title="Connect Withings"
-        body="Weight, body fat and muscle mass from your scale; blood pressure from a cuff."
-        actions={[{ label: 'Connect Withings', onClick: () => connect.mutate('empty_state') }]}
-      >
-        {connect.error && <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-300">{(connect.error as Error).message}</p>}
-      </EmptyState>
+      <>
+        <EmptyState
+          title="Add scale readings"
+          body="Connect a Withings or RENPHO scale, or import a RENPHO CSV export."
+          actions={[
+            { label: 'Connect Withings', onClick: () => connect.mutate('empty_state') },
+            { label: 'Connect RENPHO', onClick: () => setRenphoModalOpen(true) },
+            { label: 'Import CSV', to: '/upload?import=renpho' },
+          ]}
+        >
+          {connect.error && <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-300">{(connect.error as Error).message}</p>}
+        </EmptyState>
+        {renphoModalOpen && <RenphoConnectModal onClose={() => setRenphoModalOpen(false)} />}
+      </>
     )
   }
-  const syncing = syncStatus?.running || sync.isPending
+  const syncing = syncStatus?.running || sync.isPending || renphoSync.isPending
   // A just-connected scale's first import is shown by the notice above.
-  if (syncing && isJustConnected('withings', syncStatus)) return null
+  if (syncing && withingsConnected && isJustConnected('withings', syncStatus)) return null
+  const handleSync = () => {
+    if (withingsConnected) {
+      reportSyncRetry('withings', 'no_data')
+      sync.mutate(undefined)
+    }
+    if (renphoConnected) {
+      renphoSync.mutate(undefined)
+    }
+  }
   return (
     <EmptyState
-      title={syncing ? 'Syncing your Withings data' : 'No measurements yet'}
-      body={syncing ? (syncStatus?.progress || 'Connecting to Withings…') : 'Weight and body composition appear here after your first weigh-in syncs.'}
-      actions={syncing ? [] : [{ label: 'Sync now', onClick: () => { reportSyncRetry('withings', 'no_data'); sync.mutate(undefined) } }]}
-    />
+      title={syncing ? 'Syncing your scale data' : 'No measurements yet'}
+      body={syncing ? (syncStatus?.progress || 'Syncing scale readings…') : 'Weight and body composition appear here after your first weigh-in syncs.'}
+      actions={syncing ? [] : [{ label: 'Sync now', onClick: handleSync }]}
+    >
+      {(renphoSync.error || syncStatus?.error) && (
+        <p className="mt-3 text-sm text-red-600 dark:text-red-400">
+          {renphoSync.error?.message || syncStatus?.error}
+        </p>
+      )}
+    </EmptyState>
   )
 }
 
@@ -193,37 +233,70 @@ function WithingsNotice() {
   return <ConnectNotice device="withings" sync={syncStatus} onSyncNow={() => sync.mutate(undefined)} />
 }
 
-/** Clean page header: title, Withings connection/sync status, and Sync action.
+/** Clean page header: title, Withings/RENPHO connection/sync status, and Sync action.
  *  Date-range controls are attached directly to the modules they manipulate
  *  (BodyCompCharts and SegmentalBodyComp) so Progress Photos has no misleading global picker. */
 function PageHeader() {
+  const { data: summary } = useWithingsSummary()
+  const renphoSourceLabel = summary?.latest_source === 'renpho' ? 'RENPHO · CSV'
+    : summary?.latest_source === 'renpho_cloud' ? 'RENPHO · Cloud'
+    : summary?.latest_source === 'renpho_apple_health' ? 'RENPHO · Apple Health' : null
   const { data: authStatus, isLoading: authLoading } = useWithingsAuthStatus()
   const { data: syncStatus } = useWithingsSyncStatus()
-  const connectMutation = useWithingsConnect()
+  const { data: renphoStatus, isLoading: renphoLoading } = useRenphoStatus()
   const syncMutation = useWithingsSync()
+  const renphoSyncMutation = useRenphoSync()
 
-  const isConnected = authStatus?.connected
-  const isSyncing = syncStatus?.running || syncMutation.isPending
-  const synced = relativeTime(authStatus?.last_sync)
+  const withingsConnected = !!authStatus?.connected
+  const renphoConnected = !!renphoStatus?.connected
+  const anyConnected = withingsConnected || renphoConnected
+  const loading = !anyConnected && (authLoading || renphoLoading)
+  const isSyncing = syncStatus?.running || syncMutation.isPending || renphoSyncMutation.isPending
+  const syncError = renphoSyncMutation.error?.message ?? syncStatus?.error ?? null
 
-  const syncControl = authLoading ? (
+  const withingsSynced = relativeTime(authStatus?.last_sync)
+  const renphoSynced = relativeTime(renphoStatus?.synced_at)
+
+  const handleSync = () => {
+    if (withingsConnected) {
+      reportSyncRetry('withings', 'manual')
+      syncMutation.mutate(undefined)
+    }
+    if (renphoConnected) {
+      renphoSyncMutation.mutate(undefined)
+    }
+  }
+
+  const manageTo =
+    withingsConnected && !renphoConnected
+      ? '/settings#device-withings'
+      : renphoConnected && !withingsConnected
+        ? '/settings#device-renpho'
+        : '/settings#devices'
+
+  const statusText = (() => {
+    if (loading) return 'Checking…'
+    if (withingsConnected && renphoConnected) return 'Withings & RENPHO connected'
+    if (withingsConnected) return withingsSynced ? `Withings · synced ${withingsSynced}` : 'Withings connected'
+    if (renphoConnected) return renphoSynced ? `RENPHO · synced ${renphoSynced}` : 'RENPHO connected'
+    return renphoSourceLabel ?? 'No scale connected'
+  })()
+
+  const syncControl = loading ? (
     <SkeletonBlock className="h-[27px] w-[72px] rounded-full" />
-  ) : isConnected ? (
+  ) : anyConnected ? (
     <button
-      onClick={() => { reportSyncRetry('withings', 'manual'); syncMutation.mutate(undefined) }}
+      type="button"
+      onClick={handleSync}
       disabled={isSyncing}
       className={`${SECONDARY_PILL_CLS} disabled:opacity-50`}
     >
       {isSyncing ? 'Syncing' : 'Sync'}
     </button>
   ) : (
-    <button
-      onClick={() => connectMutation.mutate('device_page')}
-      disabled={connectMutation.isPending}
-      className={`${ACTION_PILL_CLS} disabled:opacity-50`}
-    >
-      Connect Withings
-    </button>
+    <Link to="/settings#devices" className={ACTION_PILL_CLS}>
+      Connect scale
+    </Link>
   )
 
   return (
@@ -232,23 +305,34 @@ function PageHeader() {
         <div className="flex items-center gap-2">
           <span
             className={`inline-block h-2 w-2 rounded-full shrink-0 ${
-              authLoading ? 'bg-neutral-300 dark:bg-neutral-700 animate-pulse'
-                : isConnected ? 'bg-green-500' : 'bg-neutral-300 dark:bg-neutral-700'
+              loading ? 'bg-neutral-300 dark:bg-neutral-700 animate-pulse'
+                : anyConnected ? 'bg-green-500' : 'bg-neutral-300 dark:bg-neutral-700'
             }`}
-            title={isConnected ? 'Connected to Withings' : 'Not connected'}
+            title={anyConnected ? 'Scale connected' : 'No scale connected'}
           />
           <h1 className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-900 dark:text-white">
             Body Comp
           </h1>
         </div>
         <p className="mt-1 text-[10px] uppercase tracking-[0.14em] tabular-nums text-neutral-500 dark:text-neutral-400">
-          {isConnected ? (synced ? `Withings · synced ${synced}` : 'Withings connected') : 'Withings not connected'}
+          {statusText}
           {isSyncing && <span> · syncing</span>}
+          {syncError && <span className="text-red-600 dark:text-red-400"> · {syncError}</span>}
+          {(anyConnected || renphoSourceLabel) && (
+            <>
+              {' · '}
+              <Link
+                to={manageTo}
+                className="underline decoration-dotted underline-offset-2 hover:text-neutral-900 dark:hover:text-white"
+              >
+                Manage
+              </Link>
+            </>
+          )}
         </p>
       </div>
       <div className="flex items-center shrink-0">
-        {/* Disconnect deletes every reading; it lives in Settings →
-            Devices, where it says so and asks first. */}
+        {/* Disconnect lives in Settings → Devices behind 2-step confirmation. */}
         {syncControl}
       </div>
     </div>
@@ -256,8 +340,10 @@ function PageHeader() {
 }
 
 export function Withings() {
+  const { data: summary } = useWithingsSummary()
   const [params, setParams] = useSearchParams()
   const [selectedPhotoId, setSelectedPhotoId] = useState<number | null>(null)
+  const [selectedScanId, setSelectedScanId] = useState<number | null>(null)
   const days = rangeFromParam(params.get('range'))
   const setDays = (d: number) => {
     const label = RANGE_OPTIONS.find((o) => o.value === d)?.label.replace(/\s/g, '').toLowerCase()
@@ -276,6 +362,7 @@ export function Withings() {
   }, [days])
 
   const { data: photoList } = useProgressPhotosList()
+  const { data: scanList } = useBodyCompScans()
   const { data: weightTrend } = useWithingsWeightTrend(BODY_TREND_HISTORY_DAYS)
   const { data: fatTrend } = useWithingsFatRatioTrend(BODY_TREND_HISTORY_DAYS)
   const units = useUnits()
@@ -305,6 +392,18 @@ export function Withings() {
     [photoList],
   )
 
+  const scanMarkers = useMemo<ScanMarker[]>(
+    () =>
+      (scanList ?? []).map((s) => ({
+        id: s.id,
+        date: s.scan_date,
+        scanType: s.scan_type,
+        bodyFatPct: s.body_fat_pct ?? null,
+        label: s.device_model || (s.scan_type === 'dexa' ? 'DEXA' : 'InBody'),
+      })),
+    [scanList],
+  )
+
   // Scale trend by date so Progress Photos cards and Compare modal carry weight & BF context
   // (excluding interpolated >10d gap days so photos during a scale hiatus don't show fabricated figures).
   const trendByDate = useMemo(() => {
@@ -314,9 +413,16 @@ export function Withings() {
     return { weight: wMap, fat: fMap, wu: units.body_weight }
   }, [weightTrend, fatTrend, today, units.body_weight])
 
+  if (params.get('import') === 'renpho') return <Navigate to="/upload?import=renpho" replace />
+
   return (
     <div className="space-y-4 sm:space-y-6">
       <PageHeader />
+      {summary?.mixed_scales && (
+        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          This history includes Withings and RENPHO. Switching scales can change body fat and muscle estimates.
+        </p>
+      )}
       <WithingsNotice />
       <DashboardTab
         days={days}
@@ -324,9 +430,18 @@ export function Withings() {
         rangeLabel={range}
         photos={photoMarkers}
         onSelectPhoto={setSelectedPhotoId}
+        scans={scanMarkers}
+        onSelectScan={setSelectedScanId}
       />
       {/* Segmental body composition (Withings Body Scan): interactive 3D human body + trend graph + regional training load. */}
       <SegmentalBodyComp initialDays={days} wu={units.body_weight} lu={units.lifting} />
+      {/* Clinical & lab body composition scans (InBody & DEXA PDF/sheet imports). */}
+      <BodyCompScansSection
+        wu={units.body_weight}
+        trendByDate={trendByDate}
+        selectedScanId={selectedScanId}
+        onClearSelectedScan={() => setSelectedScanId(null)}
+      />
       {/* The other body-composition instrument: photos with ghost-matched
           framing and range-based estimates, cross-checking the scale. */}
       <ProgressPhotosSection

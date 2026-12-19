@@ -18,6 +18,8 @@ from typing import Dict
 # Path prefix -> max bytes. A 90-day backfill page is at most 2,000 samples,
 # roughly 600 KB of JSON; 5 MB is ample and far short of harmful.
 BODY_LIMITS: Dict[str, int] = {
+    "/api/renpho/import": 6 * 1024 * 1024,
+    "/api/renpho/connect": 8192,
     "/api/apple-health/": 5 * 1024 * 1024,
     # Support (HUD-68): a 5,000-character message, or one screenshot of at
     # most 10 MB in a multipart body.
@@ -34,6 +36,12 @@ BODY_LIMITS: Dict[str, int] = {
     # /api/progress-photos/* routes (e.g. /{id}/reanalyze) take no body.
     "/api/progress-photos/upload": 21 * 1024 * 1024,
     "/api/progress-photos/": 4 * 1024,
+    # InBody / DEXA clinical scan PDF or sheet photo uploads (HUD-577):
+    # /extract and exact POST /api/body-comp-scans accept up to 20 MB files;
+    # parameterized /{scan_id} routes (PATCH/DELETE) are capped at 16 KB.
+    "/api/body-comp-scans/extract": 21 * 1024 * 1024,
+    "/api/body-comp-scans/": 16 * 1024,
+    "/api/body-comp-scans": 21 * 1024 * 1024,
     # Gratitude journal (HUD-571): 1–3 entries of up to 2,000 Unicode chars (≤24 KB UTF-8).
     "/api/gratitude/": 32 * 1024,
 }

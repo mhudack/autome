@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState, useMemo, useRef, type KeyboardEven
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { ModalDialog } from '../components/common/ModalDialog'
-import { useWorkouts, useExercises } from '../hooks/useWorkouts'
+import { useWorkouts, useExercises, workoutsListQueryOptions } from '../hooks/useWorkouts'
 import { useWorkoutsHome } from '../hooks/useWorkoutsHome'
 import {
   useFitnessBrief,
@@ -11,8 +11,10 @@ import {
   usePrsAllBrief,
   type BriefLift,
 } from '../hooks/useFitnessBrief'
-import { useOuraAuthStatus, useOuraConnect, useOuraReadiness, useOuraScores, useOuraVo2Max } from '../hooks/useOura'
-import { usePelotonAuthStatus } from '../hooks/usePeloton'
+import { useOuraAuthStatus, useOuraConnect, useOuraReadiness, useOuraScores, useOuraSync, useOuraSyncStatus, useOuraVo2Max } from '../hooks/useOura'
+import { usePelotonAuthStatus, usePelotonSync, usePelotonSyncStatus } from '../hooks/usePeloton'
+import { PelotonConnectModal } from '../components/devices/PelotonConnectModal'
+import { reportSyncRetry } from '../lib/deviceConnect'
 import { useVitalsSummary } from '../hooks/useAppleHealth'
 import { useWithingsAverages, useWithingsSummary } from '../hooks/useWithings'
 import { useBloodTestTrends } from '../hooks/useBloodTests'
@@ -83,8 +85,13 @@ const WORKOUTS_TAB_ORDER: WorkoutsTab[] = [
 
 const VALID_WORKOUTS_TABS = new Set<WorkoutsTab>(WORKOUTS_TAB_ORDER)
 
-function prefetchWorkoutsTab(tab: WorkoutsTab) {
+const LOG_PAGE_SIZE = 20
+
+function prefetchWorkoutsTab(tab: WorkoutsTab, queryClient: ReturnType<typeof useQueryClient>) {
   if (tab === 'muscles') void import('../components/workouts/MuscleHeatmap')
+  if (tab === 'log') {
+    void queryClient.prefetchQuery(workoutsListQueryOptions(LOG_PAGE_SIZE, 0, 'all'))
+  }
 }
 
 export function resolveWorkoutsTab(searchParams: URLSearchParams): WorkoutsTab {
@@ -325,12 +332,18 @@ function WorkoutsLogTab() {
   const [walkingDay, setWalkingDay] = useState<string | null>(null)
   const [sourceFilter, setSourceFilter] = useState<'all' | 'manual' | 'peloton' | 'oura' | 'healthkit'>('all')
   const [page, setPage] = useState(0)
-  const pageSize = 20
+  const pageSize = LOG_PAGE_SIZE
 
-  const { data: workouts, isLoading } = useWorkouts(
+  const { data: workouts, isLoading, isPlaceholderData } = useWorkouts(
     pageSize,
     page * pageSize,
     sourceFilter,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    true,
+    true,
   )
 
   const planned = useMemo(
@@ -356,7 +369,11 @@ function WorkoutsLogTab() {
               Planned · {planned.length}
             </h2>
           </div>
-          <div className="bg-white dark:bg-black rounded-2xl border border-neutral-200 dark:border-neutral-800 divide-y divide-neutral-100 dark:divide-neutral-800/80 overflow-hidden px-4 sm:px-5">
+          <div
+            className={`bg-white dark:bg-black rounded-2xl border border-neutral-200 dark:border-neutral-800 divide-y divide-neutral-100 dark:divide-neutral-800/80 overflow-hidden px-4 sm:px-5 transition-opacity ${
+              isPlaceholderData ? 'opacity-60' : ''
+            }`}
+          >
             {planned.map((w) => (
               <WorkoutRow key={`plan-${w.id}`} workout={w} onClick={() => openPlan(w)} />
             ))}
@@ -383,7 +400,7 @@ function WorkoutsLogTab() {
             <button
               type="button"
               onClick={() => setPage((p) => p + 1)}
-              disabled={(workouts?.length ?? 0) < pageSize}
+              disabled={isPlaceholderData || (workouts?.length ?? 0) < pageSize}
               className="px-2 py-0.5 rounded-full border border-neutral-200 dark:border-neutral-800 disabled:opacity-40 hover:border-neutral-900 dark:hover:border-white"
               aria-label="Next page"
             >
@@ -413,7 +430,11 @@ function WorkoutsLogTab() {
           ))}
         </div>
 
-        <div className="bg-white dark:bg-black rounded-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden">
+        <div
+          className={`bg-white dark:bg-black rounded-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden transition-opacity ${
+            isPlaceholderData ? 'opacity-60' : ''
+          }`}
+        >
           {isLoading ? (
             <div className="divide-y divide-neutral-100 dark:divide-neutral-800 px-4 sm:px-5" aria-busy="true" aria-label="Loading sessions">
               {Array.from({ length: 6 }, (_, i) => (
@@ -490,8 +511,13 @@ function WorkoutsPage() {
     !homeLoading && home?.has_any == null,
   )
   const { data: ouraAuth } = useOuraAuthStatus()
+  const { data: ouraSyncStatus } = useOuraSyncStatus()
+  const ouraSync = useOuraSync()
   const { data: pelotonAuth } = usePelotonAuthStatus()
+  const { data: pelotonSyncStatus } = usePelotonSyncStatus()
+  const pelotonSync = usePelotonSync()
   const ouraConnect = useOuraConnect()
+  const [pelotonModalOpen, setPelotonModalOpen] = useState(false)
   const { data: fitness, isLoading: briefLoading, isError: briefError } = useFitnessBrief()
   const { data: ouraWidget, isLoading: ouraWidgetLoading } = useOuraWidgetBrief()
   const { data: ouraReadiness, isLoading: ouraReadinessLoading } = useOuraReadiness(30)
@@ -507,6 +533,7 @@ function WorkoutsPage() {
   const { data: prefs } = usePreferences()
 
   const [searchParams, setSearchParams] = useSearchParams()
+  const queryClient = useQueryClient()
   const activeTab: WorkoutsTab = resolveWorkoutsTab(searchParams)
   const setActiveTab = (tab: WorkoutsTab) => {
     const next = new URLSearchParams(searchParams)
@@ -648,6 +675,24 @@ function WorkoutsPage() {
   else if (brief.agingProjection && !brief.agingProjection.vo2OutOfDate) metaParts.push('VO2 linked')
   if (brief.hasDnaOrLabs) metaParts.push('DNA & Labs linked')
 
+  const anyWorkoutDeviceConnected = Boolean(ouraAuth?.connected || pelotonAuth?.connected)
+  const syncingWorkoutDevices = Boolean(
+    ouraSyncStatus?.running || ouraSync.isPending || pelotonSyncStatus?.running || pelotonSync.isPending,
+  )
+  const syncWorkoutDevices = () => {
+    if (pelotonAuth?.connected) pelotonSync.mutate(undefined)
+    if (ouraAuth?.connected) {
+      reportSyncRetry('oura', 'manual')
+      ouraSync.mutate(undefined)
+    }
+  }
+  const manageWorkoutsDeviceTo =
+    pelotonAuth?.connected && !ouraAuth?.connected
+      ? '/settings#device-peloton'
+      : ouraAuth?.connected && !pelotonAuth?.connected
+        ? '/settings#device-oura'
+        : '/settings#devices'
+
   return (
     <div className="space-y-4 sm:space-y-6">
       <div className="space-y-1">
@@ -655,14 +700,39 @@ function WorkoutsPage() {
           <h1 className="font-body text-2xl sm:text-[28px] font-semibold tracking-tight leading-tight text-neutral-900 dark:text-white">
             Workouts
           </h1>
-          <WorkoutSessionPill
-            active={!!liveWorkout}
-            loading={homeLoading && !home}
-            onNew={() => navigate('/workouts/log')}
-          />
+          <div className="flex items-center gap-2 shrink-0">
+            {anyWorkoutDeviceConnected && (
+              <button
+                type="button"
+                onClick={syncWorkoutDevices}
+                disabled={syncingWorkoutDevices}
+                className={`${SECONDARY_PILL_CLS} disabled:opacity-50`}
+              >
+                {syncingWorkoutDevices ? 'Syncing' : 'Sync'}
+              </button>
+            )}
+            <WorkoutSessionPill
+              active={!!liveWorkout}
+              loading={homeLoading && !home}
+              onNew={() => navigate('/workouts/log')}
+            />
+          </div>
         </div>
         <p className="min-h-[17px] text-[11px] tabular-nums text-neutral-500 dark:text-neutral-400">
-          {metaParts.length > 0 ? metaParts.join(' · ') : '\u00A0'}
+          {metaParts.length > 0 ? metaParts.join(' · ') : ''}
+          {(pelotonSyncStatus?.error || ouraSyncStatus?.error) && (
+            <span className="text-red-600 dark:text-red-400">
+              {metaParts.length > 0 ? ' · ' : ''}
+              {pelotonSyncStatus?.error || ouraSyncStatus?.error}
+            </span>
+          )}
+          {(metaParts.length > 0 || pelotonSyncStatus?.error || ouraSyncStatus?.error) && ' · '}
+          <Link
+            to={manageWorkoutsDeviceTo}
+            className="underline decoration-dotted underline-offset-2 hover:text-neutral-900 dark:hover:text-white"
+          >
+            {anyWorkoutDeviceConnected ? 'Manage devices' : 'Connect devices'}
+          </Link>
         </p>
       </div>
 
@@ -672,13 +742,15 @@ function WorkoutsPage() {
         <EmptyState
           title="No workouts yet"
           body={
-            ouraAuth?.connected
-              ? 'Log a strength session set by set; workouts your Oura Ring detects appear here as well.'
-              : 'Log a strength session set by set, or connect Oura to bring in the workouts it detects.'
+            anyWorkoutDeviceConnected
+              ? 'Log a strength session set by set; workouts from your connected devices appear here automatically.'
+              : 'Log a strength session set by set, connect Oura or Peloton, or import a Strong CSV.'
           }
           actions={[
             { label: 'New workout', onClick: () => navigate('/workouts/log') },
+            ...(pelotonAuth?.connected ? [] : [{ label: 'Connect Peloton', onClick: () => setPelotonModalOpen(true) }]),
             ...(ouraAuth?.connected ? [] : [{ label: 'Connect Oura', onClick: () => ouraConnect.mutate('empty_state') }]),
+            { label: 'Import Strong CSV', to: '/upload?type=workouts&from=empty_state' },
           ]}
         />
       ) : (
@@ -704,8 +776,8 @@ function WorkoutsPage() {
                   tabIndex={selected ? 0 : -1}
                   aria-selected={selected}
                   onClick={() => setActiveTab(tab.id)}
-                  onMouseEnter={() => prefetchWorkoutsTab(tab.id)}
-                  onFocus={() => prefetchWorkoutsTab(tab.id)}
+                  onMouseEnter={() => prefetchWorkoutsTab(tab.id, queryClient)}
+                  onFocus={() => prefetchWorkoutsTab(tab.id, queryClient)}
                   className={`relative shrink-0 min-h-[44px] sm:min-h-0 inline-flex items-center py-2.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.07em] sm:tracking-[0.14em] tabular-nums whitespace-nowrap transition-colors ${
                     selected
                       ? "text-neutral-900 dark:text-white after:content-[''] after:absolute after:inset-x-0 after:bottom-0 after:border-b-2 after:border-neutral-900 dark:after:border-white"
@@ -1620,6 +1692,7 @@ function WorkoutsPage() {
           <ContextDrawerBody item={activeContext} onClose={() => setDrawerTarget(null)} />
         ) : null}
       </WorkoutsSlideOver>
+      {pelotonModalOpen && <PelotonConnectModal onClose={() => setPelotonModalOpen(false)} />}
     </div>
   )
 }

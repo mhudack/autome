@@ -106,6 +106,14 @@ LIMITS: Dict[Tuple[str, str], Limit] = {
     ("POST", "/api/supplements/scan-label"): Limit(60, 3600),
     # Progress photo uploads: up to 20 MB R2 write + Claude Vision estimate.
     ("POST", "/api/progress-photos/upload"): Limit(30, 3600),
+    # InBody / DEXA clinical body composition scan upload & extraction (HUD-577).
+    ("POST", "/api/renpho/import"): Limit(60, 3600),
+    ("POST", "/api/renpho/connect"): Limit(6, 900),
+    ("POST", "/api/renpho/sync"): Limit(12, 3600),
+    ("POST", "/api/body-comp-scans/extract"): Limit(20, 3600),
+    ("POST", "/api/body-comp-scans"): Limit(30, 3600),
+    ("PATCH", "/api/body-comp-scans/{scan_id}"): Limit(60, 3600),
+    ("DELETE", "/api/body-comp-scans/{scan_id}"): Limit(60, 3600),
     # Genome & Labs Brief generation (agy --print / LLM synthesis).
     ("POST", "/api/genome/brief/generate"): Limit(12, 3600),
     # Fitness Brief generation (workouts, body comp & nutrition LLM synthesis).
@@ -153,6 +161,18 @@ PATTERN_LIMITS: Tuple[Tuple[str, re.Pattern, str, Limit], ...] = (
         re.compile(r"^/api/progress-photos/\d+/reanalyze$"),
         "/api/progress-photos/{photo_id}/reanalyze",
         Limit(30, 3600),
+    ),
+    (
+        "PATCH",
+        re.compile(r"^/api/body-comp-scans/\d+$"),
+        "/api/body-comp-scans/{scan_id}",
+        Limit(60, 3600),
+    ),
+    (
+        "DELETE",
+        re.compile(r"^/api/body-comp-scans/\d+$"),
+        "/api/body-comp-scans/{scan_id}",
+        Limit(60, 3600),
     ),
 )
 
@@ -206,6 +226,11 @@ USER_LIMITS: Dict[Tuple[str, str], Limit] = {
     # Progress photo uploads & re-analysis: up to 20 MB image + Claude Vision estimate.
     ("POST", "/api/progress-photos/upload"): Limit(30, 3600),
     ("POST", "/api/progress-photos/reanalyze"): Limit(30, 3600),
+    # InBody / DEXA clinical body composition scan upload & extraction (HUD-577).
+    ("POST", "/api/body-comp-scans/extract"): Limit(20, 3600),
+    ("POST", "/api/body-comp-scans"): Limit(30, 3600),
+    ("PATCH", "/api/body-comp-scans/{scan_id}"): Limit(60, 3600),
+    ("DELETE", "/api/body-comp-scans/{scan_id}"): Limit(60, 3600),
     # Genome & Labs Brief generation (agy --print / LLM synthesis).
     ("POST", "/api/genome/brief/generate"):  Limit(6, 3600),
     # Fitness Brief generation (workouts, body comp & nutrition LLM synthesis).

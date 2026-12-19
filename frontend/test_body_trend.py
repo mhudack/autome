@@ -221,6 +221,15 @@ console.log(JSON.stringify({sd:m.residualSd(pts,e.trend,e.segment),few:m.residua
     assert 0.4 < r["sd"] < 1.5, r  # the 50 after the gap is a restart, not a residual
 
 
+def test_recent_weight_and_composition_can_end_on_different_dates():
+    r = run_js("""
+const rows=Array.from({length:40},(_,i)=>({date:'d'+i,trend:80+i/10,seg:0}));
+const fat=rows.map((r,i)=>i>32?{...r,trend:null}:r);
+console.log(JSON.stringify([m.trendDelta(rows,1),m.trendDelta(fat,1)]));""")
+    assert all(x["asOf"] is None and x["delta"] is not None for x in r), r
+    assert [x["endDate"] for x in r] == ["d39", "d32"], r
+
+
 def test_delta_flips_at_the_band():
     r = run_js("""
 const rows=[];for(let i=0;i<40;i++)rows.push({date:'d'+i,raw:null,trend:i<=12?80:81,band:null,seg:0});

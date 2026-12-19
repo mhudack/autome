@@ -6,6 +6,9 @@ import { useWorkoutSummary } from '../hooks/useWorkouts'
 import { useImagingSummary } from '../hooks/useImaging'
 import { useOuraAuthStatus, useOuraSync, useOuraSyncStatus } from '../hooks/useOura'
 import { useWithingsAuthStatus, useWithingsSync, useWithingsSyncStatus } from '../hooks/useWithings'
+import { useRenphoStatus } from '../hooks/useRenpho'
+import { usePelotonAuthStatus } from '../hooks/usePeloton'
+import { useAppleHealthStatus } from '../hooks/useAppleHealth'
 import { answersOf, useOnboarding } from '../lib/onboarding'
 import { IS_NATIVE } from '../lib/config'
 import { isAppleHealthConnected } from '../lib/healthVitals'
@@ -24,6 +27,7 @@ import { DropTarget, ChooseFile } from '../components/import/DropTarget'
 import { LabImport } from '../components/import/LabImport'
 import { GenomeImport, arrayLabel } from '../components/import/GenomeImport'
 import { StrongImport } from '../components/import/StrongImport'
+import { RenphoCsvImport } from '../components/import/RenphoCsvImport'
 import { Connections } from '../components/import/Connections'
 import { ImportHistory, useImportHistory } from '../components/import/ImportHistory'
 import { RunningDot } from '../components/import/ImportProgress'
@@ -182,6 +186,9 @@ export function AddData() {
   const imaging = useImagingSummary()
   const ouraAuth = useOuraAuthStatus()
   const withingsAuth = useWithingsAuthStatus()
+  const renphoAuth = useRenphoStatus()
+  const pelotonAuth = usePelotonAuthStatus()
+  const appleStatus = useAppleHealthStatus()
   const ouraSync = useOuraSyncStatus()
   const withingsSync = useWithingsSyncStatus()
   const ouraSyncNow = useOuraSync()
@@ -207,6 +214,14 @@ export function AddData() {
   }, [params, setParams])
 
   const [open, setOpen] = useState<Set<RowKey>>(() => new Set(initial.current?.type ? [initial.current.type] : []))
+  const [renphoCsvOpen, setRenphoCsvOpen] = useState(() => params.get('import') === 'renpho')
+  const renphoCsvRef = useRef<HTMLDivElement | null>(null)
+  useEffect(() => {
+    if (params.get('import') !== 'renpho') return
+    setRenphoCsvOpen(true)
+    const frame = requestAnimationFrame(() => renphoCsvRef.current?.scrollIntoView({ block: 'start' }))
+    return () => cancelAnimationFrame(frame)
+  }, [params])
   const [pending, setPending] = useState<PendingPrompt | null>(null)
   const [notice, setNotice] = useState<Notice | null>(null)
   const [incoming, setIncoming] = useState<Partial<Record<FileRow, Incoming>>>({})
@@ -257,7 +272,13 @@ export function AddData() {
     if (!IS_NATIVE) return
     void isAppleHealthConnected().then(setAppleHealth).catch(() => setAppleHealth(false))
   }, [])
-  const connected = (ouraAuth.data?.connected ? 1 : 0) + (withingsAuth.data?.connected ? 1 : 0) + (appleHealth ? 1 : 0)
+  const appleConnected = Boolean((appleStatus.data?.connected && (!IS_NATIVE || appleHealth)) || (IS_NATIVE && appleHealth))
+  const connected =
+    (ouraAuth.data?.connected ? 1 : 0) +
+    (withingsAuth.data?.connected ? 1 : 0) +
+    (renphoAuth.data?.connected ? 1 : 0) +
+    (pelotonAuth.data?.connected ? 1 : 0) +
+    (appleConnected ? 1 : 0)
   const history = useImportHistory()
   const lastImport = history.entries.filter(e => e.when?.startsWith('Imported')).map(e => e.sortKey).sort().pop() ?? null
   const loaded = !labs.isLoading && !genome.isLoading && !workouts.isLoading && !onboarding.isLoading && !history.loading
@@ -701,6 +722,59 @@ export function AddData() {
               </div>
             )
           })}
+          <div id="add-renpho-csv" ref={renphoCsvRef} className="scroll-mt-24">
+            <div className="px-4 py-3.5 flex items-center justify-between gap-3 min-h-[52px]">
+              <button
+                type="button"
+                aria-expanded={renphoCsvOpen}
+                onClick={() => setRenphoCsvOpen((v) => !v)}
+                className="flex-1 min-w-0 text-left"
+              >
+                <div className="text-sm font-semibold text-neutral-900 dark:text-white">
+                  RENPHO scale export
+                </div>
+                <div className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400 truncate">
+                  CSV history exported from RENPHO Health.
+                </div>
+              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  aria-expanded={renphoCsvOpen}
+                  onClick={() => setRenphoCsvOpen((v) => !v)}
+                  className={`${SECONDARY_PILL_CLS} hidden sm:inline-block`}
+                >
+                  {renphoCsvOpen ? 'Close' : 'Options'}
+                </button>
+                <button
+                  type="button"
+                  aria-label={renphoCsvOpen ? 'Close RENPHO scale export' : 'Open RENPHO scale export'}
+                  onClick={() => setRenphoCsvOpen((v) => !v)}
+                  className={`sm:hidden w-8 h-8 flex items-center justify-center text-neutral-400 transition-transform ${renphoCsvOpen ? 'rotate-90' : ''}`}
+                >
+                  ›
+                </button>
+              </div>
+            </div>
+            {renphoCsvOpen && (
+              <div className="px-4 pb-4">
+                <RenphoCsvImport />
+              </div>
+            )}
+          </div>
+          <div id="add-body-comp-scans" className="px-4 py-3.5 flex items-center justify-between gap-3 min-h-[52px]">
+            <div className="min-w-0">
+              <div className="text-sm font-semibold text-neutral-900 dark:text-white">
+                Body composition scans
+              </div>
+              <div className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400 truncate">
+                InBody result sheet (PDF or photo) or DEXA report PDF.
+              </div>
+            </div>
+            <Link to="/scales#scans" className={`${SECONDARY_PILL_CLS} shrink-0`}>
+              Upload
+            </Link>
+          </div>
         </div>
       </section>
 

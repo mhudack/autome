@@ -522,6 +522,7 @@ def test_body_trend_segmental_and_runtime_query_filtering():
 
     import contextlib
     with patch.object(withings_router, "get_db_context", lambda: contextlib.nullcontext(_NoCloseConn(conn))), \
+         patch.object(withings_router, "SCALE_READINGS", "(SELECT *, 'withings' AS source FROM withings_measurements) AS scale_readings"), \
          patch.object(withings_router, "today_for", lambda _c, _u: date(2026, 12, 14)):
         summary = withings_router.get_withings_summary(user=_User())
         avgs = withings_router.get_averages(user=_User())

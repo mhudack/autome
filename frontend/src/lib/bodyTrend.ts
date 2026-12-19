@@ -209,18 +209,18 @@ export function trendDelta(
   rows: TrendRow[],
   sd: number | null,
   days = 28,
-): { value: number | null; delta: number | null; significant: boolean; asOf: string | null } {
+): { value: number | null; delta: number | null; significant: boolean; asOf: string | null; endDate: string | null } {
   let i = rows.length - 1
   while (i >= 0 && rows[i].trend == null) i--
-  if (i < 0) return { value: null, delta: null, significant: false, asOf: null }
+  if (i < 0) return { value: null, delta: null, significant: false, asOf: null, endDate: null }
   const value = rows[i].trend as number
   // The date the figure is as of, only when it is stale (no reading in 10+ days).
   const asOf = rows.length - 1 - i > GAP_DAYS ? rows[i].date : null
   const j = i - days
   const past = j >= 0 && rows[j].seg === rows[i].seg ? rows[j].trend : null
-  if (past == null) return { value, delta: null, significant: false, asOf }
+  if (past == null) return { value, delta: null, significant: false, asOf, endDate: rows[i].date }
   const delta = value - past
-  return { value, delta, significant: sd != null && Math.abs(delta) > sd, asOf }
+  return { value, delta, significant: sd != null && Math.abs(delta) > sd, asOf, endDate: rows[i].date }
 }
 
 /** A fixed axis from the trend and its band (raw outliers are clipped, not

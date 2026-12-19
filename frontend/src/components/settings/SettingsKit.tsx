@@ -24,8 +24,20 @@ export function SettingsGroup({ id, title, children }: { id: string; title: stri
 }
 
 /** One item in a group, with the group's padding. */
-export function Item({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`p-4 sm:p-5 ${className}`}>{children}</div>
+export function Item({
+  id,
+  children,
+  className = '',
+}: {
+  id?: string
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <div id={id} className={`p-4 sm:p-5 ${id ? 'scroll-mt-32 md:scroll-mt-24 ' : ''}${className}`}>
+      {children}
+    </div>
+  )
 }
 
 /** An item's heading: title, an optional line under it, an optional control

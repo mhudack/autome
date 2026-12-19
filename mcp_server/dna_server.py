@@ -889,7 +889,7 @@ def _mask_literals(sql: str) -> str:
 
 _SQL_DENIED_TABLES = {
     "users", "user_sessions", "mcp_tokens",
-    "oauth_tokens", "oauth_clients", "oauth_states",
+    "oauth_tokens", "oauth_clients", "oauth_states", "renpho_accounts",
     "oauth_refresh_tokens", "oauth_authorization_codes", "oauth_client_consents",
     "revoked_sessions",
     # Who may sign in, and everyone who asked to (HUD-16/17): other people's
@@ -1081,7 +1081,7 @@ _SQL_OWNED_TABLES = {
     "oura_webhook_subscriptions", "oura_workouts", "peloton_sync_state", "peloton_workouts", "personal_medical_history",
     "pharmcat_diplotypes", "pharmcat_recommendations", "phenoage_results", "prior_phenotype_status",
     "prs_runs", "prs_scores",
-    "portfolio_snapshots", "progress_photos", "saved_places",
+    "portfolio_snapshots", "progress_photos", "body_comp_scans", "renpho_measurements", "saved_places",
     "screen_time_crossings", "screen_time_targets", "spotify_artists",
     "spotify_concerts", "spotify_genres", "spotify_recent_plays",
     "spotify_tracks", "strong_sets", "strong_workouts",

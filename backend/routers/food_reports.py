@@ -9,6 +9,7 @@ from typing import Literal, Optional
 from fastapi import APIRouter, HTTPException, Depends, Query
 from pydantic import BaseModel
 
+from ..services.renpho import SCALE_READINGS
 from ..auth.dependencies import require_auth, User
 
 
@@ -1175,9 +1176,9 @@ def get_energy_balance(log_date: str = None, user: User = Depends(require_auth))
         # Same 5-day half-life EWMA trend as Dashboard, Food Goals, and Body comp
         # (/scales) so /food's "The Math" never shows a conflicting body fat %.
         from ..services.body_trend import body_composition_trend
-        body_rows = conn.execute("""
+        body_rows = conn.execute(f"""
             SELECT date::date::text AS measured_on, weight, fat_free_mass, fat_ratio
-            FROM withings_measurements
+            FROM {SCALE_READINGS}
             WHERE user_id = %s AND date::date <= %s::date
               AND COALESCE(is_outlier, FALSE) = FALSE
               AND (weight IS NOT NULL OR fat_ratio IS NOT NULL OR fat_free_mass IS NOT NULL)

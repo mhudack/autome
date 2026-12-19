@@ -1359,13 +1359,59 @@ def _collect_body_composition(
     except Exception:  # noqa: BLE001
         dexa_list = []
 
+    # Structured InBody & DEXA clinical scans from body_comp_scans (HUD-577)
+    clinical_scans: list[dict[str, Any]] = []
+    try:
+        srows = _with_savepoint(
+            conn,
+            "fib_body_comp_scans",
+            lambda: _exec(
+                conn,
+                """
+                SELECT scan_type, scan_date, device_model, weight_kg, body_fat_pct,
+                       lean_mass_kg, skeletal_muscle_mass_kg, visceral_fat_level,
+                       visceral_fat_area_cm2, visceral_fat_mass_g, ecw_tbw_ratio,
+                       bmd_t_score, almi_kg_m2, ag_ratio
+                FROM body_comp_scans
+                WHERE user_id = %s
+                ORDER BY scan_date DESC, id DESC
+                LIMIT 4
+                """,
+                (user_id,),
+            ).fetchall(),
+        )
+        for r in srows:
+            rd = dict(r)
+            clinical_scans.append({
+                "scan_type": rd.get("scan_type"),
+                "date": str(rd["scan_date"])[:10] if rd.get("scan_date") else None,
+                "device_model": _clip(rd.get("device_model"), 80),
+                "weight_kg": rd.get("weight_kg"),
+                "body_fat_pct": rd.get("body_fat_pct"),
+                "lean_mass_kg": rd.get("lean_mass_kg"),
+                "skeletal_muscle_mass_kg": rd.get("skeletal_muscle_mass_kg"),
+                "visceral_fat_level": rd.get("visceral_fat_level"),
+                "visceral_fat_area_cm2": rd.get("visceral_fat_area_cm2"),
+                "visceral_fat_mass_g": rd.get("visceral_fat_mass_g"),
+                "ecw_tbw_ratio": rd.get("ecw_tbw_ratio"),
+                "bmd_t_score": rd.get("bmd_t_score"),
+                "almi_kg_m2": rd.get("almi_kg_m2"),
+                "ag_ratio": rd.get("ag_ratio"),
+            })
+    except _TENANCY_ERRORS:
+        raise
+    except Exception:  # noqa: BLE001
+        clinical_scans = []
+
     w_cur = round(float(cur["weight_kg"]), 1) if cur.get("weight_kg") is not None else None
     bf_cur = round(float(cur["fat_ratio"]), 1) if cur.get("fat_ratio") is not None else None
     lm_cur = round(float(cur["lean_mass_kg"]), 1) if cur.get("lean_mass_kg") is not None else None
     mm_cur = round(float(muscle_cur), 1) if muscle_cur is not None else None
 
+    dexa_count = len(dexa_list) + sum(1 for s in clinical_scans if s.get("scan_type") == "dexa")
+
     domain: dict[str, Any] = {
-        "present": bool(w_cur is not None or bf_cur is not None or lm_cur is not None or dexa_list),
+        "present": bool(w_cur is not None or bf_cur is not None or lm_cur is not None or dexa_list or clinical_scans),
         "points_90d": points_90d,
         "measured_on": cur.get("measured_on"),
         "weight_kg": w_cur,
@@ -1381,8 +1427,9 @@ def _collect_body_composition(
         "muscle_mass_delta_30d_kg": _diff(muscle_cur, muscle_30),
         "muscle_mass_delta_90d_kg": _diff(muscle_cur, muscle_90),
         "dexa_scans": dexa_list,
+        "clinical_scans": clinical_scans,
     }
-    return domain, points_90d, len(dexa_list)
+    return domain, points_90d, dexa_count
 
 
 def _collect_nutrition(
@@ -1787,6 +1834,7 @@ def prepare_prompt_snapshot(context: dict[str, Any]) -> dict[str, Any]:
             "muscle_mass": _fmt_body_weight(bc.get("muscle_mass_kg"), bw_u),
             "muscle_mass_change_30d": _fmt_weight_delta(bc.get("muscle_mass_delta_30d_kg"), bw_u),
             "dexa_scans": bc.get("dexa_scans") or [],
+            "clinical_scans": bc.get("clinical_scans") or [],
         })
 
     suggested_links = [

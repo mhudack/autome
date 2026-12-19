@@ -31,7 +31,6 @@ import {
   useZone2,
   useOuraAuthStatus,
   useOuraConnect,
-  useOuraDisconnect,
   useOuraSync,
   useOuraSyncStatus,
   useOuraAutoSync,
@@ -1380,7 +1379,6 @@ function PageHeader({
   const { data: authStatus, isLoading: authLoading } = useOuraAuthStatus()
   const { data: syncStatus } = useOuraSyncStatus()
   const connectMutation = useOuraConnect()
-  const disconnectMutation = useOuraDisconnect()
   const syncMutation = useOuraSync()
 
   // `connected` now means the grant still works, not that a row exists — so a
@@ -1424,32 +1422,35 @@ function PageHeader({
           {syncStatus?.error && (
             <span className="text-red-600 dark:text-red-400"> · {syncStatus.error}</span>
           )}
+          {(isConnected || needsReauth) && (
+            <>
+              {' · '}
+              <Link
+                to="/settings#device-oura"
+                className="underline decoration-dotted underline-offset-2 hover:text-neutral-900 dark:hover:text-white"
+              >
+                Manage
+              </Link>
+            </>
+          )}
         </p>
       </div>
 
       <div className="flex items-center gap-2 flex-wrap justify-end">
         <RangePicker value={days} onChange={onDays} />
-        <div className="flex items-center justify-end sm:min-w-[162px]">
+        <div className="flex items-center justify-end">
           {authLoading ? (
-            <SkeletonBlock className="h-[27px] w-[156px] rounded-full" />
+            <SkeletonBlock className="h-[27px] w-[72px] rounded-full" />
           ) : isConnected ? (
-            <div className="flex items-center gap-1.5">
-              <button
-                onClick={() => { reportSyncRetry('oura', 'manual'); syncMutation.mutate(undefined) }}
-                disabled={isSyncing}
-                className={`${SECONDARY_PILL_CLS} disabled:opacity-50`}
-              >
-                {isSyncing ? 'Syncing' : 'Sync'}
-              </button>
-              <button
-                onClick={() => disconnectMutation.mutate()}
-                disabled={disconnectMutation.isPending}
-                className="px-3 py-1.5 rounded-full text-[10px] uppercase tracking-[0.12em] font-medium shrink-0 border border-neutral-200 dark:border-neutral-800 text-neutral-400 dark:text-neutral-500 hover:border-red-500 hover:text-red-600 dark:hover:text-red-400 transition-colors disabled:opacity-50"
-                title="Disconnect Oura"
-              >
-                Disconnect
-              </button>
-            </div>
+            /* Disconnect deletes Oura readings; it lives in Settings →
+               Devices behind 2-step confirmation, matching Withings & Peloton. */
+            <button
+              onClick={() => { reportSyncRetry('oura', 'manual'); syncMutation.mutate(undefined) }}
+              disabled={isSyncing}
+              className={`${SECONDARY_PILL_CLS} disabled:opacity-50`}
+            >
+              {isSyncing ? 'Syncing' : 'Sync'}
+            </button>
           ) : (
             <button
               onClick={() => connectMutation.mutate('device_page')}

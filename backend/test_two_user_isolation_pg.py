@@ -231,6 +231,11 @@ SEED_HINTS = {
     ),
     ("workout_videos", "status"): "ready",
     ("workout_videos", "content_type"): "video/mp4",
+    # HUD-577: body_comp_scans has CHECK (scan_type IN ('inbody', 'dexa')) and
+    # CHECK (length(scan_date) = 10); without hints _solve_check picks a 10-char
+    # B-marker override that bleeds into A's seeded row.
+    ("body_comp_scans", "scan_type"): "inbody",
+    ("body_comp_scans", "scan_date"): "2026-01-02",
 }
 
 
@@ -826,7 +831,10 @@ async def _http_sweep_async(app, routes, who: str, cands: Candidates, leaks: Lea
                         if query:
                             kw["params"] = query
                             sent += list(_flatten(list(query.values())))
-                        if method not in ("GET", "DELETE") and not multipart:
+                        if path == "/api/renpho/import":
+                            kw["files"] = {"file": ("test.csv", b"Date,Weight(kg)\n2025-01-02,80", "text/csv")}
+                            kw["data"] = {"confirm": "true"}
+                        elif method not in ("GET", "DELETE") and not multipart:
                             kw["json"] = body if body is not None else {}
                             sent += list(_flatten(kw["json"]))
                         if verbose:
@@ -1299,8 +1307,8 @@ def _check_missing_context(db_context, before):
 CONTROL_MIN_ROUTES = 90
 CONTROL_MIN_TOOLS = 12
 # Calls (both directions) that must get past request validation. Set from a measured run, well under it.
-WRITES_UNFILLED_CEILING = 25  # write routes that never got past validation (19 on Nov 7 2026: uploads, forms,
-# and a few per-user writes whose bodies the builder can't satisfy yet); a new one failing shows up here
+WRITES_UNFILLED_CEILING = 27  # write routes that never got past validation (multipart uploads/forms:
+# +2 in HUD-577 for POST /api/body-comp-scans/extract and POST /api/body-comp-scans); a new one failing shows up here
 WRITES_PAST_FLOOR = 1800  # measured 2224 (1112 per direction) on Nov 7 2026
 
 

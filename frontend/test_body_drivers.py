@@ -294,6 +294,32 @@ console.log(JSON.stringify({ pts, expWithBase, expNoBase }));""")
           "/reanalyze" in pp_src and "Re-analyze" in pp_src)
 
 
+def test_scan_bf_series_and_clinical_scans_ui():
+    r = run_js(SPINE + """
+const scans = [
+  { id: 1, date: '2026-12-03', scanType: 'inbody', bodyFatPct: 14.8, label: 'InBody 570' },
+  { id: 2, date: '2026-12-03', scanType: 'dexa', bodyFatPct: 15.2, label: 'GE Lunar iDXA' },
+  { id: 3, date: '2026-12-03', scanType: 'inbody', bodyFatPct: 14.5, label: 'InBody 570' },
+  { id: 4, date: '2026-12-10', scanType: 'inbody', bodyFatPct: null, label: 'InBody 570' },
+  { id: 5, date: '2026-12-15', scanType: 'dexa', bodyFatPct: 14.9, label: 'GE Lunar iDXA' },
+];
+const pts = m.scanBfSeries(spine, scans);
+console.log(JSON.stringify(pts));""")
+    check("scanBfSeries keeps both modalities on same day and latest id per modality",
+          [(p["id"], p["scanType"], p["bodyFatPct"]) for p in r] == [
+              (2, "dexa", 15.2),
+              (3, "inbody", 14.5),
+              (5, "dexa", 14.9),
+          ], r)
+    charts_src = (FRONTEND / "src/components/body/BodyCompCharts.tsx").read_text()
+    scans_src = (FRONTEND / "src/components/body/BodyCompScans.tsx").read_text()
+    scans_hook = (FRONTEND / "src/hooks/useBodyCompScans.ts").read_text()
+    check("BodyCompCharts plots InBody and DEXA series with polygons",
+          'data-series="inbody-bf-line"' in charts_src and 'data-series="dexa-bf-line"' in charts_src and 'data-scan-id=' in charts_src)
+    check("BodyCompScans supports PDF/photo extract, review, and both InBody & DEXA modalities",
+          "/api/body-comp-scans/extract" in scans_hook and "InBody" in scans_src and "DEXA" in scans_src and "mobileSheet" in scans_src)
+
+
 def _run():
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):

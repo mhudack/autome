@@ -161,9 +161,7 @@ def is_healthkit_peloton_source(row: dict[str, Any]) -> bool:
     return False
 
 
-def compatible_activities(peloton_activity: Optional[str], other_activity: Optional[str]) -> bool:
-    a = activity_key(peloton_activity)
-    b = activity_key(other_activity)
+def _compatible_activity_keys(a: str, b: str) -> bool:
     if a == b:
         return True
     fam_a = _COMPAT_FAMILIES.get(a)
@@ -175,6 +173,161 @@ def compatible_activities(peloton_activity: Optional[str], other_activity: Optio
     return False
 
 
+def compatible_activities(peloton_activity: Optional[str], other_activity: Optional[str]) -> bool:
+    return _compatible_activity_keys(activity_key(peloton_activity), activity_key(other_activity))
+
+
+_MAX_BUCKET_SPAN_DAYS = 14
+
+
+def _iso_day_ord(day_str: Optional[str]) -> Optional[int]:
+    if not day_str:
+        return None
+    try:
+        return date.fromisoformat(day_str).toordinal()
+    except ValueError:
+        return None
+
+
+class _PreparedRow:
+    __slots__ = (
+        "row",
+        "row_id",
+        "start_ts",
+        "end_ts",
+        "dur",
+        "act_key",
+        "day_str",
+        "hk_peloton",
+        "bucket_ords",
+        "lookup_ords",
+        "unbucketed",
+    )
+
+    def __init__(self, row: dict[str, Any], *, is_peloton: bool, other_kind: Optional[str]) -> None:
+        self.row = row
+        self.row_id = str(row.get("peloton_workout_id", "")) if is_peloton else str(row.get("id", ""))
+        start, end, dur = _window(row)
+        self.start_ts: Optional[float] = start.timestamp() if start else None
+        self.end_ts: Optional[float] = end.timestamp() if end else None
+        self.dur = dur
+        if is_peloton:
+            act = row.get("activity_type") or row.get("fitness_discipline")
+        else:
+            act = row.get("activity_type") or row.get("activity")
+        self.act_key = activity_key(act)
+        # Only parse/compute local day string eagerly when needed (or cheaply from day/date field).
+        raw_day = row.get("day") or row.get("date")
+        if raw_day:
+            self.day_str: Optional[str] = str(raw_day)[:10]
+        elif start:
+            tz = safe_zone(row.get("timezone"))
+            self.day_str = start.astimezone(tz).date().isoformat()
+        else:
+            self.day_str = None
+        self.hk_peloton = (other_kind == "healthkit") and is_healthkit_peloton_source(row)
+
+        # Build date-ordinal sets for O(1) day-bucketed candidate lookup while
+        # guaranteeing zero missed matches across midnight/timezone boundaries.
+        ords: set[int] = set()
+        unbucketed = False
+        day_ord = _iso_day_ord(self.day_str)
+        if day_ord is not None:
+            ords.add(day_ord)
+        elif self.day_str:
+            unbucketed = True
+
+        if start is not None:
+            s_ord = start.date().toordinal()
+            e_ord = end.date().toordinal() if end is not None else s_ord
+            if e_ord < s_ord:
+                e_ord = s_ord
+            if e_ord - s_ord > _MAX_BUCKET_SPAN_DAYS:
+                unbucketed = True
+            else:
+                for o in range(s_ord, e_ord + 1):
+                    ords.add(o)
+
+        if not ords:
+            unbucketed = True
+
+        self.unbucketed = unbucketed
+        self.bucket_ords: tuple[int, ...] = tuple(ords)
+        if is_peloton and not unbucketed:
+            # ±1 day covers OVERLAP_PAD_SECONDS (180 s) across midnight UTC and
+            # any local-day offset relative to UTC.
+            expanded: set[int] = set()
+            for o in ords:
+                expanded.add(o - 1)
+                expanded.add(o)
+                expanded.add(o + 1)
+            self.lookup_ords: tuple[int, ...] = tuple(expanded)
+        else:
+            self.lookup_ords = ()
+
+
+def _score_prepared(p: _PreparedRow, o: _PreparedRow) -> Optional[tuple]:
+    act_ok = _compatible_activity_keys(p.act_key, o.act_key)
+    if not act_ok and not o.hk_peloton:
+        return None
+
+    # Duration tolerance
+    p_dur = p.dur
+    o_dur = o.dur
+    if p_dur and o_dur:
+        dur_diff = abs(p_dur - o_dur)
+        max_dur = p_dur if p_dur >= o_dur else o_dur
+        tol = DURATION_MAX_FRACTION * max_dur
+        if tol < DURATION_MIN_DIFF_SECONDS:
+            tol = DURATION_MIN_DIFF_SECONDS
+        if dur_diff > tol:
+            return None
+    else:
+        dur_diff = 0
+
+    # Primary: exact timestamp overlap
+    p_start = p.start_ts
+    p_end = p.end_ts
+    o_start = o.start_ts
+    o_end = o.end_ts
+    if p_start is not None and p_end is not None and o_start is not None and o_end is not None:
+        padded_end = (p_end if p_end <= o_end else o_end) + OVERLAP_PAD_SECONDS
+        padded_start = (p_start if p_start >= o_start else o_start) - OVERLAP_PAD_SECONDS
+        if padded_end - padded_start <= 0.0:
+            return None
+
+        raw_ov = (p_end if p_end <= o_end else o_end) - (p_start if p_start >= o_start else o_start)
+        start_diff = abs(p_start - o_start)
+        p_len = p_end - p_start
+        o_len = o_end - o_start
+        shorter = p_len if p_len <= o_len else o_len
+        if shorter < 1.0:
+            shorter = 1.0
+        ov_ratio = (raw_ov if raw_ov > 0.0 else 0.0) / shorter
+
+        if ov_ratio < MIN_OVERLAP_RATIO and start_diff > START_CLOSE_SECONDS:
+            return None
+
+        # Exact-activity matches rank ahead of relaxed matches; HealthKit Peloton
+        # bundle matches rank first for HealthKit.
+        exact_act = p.act_key == o.act_key
+        return (
+            0 if o.hk_peloton else 1,
+            0 if exact_act else 1,
+            round(1.0 - (1.0 if ov_ratio > 1.0 else ov_ratio), 4),
+            int(round(start_diff)),
+            int(round(dur_diff)),
+        )
+
+    # Fallback: same day + compatible activity + tight duration (when one side lacks timestamps)
+    if p.day_str and o.day_str and p.day_str == o.day_str and act_ok and p_dur and o_dur:
+        max_dur = p_dur if p_dur >= o_dur else o_dur
+        if abs(p_dur - o_dur) <= max(DURATION_MIN_DIFF_SECONDS, 0.20 * max_dur):
+            return (2, 1, 1.0, 999999, int(round(dur_diff)))
+
+    return None
+
+
 def match_score(
     peloton_row: dict[str, Any],
     other_row: dict[str, Any],
@@ -183,63 +336,10 @@ def match_score(
 ) -> Optional[tuple]:
     """Return a sortable score tuple (lower is better) if `other_row` matches
     `peloton_row`, or None if they do not match."""
-    p_start, p_end, p_dur = _window(peloton_row)
-    o_start, o_end, o_dur = _window(other_row)
-
-    p_act = peloton_row.get("activity_type") or peloton_row.get("fitness_discipline")
-    o_act = other_row.get("activity_type") or other_row.get("activity")
-
-    hk_peloton = other_kind == "healthkit" and is_healthkit_peloton_source(other_row)
-    act_ok = compatible_activities(p_act, o_act)
-    if not act_ok and not hk_peloton:
-        return None
-
-    # Duration tolerance
-    if p_dur and o_dur:
-        dur_diff = abs(p_dur - o_dur)
-        max_dur = max(p_dur, o_dur)
-        tol = max(DURATION_MIN_DIFF_SECONDS, DURATION_MAX_FRACTION * max_dur)
-        if dur_diff > tol:
-            return None
-    else:
-        dur_diff = 0
-
-    # Primary: exact timestamp overlap
-    if p_start and p_end and o_start and o_end:
-        pad = timedelta(seconds=OVERLAP_PAD_SECONDS)
-        ov_start = max(p_start, o_start)
-        ov_end = min(p_end, o_end)
-        raw_ov = (ov_end - ov_start).total_seconds()
-        padded_ov = (min(p_end + pad, o_end + pad) - max(p_start - pad, o_start - pad)).total_seconds()
-        if padded_ov <= 0:
-            return None
-
-        start_diff = abs((p_start - o_start).total_seconds())
-        shorter = max(1.0, min((p_end - p_start).total_seconds(), (o_end - o_start).total_seconds()))
-        ov_ratio = max(0.0, raw_ov) / shorter
-
-        if ov_ratio < MIN_OVERLAP_RATIO and start_diff > START_CLOSE_SECONDS:
-            return None
-
-        # Exact-activity matches rank ahead of relaxed matches; HealthKit Peloton
-        # bundle matches rank first for HealthKit.
-        exact_act = activity_key(p_act) == activity_key(o_act)
-        return (
-            0 if hk_peloton else 1,
-            0 if exact_act else 1,
-            round(1.0 - min(1.0, ov_ratio), 4),
-            int(round(start_diff)),
-            int(round(dur_diff)),
-        )
-
-    # Fallback: same day + compatible activity + tight duration (when one side lacks timestamps)
-    p_day = _row_day(peloton_row)
-    o_day = _row_day(other_row)
-    if p_day and o_day and p_day == o_day and act_ok and p_dur and o_dur:
-        if abs(p_dur - o_dur) <= max(DURATION_MIN_DIFF_SECONDS, 0.20 * max(p_dur, o_dur)):
-            return (2, 1, 1.0, 999999, int(round(dur_diff)))
-
-    return None
+    return _score_prepared(
+        _PreparedRow(peloton_row, is_peloton=True, other_kind=None),
+        _PreparedRow(other_row, is_peloton=False, other_kind=other_kind),
+    )
 
 
 def match_peloton_workouts(
@@ -260,36 +360,70 @@ def match_peloton_workouts(
         str(p["peloton_workout_id"]): {"healthkit": None, "oura": None}
         for p in p_list
     }
+    if not p_list:
+        return out
+
+    p_prepared = [_PreparedRow(p, is_peloton=True, other_kind=None) for p in p_list]
 
     def _pair(other_list: list[dict[str, Any]], kind: str) -> None:
+        if not other_list:
+            return
+        o_prepared = [_PreparedRow(o, is_peloton=False, other_kind=kind) for o in other_list]
+        by_ord: dict[int, list[int]] = {}
+        unbucketed_o: list[int] = []
+        for idx, o in enumerate(o_prepared):
+            if o.unbucketed:
+                unbucketed_o.append(idx)
+            else:
+                for d_ord in o.bucket_ords:
+                    by_ord.setdefault(d_ord, []).append(idx)
+
+        all_o_indices = range(len(o_prepared))
         candidates: list[tuple[tuple, str, str, dict[str, Any]]] = []
         fallback_by_p: dict[str, list[tuple[tuple, str, str, dict[str, Any]]]] = {}
         fallback_by_o: dict[str, list[tuple[tuple, str, str, dict[str, Any]]]] = {}
-        for p in p_list:
-            pid = str(p["peloton_workout_id"])
-            for o in other_list:
-                oid = str(o["id"])
-                sc = match_score(p, o, other_kind=kind)
+
+        for p in p_prepared:
+            pid = p.row_id
+            if p.unbucketed:
+                cand_indices: Iterable[int] = all_o_indices
+            else:
+                seen_idx: set[int] = set()
+                for d_ord in p.lookup_ords:
+                    bucket = by_ord.get(d_ord)
+                    if bucket:
+                        seen_idx.update(bucket)
+                if unbucketed_o:
+                    seen_idx.update(unbucketed_o)
+                if not seen_idx:
+                    continue
+                cand_indices = sorted(seen_idx)
+
+            for idx in cand_indices:
+                o = o_prepared[idx]
+                sc = _score_prepared(p, o)
                 if sc is None:
                     continue
+                oid = o.row_id
                 if sc[0] == 2:
                     # Same-day timestamp-less fallback: keep only if unique on both sides
-                    fallback_by_p.setdefault(pid, []).append((sc, pid, oid, o))
-                    fallback_by_o.setdefault(oid, []).append((sc, pid, oid, o))
+                    fallback_by_p.setdefault(pid, []).append((sc, pid, oid, o.row))
+                    fallback_by_o.setdefault(oid, []).append((sc, pid, oid, o.row))
                 else:
-                    candidates.append((sc, pid, oid, o))
+                    candidates.append((sc, pid, oid, o.row))
+
         for pid, items in fallback_by_p.items():
             if len(items) == 1:
-                sc, _pid, oid, o = items[0]
+                sc, _pid, oid, o_row = items[0]
                 if len(fallback_by_o.get(oid, ())) == 1:
-                    candidates.append((sc, pid, oid, o))
+                    candidates.append((sc, pid, oid, o_row))
         candidates.sort(key=lambda item: item[0])
         used_p: set[str] = set()
         used_o: set[str] = set()
-        for _sc, pid, oid, o in candidates:
+        for _sc, pid, oid, o_row in candidates:
             if pid in used_p or oid in used_o:
                 continue
-            out[pid][kind] = o
+            out[pid][kind] = o_row
             used_p.add(pid)
             used_o.add(oid)
 

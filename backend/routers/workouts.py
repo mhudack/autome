@@ -502,7 +502,8 @@ def get_workouts(
 
         # Peloton workouts (HUD-572): synced from Peloton API and matched to
         # imported Apple Health & Oura sessions so each ride renders once.
-        peloton_graph_by_id: dict[str, Optional[str]] = {}
+        # Omit `performance_graph_json` here (can be megabytes across hundreds of
+        # rides); `_attach_zone2` loads it lazily only for uncovered page rows.
         if source in ('peloton', 'all') and since is None:
             peloton_rows: list[dict] = []
             try:
@@ -517,8 +518,7 @@ def get_workouts(
                            avg_cadence, max_cadence, avg_resistance, max_resistance,
                            avg_speed_kmh, max_speed_kmh, distance_meters, calories,
                            average_heart_rate, max_heart_rate,
-                           leaderboard_rank, total_leaderboard_users, strive_score,
-                           performance_graph_json
+                           leaderboard_rank, total_leaderboard_users, strive_score
                     FROM peloton_workouts
                     WHERE user_id = %s
                 """
@@ -547,9 +547,6 @@ def get_workouts(
                 peloton_rows = []
 
             if peloton_rows:
-                for p in peloton_rows:
-                    peloton_graph_by_id[str(p["peloton_workout_id"])] = p.get("performance_graph_json")
-
                 # When `source == 'all'` AND neither `like` nor `activity_type`
                 # filtered out partner rows, reuse `results` directly. Otherwise
                 # (including search `q="Wilpers"` or `source='peloton'`), load
@@ -625,7 +622,7 @@ def get_workouts(
 
         results.sort(key=lambda x: (x['date'], x['start_time'] or ''), reverse=True)
         page = results[offset:offset + limit]
-        _attach_zone2(conn, user.user_id, page, peloton_graph_by_id=peloton_graph_by_id)
+        _attach_zone2(conn, user.user_id, page)
         return page
 
 
@@ -681,8 +678,50 @@ def _attach_zone2(
             else:
                 manual_id = int(row['id']) if row['source'] != 'oura' and str(row['id']).isdigit() else None
                 windows[i] = [(row.get('start_time'), _session_end(row), manual_id)]
+
+        def _load_missing_peloton_hr(missing_keys: list) -> dict:
+            need_rows = [
+                (idx, str(page[idx]['id']))
+                for idx in missing_keys
+                if page[idx].get('source') == 'peloton'
+            ]
+            if not need_rows:
+                return {}
+            pids = sorted({pid for _, pid in need_rows})
+            marks = ", ".join(["%s"] * len(pids))
+            graphs: dict[str, Optional[str]] = {}
+            for gr in conn.execute(
+                f"""
+                SELECT peloton_workout_id, performance_graph_json
+                FROM peloton_workouts
+                WHERE user_id = %s AND peloton_workout_id IN ({marks})
+                  AND performance_graph_json IS NOT NULL
+                """,
+                (user_id, *pids),
+            ).fetchall():
+                graphs[str(gr['peloton_workout_id'])] = gr['performance_graph_json']
+            loaded: dict = {}
+            for idx, pid in need_rows:
+                raw_graph = graphs.get(pid)
+                if not raw_graph:
+                    continue
+                samples = pm.extract_peloton_hr_samples({
+                    "start_time": page[idx].get("start_time"),
+                    "performance_graph_json": raw_graph,
+                })
+                if samples:
+                    loaded[idx] = samples
+            return loaded
+
         band, _ = zone2_svc.settings(conn, user_id)
-        minutes = zone2_svc.minutes_per_workout(conn, user_id, windows, band, peloton_hr=peloton_hr or None)
+        minutes = zone2_svc.minutes_per_workout(
+            conn,
+            user_id,
+            windows,
+            band,
+            peloton_hr=peloton_hr or None,
+            peloton_hr_loader=_load_missing_peloton_hr if peloton_graph_by_id is None else None,
+        )
         for i, row in enumerate(page):
             row['zone2_minutes'] = minutes.get(i)
     except Exception:

@@ -38,6 +38,7 @@ from .routers import variants_router, stats_router, search_router
 from .routers.blood_tests import router as blood_tests_router
 from .routers.oura import router as oura_router
 from .routers.peloton import router as peloton_router
+from .routers.renpho import router as renpho_router
 from .routers.withings import router as withings_router
 from .routers.workouts import router as workouts_router
 from .routers.auth import router as auth_router
@@ -65,6 +66,7 @@ from .routers.medical_documents import router as medical_documents_router
 from .routers.phenoage import router as phenoage_router
 from .routers.biomarkers import router as biomarkers_router
 from .routers.progress_photos import router as progress_photos_router
+from .routers.body_comp_scans import router as body_comp_scans_router
 from .routers.addresses import router as addresses_router
 from .routers.books import router as books_router
 from .routers.wallets import router as wallets_router
@@ -931,6 +933,7 @@ app.include_router(search_router, prefix="/api/search", tags=["search"])
 app.include_router(blood_tests_router)
 app.include_router(oura_router)
 app.include_router(withings_router)
+app.include_router(renpho_router)
 app.include_router(peloton_router)
 app.include_router(workouts_router)
 app.include_router(apple_health_router)
@@ -959,6 +962,7 @@ app.include_router(biomarkers_router)
 # operator-only as well.
 _mike_only = [_FeatureDepends(_require_feature(_MIKE_ONLY))]
 app.include_router(progress_photos_router)
+app.include_router(body_comp_scans_router)
 app.include_router(addresses_router)
 app.include_router(books_router, dependencies=_mike_only)
 app.include_router(wallets_router, dependencies=_mike_only)

@@ -393,6 +393,19 @@ reports, logs and transcripts out of public issues.
     `backend/routers/withings.py` (`GET /api/withings/segmental` scopes every
     query to `user.user_id`; `withings_segmental_measurements` is in
     `_SQL_OWNED_TABLES`, `account_data.BY_USER_ID`, and `disconnect_withings`),
+    `backend/routers/body_comp_scans.py` (HUD-577: every route requires
+    `require_auth` and scopes `body_comp_scans` queries to `user.user_id`;
+    `POST /api/body-comp-scans/extract` renders PDFs inside `pdf_sandbox` and
+    sanitizes sheet photos via `image_guard.open_bounded` + EXIF strip before
+    tool-less `extract_with_images` on `MODEL_SONNET`, validates every extracted
+    metric against finite physiological bounds, and never writes files or rows
+    until the user confirms via `POST /api/body-comp-scans`; source files live
+    in per-user `blob_store` prefixes, are served from `GET /api/body-comp-scans/{scan_id}/file`
+    with `Content-Disposition: attachment`, strict media-type allowlist, and
+    `Content-Security-Policy: default-src 'none'; sandbox`, `PATCH`/`DELETE`
+    carry IP+user rate limits and a 16 KB body cap, and `body_comp_scans` is
+    registered in `account_data.BY_USER_ID`, `account_data.FILE_COLUMNS`, and
+    `_SQL_OWNED_TABLES`),
     `backend/routers/peloton.py` (HUD-572: every route requires `require_auth`
     and scopes queries to `user.user_id`; `POST /api/peloton/auth/connect`
     exchanges email/password once against `https://auth.onepeloton.com/oauth/token`
@@ -693,6 +706,34 @@ state, and query per person. **Enforced by:** the app only (**HUD-438**).
   choose a person by address with no audit record: **HUD-439**.
 
 ## 4. File and object storage
+
+**RENPHO Health connection (HUD-579).** The signed-in user can initiate
+a login with an email and password through the unofficial renpho-py client.
+The client sends credentials over HTTPS to cloud.renpho.com. Redirects and
+debug output are disabled. The endpoints have request limits and fixed
+errors. FullDNA stores neither email nor password. The provider issues a
+session token with account access, not a scoped OAuth grant. Treat it as
+a credential. Only the owner profile is read. No family profile selection,
+shard discovery or write operations are exposed.
+
+The session and provider user ID are encrypted together using Fernet with
+a per-user key derived from the app signing secret with a distinct purpose.
+Rotating that secret requires reconnecting. A keyed account identifier
+enforces one link per provider account. The RLS-protected connection table
+is excluded from SQL tools and account exports and removed on deletion.
+Disconnect removes the stored session locally and keeps imported readings.
+The client never saves a session file. Manual sync requires the current
+session and never retries using a stored password.
+
+**RENPHO scale history (HUD-578).** The authenticated multipart endpoint
+`POST /api/renpho/import` accepts a single profile export up to 5 MiB and
+20,000 data rows. Preview parses without writing. Confirmation validates
+again and inserts only timestamps and selected numeric measurements under
+the session user in one transaction. Validation messages omit input values.
+The app retains no source file and sends no CSV to external services.
+`renpho_measurements` uses per-user RLS and participates in account export
+and deletion. Charts read RENPHO Apple Health weights directly from the
+existing sample store. Disconnecting Withings leaves both sources intact.
 
 **Mechanism**
 - Food estimates send the selected photos together to the tool-less reader.

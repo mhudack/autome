@@ -34,6 +34,8 @@ export interface WithingsSummary {
   total_measurements: number
   first_date: string | null
   last_date: string | null
+  mixed_scales?: boolean
+  latest_source?: string | null
   latest_weight: number | null
   latest_fat_ratio: number | null
   latest_muscle_mass: number | null
@@ -45,6 +47,7 @@ export interface WithingsSummary {
 }
 
 export interface Measurement {
+  source?: string
   id: number
   date: string
   timestamp: string

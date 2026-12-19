@@ -31,19 +31,21 @@ import { HRZonesSection } from '../components/settings/HRZonesSection'
 import FoodGoals from './FoodGoals'
 import { OuraSection } from '../components/settings/OuraSection'
 import { PelotonSection } from '../components/settings/PelotonSection'
+import { RenphoSection } from '../components/settings/RenphoSection'
 import { WithingsSection } from '../components/settings/WithingsSection'
+import { useAppleHealthStatus } from '../hooks/useAppleHealth'
 import { ClaudeSection } from '../components/settings/ClaudeSection'
 import { AntigravitySection } from '../components/settings/AntigravitySection'
 import { SettingsGroup, Item, ItemHead, SMALL_BTN_CLS } from '../components/settings/SettingsKit'
 import { ACTION_PILL_CLS, FIELD_CLS, togglePillCls } from '../components/common/controls'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { McpSetup } from '../components/onboarding/McpSetup'
 import { useClaudeStatus } from '../hooks/useClaude'
 import { InviteItem } from '../components/settings/InviteSection'
 import { ApoeSetting } from '../components/genome/ApoeChoice'
 import { useFeatures } from '../hooks/useFeatures'
-import { formatDay } from '../lib/datetime'
+import { formatDay, relativeTime } from '../lib/datetime'
 import { localDay } from '../hooks/useToday'
 
 interface OAuthClient {
@@ -111,15 +113,21 @@ function useActiveGroup(): string {
 
 export function Settings() {
   const active = useActiveGroup()
+  const { hash } = useLocation()
   const mikeOnly = !!useFeatures().data?.mike_only
   const groups = GROUPS.filter(g => !('mikeOnly' in g) || mikeOnly)
 
-  // Arriving at /settings#claude (the setup checklist links there) — the
-  // groups render after their data, so the browser's own jump can miss.
+  // Arriving at /settings#claude or /settings#device-peloton — the groups
+  // render after their data, so the browser's own jump can miss.
   useEffect(() => {
-    const id = window.location.hash.slice(1)
-    if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 300)
-  }, [])
+    const id = hash.slice(1)
+    if (!id) return
+    const timer = window.setTimeout(
+      () => document.getElementById(id)?.scrollIntoView({ block: 'start' }),
+      300,
+    )
+    return () => window.clearTimeout(timer)
+  }, [hash])
 
   return (
     <div className="max-w-5xl mx-auto">
@@ -189,12 +197,14 @@ export function Settings() {
           </SettingsGroup>
 
           <SettingsGroup id="devices" title="Devices">
-            {/* The ring's connection lives here as well as on its own page:
-                when it breaks, Settings is where you go looking for it. */}
-            <Item><OuraSection /></Item>
-            <Item><WithingsSection /></Item>
-            <Item><PelotonSection /></Item>
-            {IS_NATIVE && <AppleHealthItems />}
+            {/* Every live device/service connection lives here with the same
+                contract: status, Connect/Reconnect, Sync now, and 2-step
+                Disconnect. Add Data and domain pages link straight here. */}
+            <Item id="device-oura"><OuraSection /></Item>
+            <Item id="device-withings"><WithingsSection /></Item>
+            <Item id="device-renpho"><RenphoSection /></Item>
+            <Item id="device-peloton"><PelotonSection /></Item>
+            {IS_NATIVE ? <AppleHealthItems /> : <AppleHealthWebItem />}
             {mikeOnly && <LocationSection />}
             {IS_NATIVE && <LastErrorRow />}
           </SettingsGroup>
@@ -513,9 +523,44 @@ function HealthToggleRow({
   )
 }
 
+function AppleHealthWebItem() {
+  const { data: status, isLoading } = useAppleHealthStatus()
+  const connected = !!status?.connected
+  const synced = relativeTime(status?.last_sync ?? null)
+
+  return (
+    <Item id="device-apple-health">
+      <div className="mb-1 flex items-center justify-between gap-3 flex-wrap">
+        <h3 className="text-sm font-semibold text-neutral-900 dark:text-white">Apple Health</h3>
+        <span
+          className={`inline-block h-2 w-2 rounded-full shrink-0 ${
+            isLoading
+              ? 'bg-neutral-300 dark:bg-neutral-700 animate-pulse'
+              : connected
+                ? 'bg-green-500'
+                : 'bg-neutral-300 dark:bg-neutral-700'
+          }`}
+        />
+      </div>
+      <p className="text-xs text-neutral-600 dark:text-neutral-300">
+        {isLoading
+          ? 'Checking…'
+          : connected
+            ? (synced ? `Connected on iPhone · synced ${synced}` : 'Connected on iPhone.')
+            : 'Not connected.'}
+      </p>
+      <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+        {connected
+          ? 'Manage Apple Health sync toggles in Settings → Devices in the Autome iPhone app.'
+          : 'Open Autome on your iPhone to connect Apple Health (vitals, workouts, mood, and nutrition).'}
+      </p>
+    </Item>
+  )
+}
+
 function AppleHealthItems() {
   return (
-    <>
+    <div id="device-apple-health" className="scroll-mt-32 md:scroll-mt-24 divide-y divide-neutral-100 dark:divide-neutral-800">
       <HealthToggleRow
         title="Read from Apple Health"
         description="Steps, active energy, heart rate, resting heart rate, HRV, sleep, VO2 max and weight. Read only; the first read goes back through all of Apple Health's history."
@@ -609,8 +654,7 @@ function AppleHealthItems() {
           return `Wrote ${r.saved} of ${r.pending}${r.skipped ? ` (${r.skipped} already there)` : ''}.`
         }}
       />
-      <LastErrorRow />
-    </>
+    </div>
   )
 }
 
