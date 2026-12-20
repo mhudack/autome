@@ -76,6 +76,10 @@ It's really easy to add additional integrations. Just ask your agent to do it. P
 
 ## Some fun screenshots
 
+![Today overview showing sleep, readiness, activity, weight, body fat, biological age, and daily food log with calorie and macro progress](docs/screenshots/today-overview.png)
+
+![Daily food log showing calorie intake against goal and total burn, macro progress bars, and logged meals](docs/screenshots/food-log.png)
+
 ![Workout overview showing 90-day strength changes, weekly cardio minutes and training targets for four lifts](docs/screenshots/workouts.png)
 
 ![Front and back muscle map with the glutes selected and a breakdown of direct sets, secondary work and cycling over 14 days](docs/screenshots/muscle-map.png)
@@ -84,7 +88,13 @@ It's really easy to add additional integrations. Just ask your agent to do it. P
 
 ![Rotatable body model with torso selected, seven-day muscle estimates by limb, left-right differences and recent lifting volume](docs/screenshots/segmental-composition.png)
 
+![LDL cholesterol detail view with historical trend chart, interpretation, DNA context including polygenic risk score and SLCO1B1 genotype, and actionable recommendations](docs/screenshots/biomarker-detail.png)
+
 ![Genetic findings beside measured LDL-C, ApoB, iron and liver markers, with a separate section for medication genetics](docs/screenshots/genetics-and-labs.png)
+
+![Polygenic health and trait scores showing percentiles, variant counts, and related PGS Catalog models](docs/screenshots/polygenic-scores.png)
+
+![Pharmacogenomics view showing medications processed differently by genotype with actionable CPIC/FDA dosing guidance](docs/screenshots/pharmacogenomics.png)
 
 ## More on genomics
 
