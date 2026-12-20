@@ -1,5 +1,13 @@
 # <img src="docs/brand-kit/assets/svg/autome-app-icon-pine.svg" width="38" alt=""> Autome
 
+Autome is a [hosted](https://automehealth.com/) or self-hosted self-knowledge platform that combines biometrics, DNA, food and workout logging, smart scale data, lab tests, supplements data, mood tracking and diary into one platform. 
+
+It's personal software, developed mostly with Claude Opus 5.5 and Gemini Neon. It integrates Oura, Apple Health, Strong, DNA and more into a _single database_ that's accessible with a friendly UI and via MCP.
+
+With Autome you can ask questions like "Has my deadlift improved since I increased my protein intake?" or "Is my cholesterol better or worse than predicted by my genome alone?" or "Do I sleep better or worse if I work out in the evening?" 
+
+Autome has improved my life -- I'm leaner, stronger, happier and more aware of how my body and mind work -- and I hope it can do the same for you. I hope you enjoy it.
+
 ## Integrate your body and mind with your agents
 
 Combine:
