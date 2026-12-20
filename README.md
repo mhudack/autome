@@ -1,93 +1,88 @@
 # <img src="docs/brand-kit/assets/svg/autome-app-icon-pine.svg" width="38" alt=""> Autome
 
-**A self-hosted health record for people who want to run a JOIN on their own data.**
+## Integrate your body and mind with your agents
 
-Your ring knows how you slept. Your lifting log knows you pulled a heavy deadlift at 9 p.m. Your journal knows you were on a red-eye the night before. Which of those nights should count when you ask whether late workouts hurt your sleep?
+Combine:
 
-Autome puts your workouts, wearables, food, blood tests, genome and journal in one PostgreSQL database on your machine. Explore them in a browser, ask an AI assistant over MCP, or inspect the SQL yourself. The next time you change assistants, your history stays put.
+* Wearable data
+* Workouts
+* Food logging
+* Weigh-ins and body composition
+* Your full genome
+* Lab tests
+* Supplement stack
+* Mood data
+* Your diary, if you keep one
 
-**One Docker container · One persistent volume · MIT licensed · No model key required to get started**
+All in one place, with a beautiful and informative interface and full bi-directional MCP server. 
 
-[What goes in](#what-goes-in) · [Questions to ask](#questions-to-ask) · [Setup for coding agents](#setup-for-coding-agents)
+## Why do this?
+
+So you can answer questions like:
+
+* Is my cholesterol high because of lifestyle or genetics, and how can I manage it most effectively?
+* Do I sleep better or worse after lifting in the evening?
+* Is my deadlift progressing? How can I progress it faster?
+* What time should _I_ stop caffeine?
+* How has my mood been impacted by the addition of more Zone 2 cardio since last month?
+* Has adding more Omega-3s to my supplement stack helped with inflammation?
+
+Autome drives true self knowledge.
+
+## Open source and self-hosted
+
+This distribution of Autome is entirely open source and self-hosted. If you would prefer a hosted version (running the same codebase) you can sign up at [automehealth.com](https://automehealth.com).
+
+An agent of your choice should be able to quickly and easily install this open source version on a container of your choice.
+
+## Currently supported integrations
+
+* Wearables
+    * Oura
+    * Other wearables via Apple HealthKit
+* Smart Scales
+    * Withings
+    * Apple HealthKit
+* Blood Pressure Devices
+    * Withings
+    * Apple HealthKit
+* DNA Sequencing
+    * genome.computer `.genome` bundles
+    * AncestryDNA
+    * MyHeritage
+    * FamilyTreeDNA
+    * Whole-genome VCFs
+    * 23AndMe
+    * Nebula Genomics
+* Lab Tests
+    * Most lab vendors
+* Workout Tracking
+    * Strong
+* Food Logging
+    * MyFitnessPal
+    * Apple HealthKit
+* Mobile Operating Systems
+    * iOS (via TestFlight and your own Apple developer account)
+
+It's really easy to add additional integrations. Just ask your agent to do it. Please ask your agent to submit them as a PR back to this repo so others can benefit too.
+
+## Some fun screenshots
 
 ![Workout overview showing 90-day strength changes, weekly cardio minutes and training targets for four lifts](docs/screenshots/workouts.png)
 
-## Did I get stronger, or just heavier?
-
-The workout card above shows all four lifts going up. Deadlift is up 10%. But that line includes sumo, conventional, deficit and trap bar pulls. Did your conventional deadlift improve, or did you switch to a variation that lets you move more weight?
-
-Autome [estimates one-rep max](backend/services/fitness_brief.py) from sets of 1–15 reps using the Brzycki formula and keeps track of which variation produced each day's best estimate. You can pull the individual sets, restrict the comparison to one lift and divide by your trend weight on each training day.
-
-<details>
-<summary><strong>Run the comparison</strong> · Best estimated deadlift by month and variation</summary>
-
-This is a read-only query for Autome's MCP `query_sql` tool. It groups by the exercise name in your log, so you can also spot when you renamed a lift. Months use UTC.
-
-```sql
-SELECT date_trunc('month', w.start_time AT TIME ZONE 'UTC')::date AS month,
-       s.exercise_name,
-       count(DISTINCT w.id) AS sessions,
-       round(max(s.weight_kg * 36.0 / (37 - s.reps))::numeric, 1) AS best_e1rm_kg
-FROM manual_workouts AS w
-JOIN manual_sets AS s ON s.workout_id = w.id AND s.user_id = w.user_id
-WHERE w.status = 'completed'
-  AND s.exercise_name ILIKE '%deadlift%'
-  AND s.weight_kg > 0 AND s.reps BETWEEN 1 AND 15
-GROUP BY 1, 2
-ORDER BY 1 DESC, 2
-```
-
-</details>
-
-Then look at where the work went. Select a muscle to see the exercises, dates and tonnage behind its color. The [muscle map](backend/services/muscle_heatmap.py) gives a primary mover one set and a secondary mover half a set. Cycling shows up separately, so you can see what your legs did on the bike without counting it as squats.
-
 ![Front and back muscle map with the glutes selected and a breakdown of direct sets, secondary work and cycling over 14 days](docs/screenshots/muscle-map.png)
-
-## How far off is my ring?
-
-Look at the two calorie estimates below. For the same seven days of eating, the gap is **831 kcal a day**. One line uses Oura's estimated burn. The other works backwards from logged meals and the trend on the scale.
 
 ![Weight, body fat and photo estimates aligned with calorie balance and protein intake. The two balance estimates are −104 and −935 kcal per day.](docs/screenshots/body-trends.png)
 
-Autome's [maintenance calculation](frontend/src/lib/bodyDrivers.ts) looks back eight weeks. It takes mean logged intake and subtracts the daily change in trend weight multiplied by 7,700 kcal/kg. It needs at least 14 logged days and trend measurements on logged days at least 28 days apart. A missing food log doesn't count as a day of fasting.
-
-That still leaves a good question. Are the missing days mostly Saturdays? Ask your assistant to rerun the comparison on fully logged weeks and show how much the answer moves.
-
-<details>
-<summary><strong>See where the scale thinks the weight went</strong> · Segmental body composition</summary>
-
-With a compatible Withings Body Scan, compare the scale's estimates of muscle, fat and fat-free mass across your torso and each limb. Rotate the model, select a region and see the lifts that trained it. Switch between a single scan and 7- or 14-day averages to see whether a left/right difference persists.
-
 ![Rotatable body model with torso selected, seven-day muscle estimates by limb, left-right differences and recent lifting volume](docs/screenshots/segmental-composition.png)
-
-</details>
-
-## What did my DNA test actually measure?
-
-A search for an rsID comes up empty. On a genotyping array, the chip may never have tested that site. In a variants-only VCF, the same empty result could mean you match the reference genome or that there weren't enough reads to tell.
-
-Autome [keeps those cases separate](backend/services/site_calls.py). It can use per-site read depth or gVCF reference blocks to resolve gaps. You can inspect a call by rsID or genomic coordinate, check the evidence behind it and see where the answer is still unknown.
-
-Bring in blood tests and you can compare a genetic prediction with measurements over time. For example, start with an LDL polygenic score, follow LDL-C and ApoB across lab reports, then check whether the lab or units changed. The medication view also surfaces pharmacogenomic findings you can discuss with a clinician.
 
 ![Genetic findings beside measured LDL-C, ApoB, iron and liver markers, with a separate section for medication genetics](docs/screenshots/genetics-and-labs.png)
 
-## What goes in
+## More on genomics
 
-Start with the export you already have. A Strong CSV is enough to explore your training history. You can add the genome later.
+You can upload a variety of genome files and get full annotation, ancestry data, polygenic scores and pharmacogenomics. If you also upload lab tests you get comparison and understanding of _both_ your labs and your genome in one place. This is surprisingly useful!
 
-| Source | What you can explore |
-| --- | --- |
-| Oura, Withings, Peloton, Apple Health | Sleep, HRV, activity, rides, blood pressure, weight and body composition |
-| Strong CSV and workouts logged in Autome | Exercises, sets, reps, loads, planned sessions and cardio |
-| Food logs, progress photos and supplements | Calories, protein, changes in body composition and when you started or stopped a supplement |
-| Lab PDFs, CSVs and imaging reports | Biomarker histories with [normalized units](backend/services/lab_units.py), reference ranges and source documents |
-| Whole-genome VCFs, `.genome` bundles, 23andMe, AncestryDNA, MyHeritage and FamilyTreeDNA | Variant calls, annotations, ancestry, polygenic scores and pharmacogenomics |
-| Journal, linked wiki, habits and mood questionnaires | The context behind a change in the numbers, from a new commute to a week of night shifts |
-
-Device sync needs provider configuration. Apple Health uses the [iOS companion](docs/development.md#ios-companion-app-capacitor). Some genomic analyses need [external reference data](docs/development.md#external-genomic-reference-data-downloaders). Features such as AI-assisted PDF extraction and food estimation need additional services.
-
-## Questions to ask
+## Agent integration
 
 Autome exposes [Model Context Protocol tools](backend/mcp_tools/tools/) over Streamable HTTP. A connected assistant can call `get_workouts` for the actual sets, `compare_biometrics` for two date ranges or `lookup_variants` for a specific site. For questions that cut across those tools, [`query_sql`](backend/mcp_tools/tools/meta.py) can list available tables, describe columns and join keys, and run a read-only `SELECT` scoped to the caller.
 
@@ -98,8 +93,6 @@ Autome exposes [Model Context Protocol tools](backend/mcp_tools/tools/) over Str
 > **Find the change first.** Find the largest sustained shift in my resting heart rate over two years. Pick the date before reading my journal. Then look for changes in routine within two weeks of that date. Give me the SQL so I can rerun it.
 
 The assistant can also log a meal, correct a set or update a wiki page. **A connected model provider can receive whatever its tools return**, including genetic calls and journal entries. Review write permissions and [what leaves the host](SECURITY.md) before connecting a client. Device sync also communicates with external services.
-
-These comparisons can suggest what to investigate. They can't establish causation or diagnose a condition. Confirm important findings with a qualified clinician before making medical or medication decisions.
 
 ## Setup for coding agents
 
