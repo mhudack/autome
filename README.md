@@ -104,6 +104,8 @@ You can upload a variety of genome files and get full annotation, ancestry data,
 
 Autome exposes [Model Context Protocol tools](backend/mcp_tools/tools/) over Streamable HTTP. A connected assistant can call `get_workouts` for the actual sets, `compare_biometrics` for two date ranges or `lookup_variants` for a specific site. For questions that cut across those tools, [`query_sql`](backend/mcp_tools/tools/meta.py) can list available tables, describe columns and join keys, and run a read-only `SELECT` scoped to the caller.
 
+![Assistant connected to Autome answering how exercise after 5 pm impacts sleep by cross-referencing a year of Oura workouts with 339 nights of sleep](docs/screenshots/agent-sleep-analysis.png)
+
 > **Late training.** Compare overnight HRV after evening lifting sessions with days when I only lifted in the morning. Match by weekday and sleep duration. Show the dates you included, then check my journal for travel on those dates.
 
 > **Creatine.** Find the first date I logged creatine. Plot weight, squat strength and serum creatinine for the eight weeks on either side. Count the observations in each window and mark any changes in lab units.
