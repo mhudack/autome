@@ -538,9 +538,6 @@ export function GenomeLabsBriefCard({
         c.safe !== null,
     )
 
-  const showAviDisclaimer =
-    Boolean(brief?.has_research_avi) || validCitations.some((c) => c.kind === 'alphagenome')
-
   return (
     <section
       aria-label="Genome and Labs Summary"
@@ -699,20 +696,6 @@ export function GenomeLabsBriefCard({
               )}
             </div>
           )}
-
-          {/* Informational & Non-Diagnostic Disclaimer Footer (always shown on expanded brief) */}
-          <p className="pt-3 border-t border-neutral-100 dark:border-neutral-800 prose-body !max-w-none text-[13px] text-neutral-500 dark:text-neutral-400">
-            For informational purposes only — not a medical diagnosis. Review genetic results,
-            labs, and medication guidance with a qualified doctor or pharmacist, and never start,
-            stop, or change prescriptions on your own.
-            {showAviDisclaimer && (
-              <>
-                {' '}
-                Early-stage AI research notes (AlphaGenome) estimate possible molecular or
-                regulatory effects and are not medical findings.
-              </>
-            )}
-          </p>
         </div>
       )}
 

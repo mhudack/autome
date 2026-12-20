@@ -130,7 +130,7 @@ export function SharedBioAge() {
               )}
 
               <p className="text-[10px] uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
-                Estimated from routine blood tests (PhenoAge). Not a medical assessment.
+                Estimated from routine blood tests (PhenoAge).
               </p>
             </div>
 

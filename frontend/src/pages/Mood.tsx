@@ -1031,7 +1031,7 @@ function AboutCheckIns() {
         About these check-ins
       </h2>
       <p className="mb-3 text-sm text-neutral-500 dark:text-neutral-400">
-        Standard screening questionnaires used by clinicians. They are not a diagnosis.
+        Standard screening questionnaires used by clinicians.
       </p>
       <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
         {MOOD_CHECKS.map((c) => (

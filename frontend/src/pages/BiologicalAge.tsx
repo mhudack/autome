@@ -538,12 +538,6 @@ export function BiologicalAge() {
               </section>
             )
           })()}
-
-          {data.caveat && (
-            <p className="text-xs text-neutral-400 dark:text-neutral-500 leading-relaxed">
-              {data.caveat}
-            </p>
-          )}
         </>
       )}
     </div>

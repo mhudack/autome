@@ -46,7 +46,7 @@ def _run():
     check("share copy names whole years and month and year", "whole years, and the month and year of your blood tests" in share)
     check("share copy discloses first name and invite code", "Your first name and an invite code will appear" in share and "includeInvite &&" in share)
     check("share copy says revoke stops our copy only", "Revoking stops our copy; previews already fetched by other apps may persist" in share)
-    check("page shows provenance line", "Estimated from routine blood tests (PhenoAge). Not a medical assessment." in page)
+    check("page shows provenance line", "Estimated from routine blood tests (PhenoAge)." in page and "Not a medical assessment" not in page)
     check("page hides trend and delta for a single point", "single_point" in page and "!single && (" in page and "!single && delta" in page)
     check("delta reads N yrs older/younger, none at 0", "older' : 'younger'" in page and "delta !== 0" in page)
     check("dates formatted en-US month year", "'en-US'" in page and "monthYear" in page)

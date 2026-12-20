@@ -151,13 +151,10 @@ SURFACES = [
     ("components/imaging/DicomViewer.tsx", "{study.report_impression}"),
     ("components/dna/GenomeLabsBriefCard.tsx", "export function SafeMarkdownBody"),
     ("components/dna/GenomeLabsBriefCard.tsx", "Generate a clear, plain-English summary"),
-    ("components/dna/GenomeLabsBriefCard.tsx", "For informational purposes only — not a medical diagnosis."),
     ("components/dna/BriefInsightDialog.tsx", "{explanation.summary}"),
     ("components/dna/BriefInsightDialog.tsx", "{explanation.what_to_do}"),
-    ("components/dna/BriefInsightDialog.tsx", "Discuss genetic findings"),
     ("components/workouts/FitnessBriefCard.tsx", "Generate a plain-English fitness brief"),
     ("components/workouts/FitnessBriefCard.tsx", "{h.detail}"),
-    ("components/workouts/FitnessBriefCard.tsx", "{FITNESS_BRIEF_DISCLAIMER}"),
 ]
 
 # Styled like a paragraph (paragraph leading or a prose measure) at a body

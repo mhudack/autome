@@ -35,7 +35,6 @@ import {
 import {
   buildUnifiedFindings,
   countFindingsByFilter,
-  hasGeneticsCorrelation,
   matchesFindingsFilter,
   type FindingStateAction,
   type LifeInsightsResponse,
@@ -329,7 +328,6 @@ export default function LifeInsights({
     combinedDismissedCount === 0 &&
     !showDismissed &&
     !corrError
-  const showGeneticsDisclaimer = filteredFindings.some(hasGeneticsCorrelation)
 
   const narrativeActionButton = running ? (
     <button
@@ -622,12 +620,6 @@ export default function LifeInsights({
                 Retry
               </button>
             </div>
-          )}
-
-          {showGeneticsDisclaimer && (
-            <p className="pt-2.5 border-t border-neutral-100 dark:border-neutral-900 text-[10px] text-neutral-400 dark:text-neutral-500">
-              Genetic correlations are informational, not clinical diagnoses.
-            </p>
           )}
         </section>
       )}

@@ -1150,7 +1150,7 @@ export function buildWorkoutsBrief(input: WorkoutsBriefInput): WorkoutsBriefMode
     whyCare:
       'Everyday independence in your 80s — climbing stairs, carrying groceries, getting up from the floor — requires ~18 mL/kg/min of VO2 max plus preserved leg and grip strength. Because capacity declines ~6–10% per decade, your reserve in midlife sets your ceiling later.',
     meaning:
-      'This educational projection compares a maintained-training curve (~6% decline/decade) against sedentary aging (~10% decline/decade) and age-matched norms. It is a planning visual for training leverage, not a medical lifespan prediction.',
+      'Compares a maintained-training curve (~6% decline/decade) against sedentary aging (~10% decline/decade) and age-matched norms to show long-term training leverage.',
     dnaNote: null,
     advice: [
       'Protect the two physical capacities that decline fastest after 50: peak aerobic capacity (VO2 max) and lower-body / grip strength.',

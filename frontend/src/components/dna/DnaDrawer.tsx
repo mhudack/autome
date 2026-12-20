@@ -729,10 +729,6 @@ export function GvrDrawerBody({
           )}
         </div>
       )}
-
-      <p className="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
-        Informational reference only — not a medical diagnosis or medical advice. Always review genetic findings and lab results with your physician.
-      </p>
     </div>
   )
 }

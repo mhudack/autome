@@ -747,10 +747,6 @@ export default function Login() {
                   </Frame>
                 </div>
               )}
-
-              <p className="mt-3 text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400 text-center">
-                Informational reference from published CPIC, ClinVar, and PGS Catalog sources — Autome is not a medical provider and does not give medical advice. Always consult your physician before making any health or medication decision.
-              </p>
             </div>
           </div>
         </section>
@@ -1138,9 +1134,6 @@ export default function Login() {
 
       <footer className="border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-3">
-          <p className="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400 text-center sm:text-left">
-            Autome is not a medical provider and does not provide medical advice, diagnosis, or treatment. Always consult a qualified physician before making any health or medication decision.
-          </p>
           <div className="flex flex-row items-center justify-center sm:justify-between gap-2 sm:gap-3 text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
             <span>Autome</span>
             <span className="sm:hidden text-neutral-400 dark:text-neutral-600" aria-hidden="true">·</span>

@@ -728,12 +728,6 @@ export function CorrelationsCard() {
           )
         })}
       </div>
-
-      {shown.some((f) => f.category === 'genetics_clinical') && (
-        <p className="mt-3 pt-2.5 border-t border-neutral-100 dark:border-neutral-900 text-[10px] text-neutral-400 dark:text-neutral-500">
-          Genetic correlations are informational, not clinical diagnoses.
-        </p>
-      )}
     </div>
   )
 }

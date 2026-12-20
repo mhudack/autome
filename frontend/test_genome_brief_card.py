@@ -221,9 +221,9 @@ def _run() -> None:
         and 'rel="noopener noreferrer"' in card_src,
     )
     check(
-        "informational non-diagnostic disclaimer footer is preserved",
-        "For informational purposes only — not a medical diagnosis." in card_src
-        and "For informational purposes only — not a medical diagnosis." in dialog_src,
+        "boilerplate informational disclaimer footer is omitted from brief card and dialog",
+        "For informational purposes only" not in card_src
+        and "For informational purposes only" not in dialog_src,
     )
     check(
         "active insight dialog tracks explanation ID against current brief (auto-closes on APOE hide/refresh)",

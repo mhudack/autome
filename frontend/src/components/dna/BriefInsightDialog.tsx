@@ -24,11 +24,9 @@ export interface BriefInsightExplanation {
 export function BriefInsightDialog({
   explanation,
   onClose,
-  disclaimer,
 }: {
   explanation: BriefInsightExplanation
   onClose: () => void
-  disclaimer?: string
 }) {
   const titleId = useId()
   const safeLink = explanation.link ? safeHref(explanation.link.url) : null
@@ -151,11 +149,6 @@ export function BriefInsightDialog({
               )}
             </div>
           )}
-
-          <p className="pt-3 border-t border-neutral-100 dark:border-neutral-800 prose-body !max-w-none text-[13px] text-neutral-500 dark:text-neutral-400">
-            {disclaimer ??
-              'For informational purposes only — not a medical diagnosis. Discuss genetic findings and lab results with your doctor before making health or medication decisions.'}
-          </p>
         </div>
       </div>
     </ModalDialog>

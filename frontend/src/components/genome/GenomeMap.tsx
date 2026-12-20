@@ -488,8 +488,6 @@ export function PolygenicRiskSection() {
         </div>
       )}
 
-      {data?.disclaimer && <p className="text-[11px] text-neutral-400 dark:text-neutral-500">{data.disclaimer}</p>}
-
       <DnaSlideOver open={selectedGroup !== null} onClose={closeScoreDrawer}>
         {selectedGroup && selectedScore && (
           <PrsDrawerBody

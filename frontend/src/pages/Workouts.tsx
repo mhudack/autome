@@ -1521,8 +1521,8 @@ function WorkoutsPage() {
                       <p className="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
                         Illustrative population-slope model (~6%/decade maintained training vs. ~10%/decade sedentary; decline often accelerates after age 70).{' '}
                         {brief.latestVo2Source === 'lab'
-                          ? 'Based on your latest lab/CPET VO2 max — not a clinical forecast.'
-                          : 'Wearable VO2 max is a submaximal estimate — not a clinical forecast.'}
+                          ? 'Based on your latest lab/CPET VO2 max.'
+                          : 'Wearable VO2 max is a submaximal estimate.'}
                         {!brief.agingProjection.vo2TierLabel ? ' Add biological sex in your genome or profile to show sex-matched peer norms.' : ''}
                       </p>
                     </>

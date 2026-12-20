@@ -27,7 +27,6 @@ import {
 import { formatTimeInZone } from '../lib/datetime'
 import { ApiRequestError } from '../lib/api'
 import {
-  ABOUT_LINE,
   PREGNANCY_LINE,
   SEVERITY_LABELS,
   SYMPTOMS,
@@ -150,8 +149,6 @@ function Glp1Page({
       <ContextModule ctx={data.context} today={today} />
 
       {data.regimens.length > 0 && <ViewsModule regimens={data.regimens} drugs={drugs} today={today} />}
-
-      <p className="px-1 text-[11px] text-neutral-400 dark:text-neutral-500">{ABOUT_LINE}</p>
     </div>
   )
 }

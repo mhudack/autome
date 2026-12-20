@@ -73,7 +73,6 @@ import { resolveWorkoutsTab } from './src/pages/Workouts'
 import { buildWorkoutsInsightsRedirect, resolveBriefSection, resolveInsightsTab } from './src/lib/insightsNav'
 import {
   FitnessBriefCardView,
-  FITNESS_BRIEF_DISCLAIMER,
   buildCoverageItems,
   safeFitnessErrorCopy,
 } from './src/components/workouts/FitnessBriefCard'
@@ -312,7 +311,6 @@ process.stdout.write(JSON.stringify({
   errNoData: safeFitnessErrorCopy('no_data'),
   errNoEngine: safeFitnessErrorCopy('no_engine_configured'),
   errUnknown: safeFitnessErrorCopy('raw_secret_traceback'),
-  disclaimer: FITNESS_BRIEF_DISCLAIMER,
 }))
 """)
 
@@ -385,14 +383,15 @@ process.stdout.write(JSON.stringify({
 
     dlg = res["dialogOpenHtml"]
     check(
-        "opening an inline insight renders native BriefInsightDialog with fitness disclaimer (not genetics copy)",
+        "opening an inline insight renders native BriefInsightDialog without boilerplate disclaimer footer",
         "<dialog " in dlg
         and "<h1 " in dlg
         and "Posterior chain lags pressing volume" in dlg
         and "4 sets/wk" in dlg
         and "What to do" in dlg
         and 'href="/workouts?tab=muscles"' in dlg
-        and "not medical or clinical coaching advice" in dlg
+        and "For informational purposes only" not in dlg
+        and "not medical or clinical coaching advice" not in dlg
         and "Discuss genetic findings" not in dlg,
         dlg[-600:],
     )

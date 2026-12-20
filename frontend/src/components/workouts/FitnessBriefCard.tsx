@@ -21,9 +21,6 @@ import {
   type FitnessInsightsBriefResponse,
 } from '../../hooks/useWorkouts'
 
-export const FITNESS_BRIEF_DISCLAIMER =
-  'For informational purposes only — not medical or clinical coaching advice. Adjust training load and nutrition gradually, and check with a qualified clinician if you have an injury or medical condition.'
-
 export function safeFitnessErrorCopy(code?: string | null): string {
   if (!code) return 'Could not generate your fitness brief right now.'
   const normalized = code.trim().toLowerCase()
@@ -531,11 +528,6 @@ export function FitnessBriefCardView({
 
           {/* Subtle Data-Coverage Footer */}
           <FitnessCoverageStrip coverage={activeCoverage} heading="Data synthesized" />
-
-          {/* Non-diagnostic informational disclaimer */}
-          <p className="pt-3 border-t border-neutral-100 dark:border-neutral-800 prose-body !max-w-none text-[13px] text-neutral-500 dark:text-neutral-400">
-            {FITNESS_BRIEF_DISCLAIMER}
-          </p>
         </div>
       )}
 
@@ -543,7 +535,6 @@ export function FitnessBriefCardView({
       {activeExplanation && (
         <BriefInsightDialog
           explanation={activeExplanation}
-          disclaimer={FITNESS_BRIEF_DISCLAIMER}
           onClose={() => setActiveExplanationId(null)}
         />
       )}

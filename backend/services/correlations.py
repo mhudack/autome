@@ -3071,8 +3071,6 @@ _LOCI_CATALOG: dict[str, tuple[str, int, str, str]] = {
     "rs762551": ("chr15", 74749576, "C", "A"),   # CYP1A2*1F (GRCh38 REF=C slower-inducible, ALT=A faster-inducible)
 }
 
-_NON_DIAGNOSTIC_CAVEAT = "Genetic findings are not clinical diagnoses; confirm actionable results with a clinician."
-
 # Curated non-APOE rules aligned with backend/data/prior_phenotype_map.json
 _CURATED_GENE_RULES: list[dict[str, Any]] = [
     {
@@ -4317,7 +4315,7 @@ def _compute_genetics_clinical(
                 if slow_carrier and caff_sleep.get("tone") == "bad" and (caff_sleep.get("p_value") or 1.0) <= 0.10:
                     tone = "bad"
             qualifiers: list[str] = []
-            caveat_parts = [rule["extra_caveat"], _NON_DIAGNOSTIC_CAVEAT]
+            caveat_parts = [rule["extra_caveat"]] if rule.get("extra_caveat") else []
             if call["assay"] == "array":
                 qualifiers.append(ARRAY_ROW_LABEL)
                 caveat_parts.insert(0, ARRAY_ROW_LABEL + ".")
@@ -4385,7 +4383,7 @@ def _compute_genetics_clinical(
                     {"label": "Food log", "path": "/food"},
                     {"label": "Biometrics", "path": "/oura"},
                 ]),
-                "caveat": " ".join(caveat_parts),
+                "caveat": " ".join(caveat_parts) or None,
             })
             continue
 
@@ -4440,7 +4438,6 @@ def _compute_genetics_clinical(
             caveat_parts.append("Variant call had moderate sequencing depth or allele balance.")
         if rule.get("extra_caveat"):
             caveat_parts.append(rule["extra_caveat"])
-        caveat_parts.append(_NON_DIAGNOSTIC_CAVEAT)
 
         base_conf = "established" if (
             (pgx_hit and pgx_backed)
@@ -4496,7 +4493,7 @@ def _compute_genetics_clinical(
                     {"label": rule["gene"], "path": rule["path"]},
                     {"label": "Labs", "path": "/blood"},
                 ]),
-                "caveat": " ".join(caveat_parts),
+                "caveat": " ".join(caveat_parts) or None,
             })
             continue
 
@@ -4616,7 +4613,7 @@ def _compute_genetics_clinical(
                 {"label": rule["gene"], "path": rule["path"]},
                 {"label": primary_lab["name"], "path": _biomarker_url(primary_lab["name"])},
             ]),
-            "caveat": " ".join(caveat_parts),
+            "caveat": " ".join(caveat_parts) or None,
             "_event_date": primary_lab["date"] or None,
         })
 
@@ -4795,7 +4792,6 @@ def _compute_genetics_clinical(
             cov_pct = round(float(top["coverage"]) * 100)
             if cov_pct < 90:
                 qualifiers.append(f"{cov_pct}% site coverage")
-        caveat_parts.append("Polygenic scores are probabilistic common-variant estimates, not clinical diagnoses.")
 
         fid = f"gen:prs:{display_id}->{pheno_label.lower()}"
         headline, summary, detail = _build_prs_copy(
@@ -4850,7 +4846,7 @@ def _compute_genetics_clinical(
                 {"label": "Polygenic scores", "path": "/dna?tab=scores"},
                 {"label": pheno_label, "path": target_path},
             ]),
-            "caveat": " ".join(caveat_parts),
+            "caveat": " ".join(caveat_parts) or None,
             "_apoe_sensitive": is_apoe_sensitive,
             "_event_date": event_date_iso,
         })

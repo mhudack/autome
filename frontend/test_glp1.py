@@ -533,7 +533,7 @@ def test_fixed_copy():
     check("forms: errors keyed on the code, not the server's text",
           "errorSentence(" in forms and ".detail" not in strip_comments(forms))
     lib = read("lib/glp1.ts")
-    check("about line word for word", "GLP-1 tracking records what you log. It isn't medical advice." in lib)
+    check("no medical-advice disclaimer in GLP-1 UI", "ABOUT_LINE" not in lib and "ABOUT_LINE" not in page)
     for rel in GLP1_FILES:
         code = read(rel)
         check(f"{rel}: en-US only", "en-GB" not in code and not re.search(r"colour|labelled|behaviour", code, re.I))

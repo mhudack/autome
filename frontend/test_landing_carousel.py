@@ -45,11 +45,10 @@ def _run() -> None:
         "Turn your raw genome and blood tests into evidence-backed answers." in login,
     )
     check(
-        "Landing page clearly states Autome is not a medical provider and links Privacy + Terms",
-        "not a medical provider" in login
-        and "consult a qualified physician" in login
-        and 'to="/privacy"' in login
-        and 'to="/terms"' in login,
+        "Landing page links Privacy + Terms without boilerplate hero/footer medical disclaimers",
+        'to="/privacy"' in login
+        and 'to="/terms"' in login
+        and "Informational reference from published CPIC" not in login,
     )
     check(
         "Hero lead calls out native 30x VCF, 23andMe/Ancestry, lab PDFs, CPIC, and MCP",

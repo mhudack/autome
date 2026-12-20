@@ -790,10 +790,6 @@ export function GenesVsRealityCard({
         </div>
       )}
 
-      <div className="px-4 py-2 border-t border-neutral-100 dark:border-neutral-800 text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
-        Informational reference only — always review with your physician.
-      </div>
-
       {selectedRow && (
         <Suspense fallback={null}>
           <GvrDrawer row={selectedRow} onClose={closeRow} />

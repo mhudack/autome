@@ -375,15 +375,7 @@ export function DrugLookupCard({
               )}
             </div>
           )}
-          <p className="print-keep pt-2 border-t border-neutral-200/80 dark:border-neutral-800/80 text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
-            Informational reference from published CPIC guidelines — Autome is not a medical provider and does not provide medical advice. Confirm results with clinical-grade testing and consult your prescribing physician before changing any medication.
-          </p>
         </article>
-      )}
-      {!embedded && !showClinicianCard && (
-        <div className="px-4 py-2 border-t border-neutral-100 dark:border-neutral-800 text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400 print:hidden">
-          Published CPIC pharmacogenomic reference only — not medical advice. Never start, stop, or change a medication without consulting your physician.
-        </div>
       )}
     </section>
   )

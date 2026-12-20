@@ -658,8 +658,6 @@ export const PROMPT_TEXT: Record<PromptId, string> = {
 /** The fixed line beside "Prescribing information". Not a switch, not stored. */
 export const PREGNANCY_LINE = "If you're pregnant or trying to conceive, talk to your prescriber about this medicine."
 
-export const ABOUT_LINE = "GLP-1 tracking records what you log. It isn't medical advice."
-
 /** The prompts the server says to show, as their fixed text, in a fixed
  *  order. Takes the server's `{id, text, until}` objects (or bare ids); an id
  *  this app doesn't know is dropped rather than drawn from unknown text. */
