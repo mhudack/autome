@@ -40,6 +40,14 @@ import { followLiftBox, formatDistanceLong, formatLift, formatVolume as formatVo
 import { useWorkoutVideos, type WorkoutVideo } from '../hooks/useWorkoutVideos'
 import { VideoThumbChip, VideoUploadTrigger } from './workouts/WorkoutVideoControls'
 import { WorkoutVideoPlayerModal, type SetOption } from './workouts/WorkoutVideoPlayerModal'
+import { WorkoutSetTimer } from './workouts/WorkoutSetTimer'
+import {
+  DEFAULT_TIMED_SET_SECONDS,
+  readPreferredRestSeconds,
+  type SetTimerRequest,
+  type TimerMode,
+} from '../lib/restTimer'
+import { unlockTimerAudio } from '../lib/timerAlerts'
 
 /* Theme note: this logger predated THEME.md and carried its own idiom —
  * gradient header, blue primaries, yellow warmup surfaces, purple volume.
@@ -521,7 +529,8 @@ function SetRow({
   previousReps,
   previousDurationSeconds,
   onDelete,
-  onStartRest,
+  onStartTimer,
+  isTimerActive,
   isWarmupExercise,
   isTimeBased,
   isBanded,
@@ -538,7 +547,8 @@ function SetRow({
   previousReps?: number | null
   previousDurationSeconds?: number | null
   onDelete: () => void
-  onStartRest?: () => void
+  onStartTimer?: () => void
+  isTimerActive?: boolean
   isWarmupExercise: boolean
   isTimeBased: boolean
   isBanded: boolean
@@ -782,13 +792,19 @@ function SetRow({
           />
         )}
 
-        {onStartRest && (
+        {onStartTimer && (
           <button
-            onClick={onStartRest}
-            title="Start rest timer"
-            className="p-1 text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
+            type="button"
+            onClick={onStartTimer}
+            aria-label={timed ? `Start set timer for set ${index + 1}` : `Start rest timer for set ${index + 1}`}
+            title={timed ? 'Start set timer' : 'Start rest timer'}
+            className={`p-1.5 rounded-full transition-colors ${
+              isTimerActive
+                ? 'bg-neutral-900 dark:bg-white text-white dark:text-black'
+                : 'text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+            }`}
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </button>
@@ -832,7 +848,8 @@ function ExerciseCard({
   isTimeBased,
   isBanded,
   initialNotes,
-  onStartRest,
+  onStartTimer,
+  activeTimerSetId,
   hasPlan,
   videosBySet,
   exerciseVideos,
@@ -848,7 +865,15 @@ function ExerciseCard({
   isTimeBased: boolean
   isBanded: boolean
   initialNotes: string
-  onStartRest: (seconds: number) => void
+  onStartTimer: (opts: {
+    mode: TimerMode
+    seconds: number
+    exerciseName: string
+    setNumber: number
+    totalSets: number
+    setId: number
+  }) => void
+  activeTimerSetId?: number
   hasPlan: boolean
   videosBySet: Map<number, WorkoutVideo[]>
   exerciseVideos: WorkoutVideo[]
@@ -1019,7 +1044,30 @@ function ExerciseCard({
                 previousReps={prev?.reps}
                 previousDurationSeconds={prev?.duration_seconds}
                 onDelete={() => deleteSet.mutate({ workoutId, setId: set.id })}
-                onStartRest={() => onStartRest(90)}
+                onStartTimer={() => {
+                  const timed = isTimedSet({
+                    isTimeBased,
+                    hasPlan,
+                    targetDurationSeconds: set.target_duration_seconds,
+                    targetReps: set.target_reps,
+                    reps: set.reps,
+                  })
+                  const seconds = timed
+                    ? ((set.duration_seconds || null) ??
+                      (set.target_duration_seconds || null) ??
+                      (prev?.duration_seconds || null) ??
+                      DEFAULT_TIMED_SET_SECONDS)
+                    : readPreferredRestSeconds()
+                  onStartTimer({
+                    mode: timed ? 'set' : 'rest',
+                    seconds,
+                    exerciseName,
+                    setNumber: idx + 1,
+                    totalSets: sets.length,
+                    setId: set.id,
+                  })
+                }}
+                isTimerActive={activeTimerSetId === set.id}
                 isWarmupExercise={isWarmupExercise}
                 isTimeBased={isTimeBased}
                 isBanded={isBanded}
@@ -1070,6 +1118,7 @@ function ActiveWorkoutView({ workout, onComplete }: { workout: ManualWorkout; on
   const finishWorkout = useFinishWorkout()
   const updateWorkout = useUpdateWorkout()
   const addSet = useAddSet()
+  const updateSet = useUpdateSet()
   const startPlanned = useStartPlannedWorkout()
   const toggleWarmup = useToggleExerciseWarmup()
   const hasPlan = workout.has_plan === true
@@ -1145,24 +1194,26 @@ function ActiveWorkoutView({ workout, onComplete }: { workout: ManualWorkout; on
     return s
   }, [libraryAll])
 
-  // Rest timer state. A single timer per workout, triggered from a set
-  // row's clock button. Default 90s; user can tweak in the overlay.
-  const [restRemaining, setRestRemaining] = useState<number | null>(null)
-  const [restTotal, setRestTotal] = useState(90)
-  useEffect(() => {
-    if (restRemaining == null) return
-    if (restRemaining <= 0) {
-      // Light vibration cue when the timer finishes (mobile only).
-      try { (navigator as any).vibrate?.([200, 100, 200]) } catch { /* ignore */ }
-      setRestRemaining(null)
-      return
-    }
-    const t = setTimeout(() => setRestRemaining((r) => (r == null ? null : r - 1)), 1000)
-    return () => clearTimeout(t)
-  }, [restRemaining])
-  const startRest = (seconds: number) => {
-    setRestTotal(seconds)
-    setRestRemaining(seconds)
+  // Per-set / rest timer launch request. All ticking lives inside
+  // WorkoutSetTimer so ActiveWorkoutView never re-renders per second.
+  const [timerRequest, setTimerRequest] = useState<SetTimerRequest | null>(null)
+  const timerSeqRef = useRef(0)
+  const startTimer = (opts: Omit<SetTimerRequest, 'id'>) => {
+    // Unlock Web Audio synchronously inside the user gesture so iOS Safari
+    // can chime when the countdown hits 0:00 without another tap.
+    unlockTimerAudio()
+    timerSeqRef.current += 1
+    setTimerRequest({ ...opts, id: timerSeqRef.current })
+  }
+  const handleSaveTimerSetDuration = (setId: number, seconds: number) => {
+    updateSet.mutate({
+      workoutId: workout.id,
+      setId,
+      updates: {
+        duration_seconds: seconds,
+        ...(hasPlan ? { completed: true } : {}),
+      },
+    })
   }
 
   const isCompleted = workout.status === 'completed'
@@ -1293,13 +1344,27 @@ function ActiveWorkoutView({ workout, onComplete }: { workout: ManualWorkout; on
           </div>
         )}
         {!isPlanned && <div className="mt-2">
-          <button
-            type="button"
-            onClick={() => setShowTimes(v => !v)}
-            className="text-[10px] uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500 underline decoration-dotted underline-offset-2 hover:text-neutral-900 dark:hover:text-white"
-          >
-            {showTimes ? 'Hide times' : 'Edit start/end time'}
-          </button>
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setShowTimes(v => !v)}
+              className="text-[10px] uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500 underline decoration-dotted underline-offset-2 hover:text-neutral-900 dark:hover:text-white"
+            >
+              {showTimes ? 'Hide times' : 'Edit start/end time'}
+            </button>
+            {!isCompleted && (
+              <button
+                type="button"
+                onClick={() => startTimer({ mode: 'rest', seconds: readPreferredRestSeconds() })}
+                className={`px-3 py-1 inline-flex items-center gap-1.5 ${PILL_SECONDARY}`}
+              >
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Rest timer</span>
+              </button>
+            )}
+          </div>
           {showTimes && (
             <div className="mt-2 flex flex-col sm:flex-row gap-2 text-xs items-start sm:items-center">
               <DateTimeField
@@ -1359,7 +1424,8 @@ function ActiveWorkoutView({ workout, onComplete }: { workout: ManualWorkout; on
               isTimeBased={timeBasedNames.has(exerciseName)}
               isBanded={bandedNames.has(exerciseName)}
               initialNotes={workout.exercise_notes?.[exerciseName] ?? ''}
-              onStartRest={startRest}
+              onStartTimer={startTimer}
+              activeTimerSetId={timerRequest?.setId}
               hasPlan={hasPlan}
               videosBySet={videosBySet}
               exerciseVideos={exerciseVideosMap.get(exerciseName.toLowerCase()) ?? []}
@@ -1394,7 +1460,8 @@ function ActiveWorkoutView({ workout, onComplete }: { workout: ManualWorkout; on
               isTimeBased={timeBasedNames.has(exerciseName)}
               isBanded={bandedNames.has(exerciseName)}
               initialNotes={workout.exercise_notes?.[exerciseName] ?? ''}
-              onStartRest={startRest}
+              onStartTimer={startTimer}
+              activeTimerSetId={timerRequest?.setId}
               hasPlan={hasPlan}
               videosBySet={videosBySet}
               exerciseVideos={exerciseVideosMap.get(exerciseName.toLowerCase()) ?? []}
@@ -1520,36 +1587,12 @@ function ActiveWorkoutView({ workout, onComplete }: { workout: ManualWorkout; on
         </ModalDialog>
       )}
 
-      {/* Floating rest timer overlay — inverted ink pill, no shadow. Sits above the native app's bottom bar. */}
-      {restRemaining != null && (
-        <div className={`fixed ${IS_NATIVE ? 'bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-4' : 'bottom-4'} left-1/2 -translate-x-1/2 z-40 bg-neutral-900 dark:bg-white text-white dark:text-black rounded-full px-4 py-2 flex items-center gap-3`}>
-          <span className="text-[10px] uppercase tracking-[0.14em] opacity-70">Rest</span>
-          <span className="font-semibold tabular-nums text-lg">
-            {Math.floor(restRemaining / 60)}:{String(restRemaining % 60).padStart(2, '0')}
-          </span>
-          <button
-            onClick={() => setRestRemaining((r) => (r == null ? null : r + 15))}
-            className="text-xs px-2 py-0.5 rounded-full border border-white/30 dark:border-black/30 hover:opacity-70"
-            title="Add 15 seconds"
-          >
-            +15s
-          </button>
-          <button
-            onClick={() => setRestRemaining(restTotal)}
-            className="text-xs px-2 py-0.5 rounded-full border border-white/30 dark:border-black/30 hover:opacity-70"
-            title="Restart"
-          >
-            ↻
-          </button>
-          <button
-            onClick={() => setRestRemaining(null)}
-            className="text-xs px-2 py-0.5 rounded-full border border-white/30 dark:border-black/30 hover:opacity-70"
-            title="Stop"
-          >
-            ✕
-          </button>
-        </div>
-      )}
+      {/* Front-and-center per-set / rest countdown timer */}
+      <WorkoutSetTimer
+        request={timerRequest}
+        onClose={() => setTimerRequest(null)}
+        onSaveSetDuration={handleSaveTimerSetDuration}
+      />
     </div>
   )
 }
